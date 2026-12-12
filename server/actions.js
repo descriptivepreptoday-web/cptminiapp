@@ -65,19 +65,27 @@ const DAILY_PYQ_SWAPS = new Map([
 
 // RRB PO Live Quiz: one fixed start time every day (IST). Change this one
 // constant to move the live quiz. The quiz runs 15 minutes from the start.
-const DAILY_PYQ_START_IST = '20:30';
+// Announced join time (20:30 IST): at this moment the agreement warning
+// appears to everyone who joined. The quiz itself starts 5 minutes later
+// (20:35) so late joiners still make it; 15 minutes from the start.
+const DAILY_PYQ_JOIN_IST = '20:30';
+const DAILY_PYQ_START_IST = '20:35';
 const DAILY_PYQ_DURATION_MINUTES = 15;
 
-// The day's live window in IST: [startAt, endAt). 'upcoming' before the
-// start, 'live' between start and end, 'ended' after the end. Every
-// player shares the same end — the quiz ends for everyone at once.
+// The day's live window in IST: 'upcoming' before the join time,
+// 'warning' in the 5-minute grace (warning shown, quiz not yet open),
+// 'live' between start and end, 'ended' after the end. Every player
+// shares the same end — the quiz ends for everyone at once.
 function dailyPyqWindow(date) {
+  const joinAt = new Date(`${date}T${DAILY_PYQ_JOIN_IST}:00+05:30`);
   const startAt = new Date(`${date}T${DAILY_PYQ_START_IST}:00+05:30`);
   const endAt = new Date(startAt.getTime() + DAILY_PYQ_DURATION_MINUTES * 60 * 1000);
   const now = Date.now();
   return {
-    startAt, endAt,
-    status: now < startAt.getTime() ? 'upcoming' : now < endAt.getTime() ? 'live' : 'ended',
+    joinAt, startAt, endAt,
+    status: now < joinAt.getTime() ? 'upcoming'
+      : now < startAt.getTime() ? 'warning'
+      : now < endAt.getTime() ? 'live' : 'ended',
   };
 }
 
@@ -573,6 +581,7 @@ const actions = {
     });
     return {
       date, day: day + 1,
+      joinAt: window.joinAt.toISOString(),
       startAt: window.startAt.toISOString(),
       endAt: window.endAt.toISOString(),
       status: window.status,
@@ -596,6 +605,7 @@ const actions = {
     const lobby = await lobbyPayload(ctx.store, `daily-pyq:${date}`, ctx.userKey);
     return {
       date, day: day + 1,
+      joinAt: window.joinAt.toISOString(),
       startAt: window.startAt.toISOString(),
       endAt: window.endAt.toISOString(),
       status: window.status,
@@ -616,6 +626,7 @@ const actions = {
     const lobby = await lobbyPayload(store, `daily-pyq:${date}`, userKey);
     return {
       date, day: day + 1,
+      joinAt: window.joinAt.toISOString(),
       startAt: window.startAt.toISOString(),
       endAt: window.endAt.toISOString(),
       status: window.status,
