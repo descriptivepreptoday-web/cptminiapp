@@ -99,8 +99,13 @@ class MemoryStore {
   async listLive() { return [...this.live].sort((a, b) => a.startsAt - b.startsAt).map((r) => ({ ...r, questions: clone(r.questions) })); }
   async getLive(id) { const r = this.live.find((x) => x.id === id); return r ? { ...r, questions: clone(r.questions) } : null; }
   async insertLive(row) {
-    const r = { id: this.nextId.live++, ...clone(row), startsAt: asDate(row.startsAt), createdAt: new Date() };
+    const r = { id: this.nextId.live++, ...clone(row), startsAt: asDate(row.startsAt),
+      durationMinutes: row.durationMinutes ?? null, createdAt: new Date() };
     this.live.push(r); return r.id;
+  }
+  async updateLiveDuration(id, minutes) {
+    const r = this.live.find((x) => x.id === id);
+    if (r) r.durationMinutes = minutes;
   }
   async deleteLive(id) { this.live = this.live.filter((x) => x.id !== id); }
   async findSaved(userKey, stem) { const r = this.saved.find((x) => x.userKey === userKey && x.stem === stem); return r ? { ...r } : null; }
@@ -160,6 +165,7 @@ class GuestStore {
   listLive() { return this.main.listLive(); }
   getLive(id) { return this.main.getLive(id); }
   insertLive(r) { return this.main.insertLive(r); }
+  updateLiveDuration(...a) { return this.main.updateLiveDuration(...a); }
   deleteLive(id) { return this.main.deleteLive(id); }
   findSaved(...a) { return this.mem.findSaved(...a); }
   insertSaved(r) { return this.mem.insertSaved(r); }
@@ -374,6 +380,7 @@ class PgStore {
     const r = await this.pool.query('SELECT * FROM cpt_live_quizzes ORDER BY starts_at ASC');
     return r.rows.map((x) => ({ id: x.id, title: x.title, startsAt: asDate(x.starts_at),
       questions: typeof x.questions === 'string' ? JSON.parse(x.questions) : x.questions,
+      durationMinutes: x.duration_minutes ?? null,
       createdAt: asDate(x.created_at) }));
   }
   async getLive(id) {
@@ -382,13 +389,17 @@ class PgStore {
     const x = r.rows[0];
     return { id: x.id, title: x.title, startsAt: asDate(x.starts_at),
       questions: typeof x.questions === 'string' ? JSON.parse(x.questions) : x.questions,
+      durationMinutes: x.duration_minutes ?? null,
       createdAt: asDate(x.created_at) };
   }
   async insertLive(row) {
     const r = await this.pool.query(
-      'INSERT INTO cpt_live_quizzes (title, starts_at, questions) VALUES ($1,$2,$3) RETURNING id',
-      [row.title, asDate(row.startsAt), JSON.stringify(row.questions)]);
+      'INSERT INTO cpt_live_quizzes (title, starts_at, questions, duration_minutes) VALUES ($1,$2,$3,$4) RETURNING id',
+      [row.title, asDate(row.startsAt), JSON.stringify(row.questions), row.durationMinutes ?? null]);
     return r.rows[0].id;
+  }
+  async updateLiveDuration(id, minutes) {
+    await this.pool.query('UPDATE cpt_live_quizzes SET duration_minutes = $1 WHERE id = $2', [minutes, id]);
   }
   async deleteLive(id) { await this.pool.query('DELETE FROM cpt_live_quizzes WHERE id = $1', [id]); }
   async findSaved(userKey, stem) {
