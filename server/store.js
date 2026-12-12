@@ -162,6 +162,14 @@ class PgStore {
     const chunk = 200;
     for (let i = 0; i < rows.length; i += chunk) {
       const part = rows.slice(i, i + chunk);
+      const values9 = [];
+      const params9 = [];
+      part.forEach((r, j) => {
+        const b = j * 9;
+        values9.push(`($${b + 1},$${b + 2},$${b + 3},$${b + 4},$${b + 5},$${b + 6},$${b + 7},$${b + 8},$${b + 9})`);
+        params9.push(r.source, r.topic ?? '', r.stem, JSON.stringify(r.options ?? []),
+          r.answerIndex ?? 0, r.explanation ?? '', r.year ?? null, r.tag ?? null, r.setRef ?? null);
+      });
       await this.pool.query(
         `INSERT INTO cpt_questions (source, topic, stem, options, answer_index, explanation, year, tag, set_ref) VALUES ${values9.join(',')}`,
         params9);
