@@ -1,0 +1,696 @@
+// POST /actions shim — every original Computer Prep Today action,
+// ported logic-for-logic from server/src/actions.ts (the Muse-hosted
+// original) onto the store interface in ./store.js. Return shapes, error
+// messages, ordering rules and limits match the original exactly.
+//
+// Identity: ctx.userKey is derived server-side (validated Telegram
+// initData -> "tg:<id>", or an ephemeral guest key). Args' userKey is
+// NEVER trusted for tg: identities.
+const fs = require('fs');
+const path = require('path');
+
+const DATA_DIR = path.join(__dirname, '..', 'data');
+const PYQ = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'pyq.json'), 'utf8'));
+const BANK = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'bank.json'), 'utf8'));
+const ARCHIVE = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'archive.json'), 'utf8'));
+const TOPIC_NAMES = new Map(PYQ.topics);
+
+class HttpError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+function bad(message) { throw new HttpError(400, message); }
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+// Original pollOptions(): the channel poll carried only 4 of 5 Guidely
+// options; serve those same 4 (see original actions.ts for full rationale).
+function pollOptions(q) {
+  const explanations = q.options.map((_, i) => (q.optionExplanations && q.optionExplanations[i]) || '');
+  if (q.options.length <= 4) {
+    return { options: q.options, answerIndex: q.answerIndex, optionExplanations: explanations };
+  }
+  const uncovered = q.options.map((_, i) => i).filter((i) => !(explanations[i] || '').trim());
+  let drop = -1;
+  const onlyUncovered = uncovered[0];
+  if (uncovered.length === 1 && onlyUncovered !== undefined && onlyUncovered !== q.answerIndex) {
+    drop = onlyUncovered;
+  } else {
+    for (let i = q.options.length - 1; i >= 0; i--) {
+      if (i !== q.answerIndex) { drop = i; break; }
+    }
+  }
+  const keep = q.options.map((_, i) => i).filter((i) => i !== drop);
+  return {
+    options: keep.map((i) => q.options[i]),
+    answerIndex: keep.indexOf(q.answerIndex),
+    optionExplanations: keep.map((i) => explanations[i]),
+  };
+}
+
+function istDate(d) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
+}
+function istDateTimeLabel(d) {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short',
+    hour: 'numeric', minute: '2-digit', hour12: true,
+  }).format(d);
+}
+function istDateLabel(d) {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric',
+  }).format(d);
+}
+
+const USERNAME_CHANGE_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
+function nextUsernameChangeAt(user) {
+  if (!user.username || !user.usernameChangedAt) return null;
+  const next = new Date(new Date(user.usernameChangedAt).getTime() + USERNAME_CHANGE_INTERVAL_MS);
+  return next.getTime() > Date.now() ? next : null;
+}
+
+async function ensureUser(store, userKey, displayName) {
+  await store.insertUserIgnore(userKey, displayName);
+  if (displayName) {
+    const u = await store.getUser(userKey);
+    if (u && u.displayName === '') await store.updateUser(userKey, { displayName });
+  }
+}
+
+async function userStats(store, userKey) {
+  const rows = await store.listAttempts({ userKey });
+  const days = new Set(rows.map((r) => istDate(r.createdAt)));
+  let streak = 0;
+  const cursor = new Date();
+  if (!days.has(istDate(cursor))) cursor.setDate(cursor.getDate() - 1);
+  while (days.has(istDate(cursor))) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return {
+    totalAttempts: rows.length,
+    totalAnswered: rows.reduce((s, r) => s + r.total, 0),
+    totalCorrect: rows.reduce((s, r) => s + r.score, 0),
+    streak,
+    recent: rows.map((r) => ({
+      id: r.id, kind: r.kind, refKey: r.refKey, title: r.title,
+      score: r.score, total: r.total, date: istDate(r.createdAt),
+    })),
+  };
+}
+
+const AVATAR_IDS = Array.from({ length: 16 }, (_, i) => `dp-${String(i + 1).padStart(2, '0')}`);
+const ADMIN_USER_KEYS = new Set(['tg:5095439879', 'tg:8622918244']);
+function isAdminUser(userKey) { return ADMIN_USER_KEYS.has(userKey); }
+function requireAdmin(userKey) {
+  if (!isAdminUser(userKey)) throw new HttpError(403, 'Admin access belongs to the channel owner only.');
+}
+
+async function liveQuizSummaries(store, userKey, sinceMs) {
+  const rows = await store.listLive();
+  const liveAttempts = await store.listAttempts({ kind: 'live' });
+  const now = Date.now();
+  const out = [];
+  for (const row of rows) {
+    if (new Date(row.startsAt).getTime() < sinceMs) continue;
+    const mine = liveAttempts.filter((a) => a.refKey === String(row.id));
+    const myScores = mine.filter((a) => a.userKey === userKey).map((a) => a.score);
+    out.push({
+      id: row.id, title: row.title, startsAt: new Date(row.startsAt).toISOString(),
+      questionCount: row.questions.length,
+      state: new Date(row.startsAt).getTime() > now ? 'upcoming' : 'open',
+      myBest: myScores.length > 0 ? Math.max(...myScores) : null,
+      players: new Set(mine.map((a) => a.userKey)).size,
+    });
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+
+// ---- validation helpers (mirror the original zod schemas) ----
+function reqString(v, { min = 0, max = Infinity, trim = false, pattern = null, name = 'value' } = {}) {
+  if (typeof v !== 'string') bad(`Invalid ${name}.`);
+  const s = trim ? v.trim() : v;
+  if (s.length < min || s.length > max) bad(`Invalid ${name}.`);
+  if (pattern && !pattern.test(s)) bad(`Invalid ${name}.`);
+  return s;
+}
+function optString(v, def, opts = {}) {
+  if (v === undefined) return def;
+  return reqString(v, opts);
+}
+function reqInt(v, { min = -Infinity, max = Infinity, name = 'value' } = {}) {
+  if (!Number.isInteger(v) || v < min || v > max) bad(`Invalid ${name}.`);
+  return v;
+}
+function reqArray(v, { min = 0, max = Infinity, name = 'value' } = {}) {
+  if (!Array.isArray(v) || v.length < min || v.length > max) bad(`Invalid ${name}.`);
+  return v;
+}
+function quizQuestionInput(q) {
+  if (!q || typeof q !== 'object') bad('Invalid question.');
+  return {
+    id: q.id === null || q.id === undefined ? null : reqInt(q.id, { name: 'question id' }),
+    stem: reqString(q.stem, { max: 10000, name: 'question' }),
+    options: reqArray(q.options, { min: 1, max: 10, name: 'options' }).map((o) => reqString(o, { max: 2000, name: 'option' })),
+    answerIndex: reqInt(q.answerIndex, { min: 0, max: 20, name: 'answerIndex' }),
+    explanation: optString(q.explanation, '', { max: 10000, name: 'explanation' }),
+    optionExplanations: (q.optionExplanations === undefined ? [] :
+      reqArray(q.optionExplanations, { max: 10, name: 'optionExplanations' })
+        .map((o) => reqString(o, { max: 4000, name: 'option explanation' }))),
+    topic: optString(q.topic, '', { max: 200, name: 'topic' }),
+    tag: q.tag === undefined || q.tag === null ? null : reqString(q.tag, { max: 200, name: 'tag' }),
+  };
+}
+
+// ---- seed (original seedInitialContent logic) ----
+async function seedInitialContent(store) {
+  const existingGuidely = await store.listQuestions({ source: 'guidely' });
+  const pyqSeeded = (await store.countQuestions('pyq')) > 0;
+  const storedByStem = new Map(existingGuidely.map((r) => [r.stem, r]));
+  const bankByStem = new Map(BANK.questions.map((q) => [q.stem, q]));
+  const toInsert = [];
+  if (!pyqSeeded) {
+    for (const q of PYQ.questions) {
+      toInsert.push({ source: 'pyq', topic: q.topic, stem: q.stem, options: q.options,
+        answerIndex: q.answerIndex, explanation: q.explanation, year: q.year, tag: q.tag, setRef: null });
+    }
+  }
+  let inserted = 0;
+  for (const q of BANK.questions) {
+    if (storedByStem.has(q.stem)) continue;
+    inserted++;
+    toInsert.push({ source: 'guidely', topic: q.topic, stem: q.stem, options: q.options,
+      answerIndex: q.answerIndex, explanation: q.explanation, year: null, tag: null, setRef: q.setRef });
+  }
+  if (toInsert.length) await store.insertQuestions(toInsert);
+  for (const row of existingGuidely) {
+    if (!row.options.some((o) => !o.trim())) continue;
+    const fixed = bankByStem.get(row.stem);
+    if (!fixed) continue;
+    await store.updateQuestion(row.id, fixed.options, fixed.answerIndex);
+  }
+  for (const [date, qs] of Object.entries(ARCHIVE.days)) {
+    await store.upsertDaily(date, qs);
+  }
+  return {
+    seeded: inserted > 0 || !pyqSeeded,
+    questions: await store.countQuestions(),
+    archiveDays: await store.countDaily(),
+  };
+}
+
+function firstAttemptBoard(attempts, profileByKey, userKey, limit) {
+  const firstByKey = new Map();
+  const chronological = [...attempts].sort(
+    (a, b) => (new Date(a.createdAt) - new Date(b.createdAt)) || (a.id - b.id));
+  for (const a of chronological) {
+    if (!firstByKey.has(a.userKey)) {
+      firstByKey.set(a.userKey, { points: a.score, at: new Date(a.createdAt).getTime() });
+    }
+  }
+  const ranked = [...firstByKey.entries()]
+    .map(([k, v]) => ({ userKey: k, points: v.points, at: v.at }))
+    .filter((r) => r.points > 0)
+    .sort((a, b) => b.points - a.points || a.at - b.at || a.userKey.localeCompare(b.userKey));
+  const myIndex = ranked.findIndex((r) => r.userKey === userKey);
+  return {
+    entries: ranked.slice(0, limit).map((r, i) => ({
+      rank: i + 1,
+      name: (profileByKey.get(r.userKey) || {}).name || 'Learner',
+      avatar: (profileByKey.get(r.userKey) || {}).avatar ?? null,
+      points: r.points,
+      isMe: r.userKey === userKey,
+    })),
+    myStanding: {
+      rank: myIndex >= 0 ? myIndex + 1 : null,
+      points: (firstByKey.get(userKey) || {}).points ?? 0,
+    },
+  };
+}
+
+async function profileMap(store) {
+  const allUsers = await store.listUsers();
+  return new Map(allUsers.map((u) => [u.userKey,
+    { name: u.username || u.displayName || 'Learner', avatar: u.avatar ?? null }]));
+}
+
+// ctx: { store, userKey, displayName, isGuest }
+const actions = {
+  async seedInitialContent(ctx) {
+    requireAdmin(ctx.userKey);
+    return seedInitialContent(ctx.store);
+  },
+
+  async getHome(ctx) {
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const user = await store.getUser(userKey);
+    const stats = await userStats(store, userKey);
+    const days = await store.listDaily();
+    const dailyAttempts = await store.listAttempts({ userKey, kind: 'daily' });
+    const bestByDate = new Map();
+    for (const a of dailyAttempts) {
+      const prev = bestByDate.get(a.refKey);
+      if (prev === undefined || a.score > prev) bestByDate.set(a.refKey, a.score);
+    }
+    const archiveDates = days.map((d) => ({
+      date: d.quizDate, count: d.questions.length,
+      bestScore: bestByDate.get(d.quizDate) ?? null,
+    }));
+    const guidely = await store.listQuestions({ source: 'guidely' });
+    const topicCounts = new Map();
+    for (const q of guidely) topicCounts.set(q.topic, (topicCounts.get(q.topic) || 0) + 1);
+    const attemptedRows = (await store.listProgress({ userKey })).filter((p) => p.status === 'answered');
+    const attemptedCounts = new Map();
+    for (const p of attemptedRows) attemptedCounts.set(p.topic, (attemptedCounts.get(p.topic) || 0) + 1);
+    const topics = PYQ.topics
+      .map(([slug, name]) => ({
+        slug, name,
+        count: topicCounts.get(slug) || 0,
+        attempted: attemptedCounts.get(slug) || 0,
+      }))
+      .filter((t) => t.count > 0)
+      .sort((a, b) => b.count - a.count);
+    const total = await store.countQuestions('pyq');
+    const pyqAttempts = await store.listAttempts({ userKey, kind: 'pyq' });
+    const bestBySet = {};
+    for (const a of pyqAttempts) {
+      const prev = bestBySet[a.refKey];
+      if (prev === undefined || a.score > prev) bestBySet[a.refKey] = a.score;
+    }
+    const savedTheme = user && user.theme === 'dark' ? 'dark'
+      : user && user.theme === 'light' ? 'light' : null;
+    const nextChange = user ? nextUsernameChangeAt(user) : null;
+    return {
+      displayName: (user && user.displayName) || ctx.displayName,
+      username: (user && user.username) ?? null,
+      usernameNextChangeAt: nextChange ? nextChange.toISOString() : null,
+      avatar: (user && user.avatar) ?? null,
+      theme: savedTheme,
+      isAdmin: isAdminUser(userKey),
+      liveQuizzes: await liveQuizSummaries(store, userKey, Date.now() - 24 * 60 * 60 * 1000),
+      stats, archiveDates, topics,
+      pyq: { total, sets20: Math.ceil(total / 20), sets40: Math.ceil(total / 40), bestBySet },
+    };
+  },
+
+  async setUsername(ctx, args) {
+    const username = reqString(args.username, { trim: true, min: 1, max: 40, name: 'username' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const user = await store.getUser(userKey);
+    if (user && user.username !== username) {
+      const next = nextUsernameChangeAt(user);
+      if (next) {
+        throw new HttpError(400,
+          `Username can be changed only once a week. You last changed it recently — you can change it again on ${istDateLabel(next)}.`);
+      }
+      await store.updateUser(userKey, { username, usernameChangedAt: new Date() });
+    }
+    const nextAfter = user
+      ? nextUsernameChangeAt({
+          username,
+          usernameChangedAt: user.username !== username ? new Date() : user.usernameChangedAt,
+        })
+      : null;
+    return { username, usernameNextChangeAt: nextAfter ? nextAfter.toISOString() : null };
+  },
+
+  async setAvatar(ctx, args) {
+    if (!AVATAR_IDS.includes(args.avatar)) bad('Unknown avatar');
+    await ensureUser(ctx.store, ctx.userKey, ctx.displayName);
+    await ctx.store.updateUser(ctx.userKey, { avatar: args.avatar });
+    return { avatar: args.avatar };
+  },
+
+  async setTheme(ctx, args) {
+    if (args.theme !== 'light' && args.theme !== 'dark') bad('Invalid theme.');
+    await ensureUser(ctx.store, ctx.userKey, ctx.displayName);
+    await ctx.store.updateUser(ctx.userKey, { theme: args.theme });
+    return { theme: args.theme };
+  },
+
+  async getDailyQuiz(ctx, args) {
+    const date = reqString(args.date, { pattern: /^\d{4}-\d{2}-\d{2}$/, name: 'date' });
+    const row = await ctx.store.getDaily(date);
+    if (!row) throw new HttpError(404, `No quiz archived for ${date} yet.`);
+    return {
+      date,
+      questions: row.questions.map((q) => {
+        const poll = pollOptions(q);
+        return {
+          id: null, stem: q.stem, options: poll.options, answerIndex: poll.answerIndex,
+          explanation: q.explanation, optionExplanations: poll.optionExplanations,
+          topic: TOPIC_NAMES.get(q.topic) || q.topic, tag: null,
+        };
+      }),
+    };
+  },
+
+  async getTopicQuiz(ctx, args) {
+    const topic = reqString(args.topic, { min: 1, max: 40, name: 'topic' });
+    const count = args.count === undefined ? 10 : reqInt(args.count, { min: 1, max: 30, name: 'count' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const rows = await store.listQuestions({ source: 'guidely', topic });
+    if (rows.length === 0) throw new HttpError(404, 'No questions found for this topic yet.');
+    const progress = await store.listProgress({ userKey, topic });
+    const statusById = new Map(progress.map((p) => [p.questionId, p.status]));
+    const skipped = rows.filter((r) => statusById.get(r.id) === 'skipped');
+    const fresh = rows.filter((r) => !statusById.has(r.id));
+    const answered = rows.filter((r) => statusById.get(r.id) === 'answered');
+    const picked = [...shuffle(skipped), ...shuffle(fresh), ...shuffle(answered)].slice(0, count);
+    return {
+      topic,
+      topicName: TOPIC_NAMES.get(topic) || topic,
+      attempted: answered.length,
+      total: rows.length,
+      questions: picked.map((q) => ({
+        id: q.id, stem: q.stem, options: q.options, answerIndex: q.answerIndex,
+        explanation: q.explanation, optionExplanations: [],
+        topic: TOPIC_NAMES.get(q.topic) || q.topic, tag: null,
+      })),
+    };
+  },
+
+  async getPyqSet(ctx, args) {
+    if (args.size !== 20 && args.size !== 40) bad('Invalid size.');
+    const setIndex = reqInt(args.setIndex, { min: 0, max: 100, name: 'setIndex' });
+    const rows = await ctx.store.listQuestions({ source: 'pyq' });
+    const setCount = Math.ceil(rows.length / args.size);
+    if (setIndex >= setCount) throw new HttpError(404, 'That PYQ set does not exist.');
+    const slice = shuffle(rows).slice(0, args.size);
+    return {
+      size: args.size, setIndex, setCount,
+      questions: slice.map((q) => ({
+        id: null, stem: q.stem, options: q.options, answerIndex: q.answerIndex,
+        explanation: q.explanation, optionExplanations: [],
+        topic: TOPIC_NAMES.get(q.topic) || q.topic, tag: q.tag,
+      })),
+    };
+  },
+
+  async recordAttempt(ctx, args) {
+    if (!['daily', 'topic', 'pyq', 'live'].includes(args.kind)) bad('Invalid kind.');
+    const refKey = reqString(args.refKey, { min: 1, max: 40, name: 'refKey' });
+    const title = reqString(args.title, { min: 1, max: 120, name: 'title' });
+    const score = reqInt(args.score, { min: 0, max: 500, name: 'score' });
+    const total = reqInt(args.total, { min: 1, max: 500, name: 'total' });
+    let questionResults;
+    if (args.questionResults !== undefined) {
+      questionResults = reqArray(args.questionResults, { max: 30, name: 'questionResults' })
+        .map((r) => ({
+          id: reqInt(r && r.id, { min: 1, name: 'question id' }),
+          answered: !!(r && r.answered),
+        }));
+    }
+    let payload;
+    if (args.payload !== undefined) {
+      if (!args.payload || typeof args.payload !== 'object') bad('Invalid payload.');
+      payload = {
+        questions: reqArray(args.payload.questions, { max: 100, name: 'questions' }).map(quizQuestionInput),
+        picks: reqArray(args.payload.picks, { max: 100, name: 'picks' })
+          .map((p) => reqInt(p, { min: -1, max: 20, name: 'pick' })),
+      };
+    }
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    await store.insertAttempt({
+      userKey, kind: args.kind, refKey, title,
+      score: Math.min(score, total), total, payload: payload || null,
+    });
+    if (args.kind === 'topic' && questionResults && questionResults.length > 0) {
+      const bankRows = await store.listQuestions({ source: 'guidely', topic: refKey });
+      const topicById = new Map(bankRows.map((r) => [r.id, r.topic]));
+      const existing = await store.listProgress({ userKey });
+      const statusById = new Map(existing.map((p) => [p.questionId, p.status]));
+      for (const r of questionResults) {
+        const topic = topicById.get(r.id);
+        if (!topic) continue;
+        if (statusById.get(r.id) === 'answered' && !r.answered) continue;
+        await store.upsertProgress({
+          userKey, questionId: r.id, topic,
+          status: r.answered ? 'answered' : 'skipped',
+        });
+      }
+    }
+    return { stats: await userStats(store, userKey) };
+  },
+
+  async getSolution(ctx, args) {
+    if (!['daily', 'topic', 'pyq', 'live'].includes(args.kind)) bad('Invalid kind.');
+    const refKey = reqString(args.refKey, { min: 1, max: 40, name: 'refKey' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const rows = (await store.listAttempts({ userKey, kind: args.kind, refKey }))
+      .sort((a, b) => (new Date(b.createdAt) - new Date(a.createdAt)) || (b.id - a.id));
+    for (const row of rows) {
+      if (!row.payload) continue;
+      const parsed = typeof row.payload === 'string' ? safeParse(row.payload) : row.payload;
+      if (parsed && Array.isArray(parsed.questions) && Array.isArray(parsed.picks)) {
+        return { solution: { title: row.title, score: row.score, total: row.total,
+          questions: parsed.questions, picks: parsed.picks } };
+      }
+    }
+    return { solution: null };
+  },
+
+  async getLeaderboard(ctx) {
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const allAttempts = await store.listAttempts({});
+    const profiles = await profileMap(store);
+    const today = istDate(new Date());
+    const parts = today.split('-').map(Number);
+    const todayDate = new Date(parts[0], parts[1] - 1, parts[2]);
+    const monday = new Date(todayDate);
+    monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+    const mondayStr = istDate(monday);
+    const inPeriod = (dateStr, period) =>
+      period === 'total' || (period === 'weekly' ? dateStr >= mondayStr : dateStr === today);
+    const board = (period) => {
+      const pointsByKey = new Map();
+      for (const a of allAttempts) {
+        if (a.kind === 'live') continue;
+        if (!inPeriod(istDate(a.createdAt), period)) continue;
+        pointsByKey.set(a.userKey, (pointsByKey.get(a.userKey) || 0) + a.score);
+      }
+      const ranked = [...pointsByKey.entries()]
+        .map(([k, points]) => ({ userKey: k, points }))
+        .filter((r) => r.points > 0)
+        .sort((a, b) => b.points - a.points || a.userKey.localeCompare(b.userKey));
+      const myIndex = ranked.findIndex((r) => r.userKey === userKey);
+      return {
+        top: ranked.slice(0, 20).map((r, i) => ({
+          rank: i + 1,
+          name: (profiles.get(r.userKey) || {}).name || 'Learner',
+          avatar: (profiles.get(r.userKey) || {}).avatar ?? null,
+          points: r.points, isMe: r.userKey === userKey,
+        })),
+        mine: { rank: myIndex >= 0 ? myIndex + 1 : null, points: pointsByKey.get(userKey) || 0 },
+      };
+    };
+    const daily = board('daily'); const weekly = board('weekly'); const total = board('total');
+    return { daily: daily.top, weekly: weekly.top, total: total.top,
+      myStanding: { daily: daily.mine, weekly: weekly.mine, total: total.mine } };
+  },
+
+  async createLiveQuiz(ctx, args) {
+    requireAdmin(ctx.userKey);
+    const title = reqString(args.title, { trim: true, min: 1, max: 80, name: 'title' });
+    const startsAtRaw = reqString(args.startsAt, { min: 1, max: 40, name: 'startsAt' });
+    const questions = reqArray(args.questions, { min: 1, max: 30, name: 'questions' }).map((q) => {
+      if (!q || typeof q !== 'object') bad('Invalid question.');
+      return {
+        stem: reqString(q.stem, { trim: true, min: 1, max: 500, name: 'question' }),
+        options: reqArray(q.options, { min: 2, max: 5, name: 'options' })
+          .map((o) => reqString(o, { trim: true, min: 1, max: 200, name: 'option' })),
+        answerIndex: reqInt(q.answerIndex, { min: 0, max: 4, name: 'answerIndex' }),
+        explanation: optString(q.explanation, '', { trim: true, max: 1000, name: 'explanation' }),
+      };
+    });
+    const startsAt = new Date(startsAtRaw);
+    if (Number.isNaN(startsAt.getTime())) bad('That start time is not a valid date and time.');
+    for (const q of questions) {
+      if (q.answerIndex >= q.options.length) bad('Every question needs its correct answer marked.');
+    }
+    await ensureUser(ctx.store, ctx.userKey, ctx.displayName);
+    const id = await ctx.store.insertLive({ title, startsAt, questions });
+    return { id, title, startsAt: startsAt.toISOString() };
+  },
+
+  async listAdminLiveQuizzes(ctx) {
+    requireAdmin(ctx.userKey);
+    const rows = (await ctx.store.listLive())
+      .sort((a, b) => new Date(b.startsAt) - new Date(a.startsAt));
+    const liveAttempts = await ctx.store.listAttempts({ kind: 'live' });
+    const now = Date.now();
+    return {
+      quizzes: rows.map((row) => {
+        const mine = liveAttempts.filter((a) => a.refKey === String(row.id));
+        const myScores = mine.filter((a) => a.userKey === ctx.userKey).map((a) => a.score);
+        return {
+          id: row.id, title: row.title, startsAt: new Date(row.startsAt).toISOString(),
+          questionCount: row.questions.length,
+          state: new Date(row.startsAt).getTime() > now ? 'upcoming' : 'open',
+          myBest: myScores.length > 0 ? Math.max(...myScores) : null,
+          players: new Set(mine.map((a) => a.userKey)).size,
+          attempts: mine.length,
+        };
+      }),
+    };
+  },
+
+  async deleteLiveQuiz(ctx, args) {
+    requireAdmin(ctx.userKey);
+    const id = reqInt(args.id, { min: 1, name: 'id' });
+    await ctx.store.deleteLive(id);
+    await ctx.store.deleteAttempts('live', String(id));
+    return { deleted: true, id };
+  },
+
+  async getLiveQuiz(ctx, args) {
+    const id = reqInt(args.id, { min: 1, name: 'id' });
+    const row = await ctx.store.getLive(id);
+    if (!row) throw new HttpError(404, 'That live quiz does not exist.');
+    if (new Date(row.startsAt).getTime() > Date.now()) {
+      throw new HttpError(400,
+        `This quiz opens on ${istDateTimeLabel(new Date(row.startsAt))} IST. Please come back then!`);
+    }
+    return {
+      id: row.id, title: row.title, startsAt: new Date(row.startsAt).toISOString(),
+      questions: row.questions.map((q) => ({
+        id: null, stem: q.stem, options: q.options, answerIndex: q.answerIndex,
+        explanation: q.explanation, optionExplanations: [], topic: 'Live Quiz', tag: null,
+      })),
+    };
+  },
+
+  async getLiveLeaderboard(ctx, args) {
+    const id = reqInt(args.id, { min: 1, name: 'id' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const quiz = await store.getLive(id);
+    if (!quiz) throw new HttpError(404, 'That live quiz does not exist.');
+    const attempts = await store.listAttempts({ kind: 'live', refKey: String(id) });
+    const profiles = await profileMap(store);
+    const board = firstAttemptBoard(attempts, profiles, userKey, 20);
+    return { title: quiz.title, total: quiz.questions.length,
+      entries: board.entries, myStanding: board.myStanding };
+  },
+
+  async getDailyLeaderboard(ctx, args) {
+    const date = reqString(args.date, { min: 10, max: 10, name: 'date' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const quiz = await store.getDaily(date);
+    const attempts = await store.listAttempts({ kind: 'daily', refKey: date });
+    const stored = quiz ? quiz.questions.length : 0;
+    const total = stored || attempts.reduce((m, a) => Math.max(m, a.total), 0);
+    const profiles = await profileMap(store);
+    const board = firstAttemptBoard(attempts, profiles, userKey, 10);
+    return { total, entries: board.entries, myStanding: board.myStanding };
+  },
+
+  async toggleSavedQuestion(ctx, args) {
+    if (!args.question || typeof args.question !== 'object') bad('Invalid question.');
+    const q = args.question;
+    const question = {
+      stem: reqString(q.stem, { trim: true, min: 1, max: 2000, name: 'question' }),
+      options: reqArray(q.options, { min: 2, max: 6, name: 'options' })
+        .map((o) => reqString(o, { max: 500, name: 'option' })),
+      answerIndex: reqInt(q.answerIndex, { min: 0, max: 5, name: 'answerIndex' }),
+      explanation: optString(q.explanation, '', { max: 4000, name: 'explanation' }),
+      optionExplanations: (q.optionExplanations === undefined ? [] :
+        reqArray(q.optionExplanations, { max: 6, name: 'optionExplanations' })
+          .map((o) => reqString(o, { max: 1000, name: 'option explanation' }))),
+      topic: optString(q.topic, '', { max: 120, name: 'topic' }),
+      tag: q.tag === undefined || q.tag === null ? null : reqString(q.tag, { max: 120, name: 'tag' }),
+    };
+    const sourceLabel = optString(args.sourceLabel, '', { trim: true, max: 120, name: 'sourceLabel' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const existing = await store.findSaved(userKey, question.stem);
+    if (existing) await store.deleteSaved(existing.id);
+    else await store.insertSaved({ userKey, stem: question.stem, question, sourceLabel });
+    return { saved: !existing, count: await store.countSaved(userKey) };
+  },
+
+  async listSavedQuestions(ctx) {
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const rows = await store.listSaved(userKey);
+    return {
+      saved: rows.map((r) => {
+        const q = r.question;
+        return {
+          id: r.id,
+          savedAt: new Date(r.createdAt).toISOString(),
+          sourceLabel: r.sourceLabel,
+          question: {
+            id: null, stem: q.stem, options: q.options, answerIndex: q.answerIndex,
+            explanation: q.explanation,
+            optionExplanations: q.options.map((_, i) => (q.optionExplanations && q.optionExplanations[i]) || ''),
+            topic: q.topic, tag: q.tag,
+          },
+        };
+      }),
+    };
+  },
+
+  async removeSavedQuestion(ctx, args) {
+    const id = reqInt(args.id, { min: 1, name: 'id' });
+    await ensureUser(ctx.store, ctx.userKey, ctx.displayName);
+    await ctx.store.deleteSavedOwned(id, ctx.userKey);
+    return { removed: true };
+  },
+
+  async saveDailyArchive(ctx, args) {
+    requireAdmin(ctx.userKey);
+    const date = reqString(args.date, { pattern: /^\d{4}-\d{2}-\d{2}$/, name: 'date' });
+    const questions = reqArray(args.questions, { min: 1, max: 20, name: 'questions' }).map((q) => {
+      if (!q || typeof q !== 'object') bad('Invalid question.');
+      const options = reqArray(q.options, { min: 2, max: 6, name: 'options' })
+        .map((o) => reqString(o, { min: 1, name: 'option' }));
+      const answerIndex = reqInt(q.answerIndex, { min: 0, max: 5, name: 'answerIndex' });
+      const out = {
+        stem: reqString(q.stem, { min: 1, name: 'question' }),
+        options,
+        answerIndex: Math.min(answerIndex, options.length - 1),
+        explanation: optString(q.explanation, '', { name: 'explanation' }),
+        topic: optString(q.topic, 'fundamentals', { name: 'topic' }),
+        time: optString(q.time, '', { name: 'time' }),
+      };
+      if (q.optionExplanations !== undefined) {
+        const per = reqArray(q.optionExplanations, { max: 6, name: 'optionExplanations' })
+          .map((o) => reqString(o, { max: 1000, name: 'option explanation' }));
+        out.optionExplanations = options.map((_, i) => per[i] || '');
+      }
+      return out;
+    });
+    await ctx.store.upsertDaily(date, questions);
+    return { saved: true, date, count: questions.length };
+  },
+
+  // Original spawned a Muse agent task to build the day's archive. On
+  // Railway there is no agent: the daily archive is updated by editing
+  // data/archive.json (scripts/merge-daily-archive.py) and redeploying.
+  // This action therefore only reports whether today is already archived.
+  async refreshDailyArchive(ctx) {
+    const date = istDate(new Date());
+    await ctx.store.getDaily(date);
+    return { started: false, date };
+  },
+};
+
+function safeParse(s) { try { return JSON.parse(s); } catch (_) { return null; } }
+
+module.exports = { actions, seedInitialContent, HttpError, pollOptions, istDate };
