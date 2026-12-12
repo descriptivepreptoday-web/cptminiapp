@@ -654,6 +654,14 @@ const actions = {
     await requireDailyPyqPublished(ctx);
     const day = dailyPyqDayIndex(date);
     const window = dailyPyqWindow(date);
+    // The day's set must not be playable before its live window starts —
+    // otherwise anyone could open it early and attempt tonight's quiz
+    // hours ahead (e.g. from the Archive). Admins (the owner, for a
+    // pre-check) are exempt; the live open itself fetches at/after
+    // startAt, and post-window practice stays allowed.
+    if (!isAdminUser(ctx.userKey) && (window.status === 'upcoming' || window.status === 'warning')) {
+      throw new HttpError(403, 'This live quiz has not started yet.');
+    }
     const ordered = seededShuffle(
       [...PYQ.questions].sort((a, b) => a.id - b.id), 20261212);
     const slice = ordered.slice(day * 40, day * 40 + 40).map((q) => {
