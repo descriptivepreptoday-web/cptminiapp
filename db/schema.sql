@@ -68,6 +68,12 @@ CREATE TABLE IF NOT EXISTS cpt_live_quizzes (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Timed admin live quizzes (12 Dec 2026): optional countdown in minutes.
+-- NULL means no timer (the original untimed behaviour). The client turns
+-- it into a shared deadline (starts_at + duration) for the quiz timer and
+-- auto-submit, mirroring the Daily PYQ live quiz.
+ALTER TABLE cpt_live_quizzes ADD COLUMN IF NOT EXISTS duration_minutes INTEGER;
+
 CREATE TABLE IF NOT EXISTS cpt_saved_questions (
   id SERIAL PRIMARY KEY,
   user_key TEXT NOT NULL,
