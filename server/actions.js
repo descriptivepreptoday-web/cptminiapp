@@ -99,12 +99,29 @@ function dailyPyqDayIndex(date) {
   return day;
 }
 
+// All-time leaderboard rank per user (same points as the leaderboard's
+// All time tab: every attempt's score summed, except live quizzes).
+// Joiners in the top 3 wear their crown in the joiners list too.
+async function allTimeRanks(store) {
+  const allAttempts = await store.listAttempts({});
+  const pointsByKey = new Map();
+  for (const a of allAttempts) {
+    if (a.kind === 'live') continue;
+    pointsByKey.set(a.userKey, (pointsByKey.get(a.userKey) || 0) + a.score);
+  }
+  const ranked = [...pointsByKey.entries()]
+    .filter(([, points]) => points > 0)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  return new Map(ranked.map(([k], i) => [k, i + 1]));
+}
+
 // Lobby joins, keyed so one mechanism serves every lobby: the Daily PYQ
 // lobby for a date ('daily-pyq:2026-12-13') and each admin-set live quiz
 // ('live:42'). Joiners come back newest first.
 async function lobbyPayload(store, lobbyKey, userKey) {
   const rows = await store.listLobbyJoins(lobbyKey);
   const profiles = await profileMap(store);
+  const ranks = await allTimeRanks(store);
   return {
     joined: userKey ? rows.some((r) => r.userKey === userKey) : false,
     count: rows.length,
@@ -113,6 +130,7 @@ async function lobbyPayload(store, lobbyKey, userKey) {
       avatar: (profiles.get(r.userKey) || {}).avatar ?? null,
       joinedAt: new Date(r.joinedAt).toISOString(),
       isMe: userKey ? r.userKey === userKey : false,
+      rank: ranks.get(r.userKey) ?? null,
     })),
   };
 }
