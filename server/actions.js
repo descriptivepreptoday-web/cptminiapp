@@ -307,6 +307,9 @@ const actions = {
     const { store, userKey } = ctx;
     await ensureUser(store, userKey, ctx.displayName);
     const user = await store.getUser(userKey);
+    if (!user || !user.avatar) {
+      throw new HttpError(400, 'Please choose a DP first — tap any face below.');
+    }
     if (user && user.username !== username) {
       const next = nextUsernameChangeAt(user);
       if (next) {
