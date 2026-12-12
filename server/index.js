@@ -11,7 +11,7 @@ const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
 const { MemoryStore, GuestStore, PgStore } = require('./store');
-const { actions, seedInitialContent, HttpError, istDate, firstAttemptBoard } = require('./actions');
+const { actions, seedInitialContent, HttpError, istDate, firstAttemptBoard, dailyPyqLiveAttempts } = require('./actions');
 const { validateInitData } = require('./telegram');
 
 const app = express();
@@ -98,15 +98,17 @@ app.get('/quiz-board', async (req, res) => {
     const kind = req.query.kind === 'daily-pyq' ? 'daily-pyq' : 'live';
     const refKey = String(req.query.refKey || '');
     if (!refKey) return res.status(400).json({ error: 'refKey required' });
-    const [attempts, users] = await Promise.all([
+    let [attempts, users] = await Promise.all([
       mainStore.listAttempts({ kind, refKey }), mainStore.listUsers(),
     ]);
+    // Daily PYQ board: live-window attempts only, ranked by marks.
+    if (kind === 'daily-pyq') attempts = dailyPyqLiveAttempts(attempts, refKey);
     const profiles = new Map(users.map((u) => [u.userKey,
       { name: u.username || u.displayName || 'Learner', avatar: u.avatar ?? null }]));
-    const board = firstAttemptBoard(attempts, profiles, '', 10);
+    const board = firstAttemptBoard(attempts, profiles, '', 10, false, kind);
     const entries = board.entries.map((e) => ({
       rank: e.rank, name: e.name, avatar: e.avatar, points: e.points,
-      marks: e.wrong != null ? Math.max(0, e.points * 0.5 - e.wrong * 0.125) : null,
+      marks: e.marks ?? (e.wrong != null ? Math.max(0, e.points * 0.5 - e.wrong * 0.125) : null),
       attempted: e.attempted ?? null,
     }));
     res.json({ kind, refKey, players: board.myStanding.players, entries });

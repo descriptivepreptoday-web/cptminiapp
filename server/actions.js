@@ -362,7 +362,29 @@ function attemptCounts(a) {
   };
 }
 
-function firstAttemptBoard(attempts, profileByKey, userKey, limit, includeZero = false) {
+// Daily PYQ marks (RRB PO Mains Computer: +0.5 per correct, −0.125 per
+// wrong, 20 marks for 40 questions). No payload (no wrong count) falls
+// back to correct-count × 0.5.
+function dailyPyqMarks(points, wrong) {
+  return Math.max(0, points * 0.5 - (wrong ?? 0) * 0.125);
+}
+
+// Live-quiz board only: attempts made inside the live window, plus a
+// 10-minute grace for late auto-submits. Practice runs after the window
+// stay in Recent Practice / personal best, but never join the live board
+// — otherwise the posted Top 10 and the in-app board drift apart.
+const DAILY_PYQ_BOARD_GRACE_MINUTES = 10;
+function dailyPyqLiveAttempts(attempts, refKey) {
+  const w = dailyPyqWindow(refKey);
+  const from = w.startAt.getTime();
+  const to = w.endAt.getTime() + DAILY_PYQ_BOARD_GRACE_MINUTES * 60 * 1000;
+  return attempts.filter((a) => {
+    const t = new Date(a.createdAt).getTime();
+    return t >= from && t <= to;
+  });
+}
+
+function firstAttemptBoard(attempts, profileByKey, userKey, limit, includeZero = false, kind) {
   const firstByKey = new Map();
   const chronological = [...attempts].sort(
     (a, b) => (new Date(a.createdAt) - new Date(b.createdAt)) || (a.id - b.id));
@@ -373,11 +395,18 @@ function firstAttemptBoard(attempts, profileByKey, userKey, limit, includeZero =
       });
     }
   }
+  // Daily PYQ ranks by MARKS (0.5 / −0.125), not by correct-answer count:
+  // ranking by count lets a player with more wrong answers outrank one
+  // with higher marks. Every other kind has no negative marking, so
+  // points (correct count) stay the ranking key there.
+  const isDailyPyq = kind === 'daily-pyq';
+  const keyOf = (v) => (isDailyPyq ? dailyPyqMarks(v.points, v.wrong) : v.points);
   const ranked = [...firstByKey.entries()]
     .map(([k, v]) => ({ userKey: k, points: v.points, at: v.at,
-      attempted: v.attempted, wrong: v.wrong }))
+      attempted: v.attempted, wrong: v.wrong,
+      marks: isDailyPyq ? keyOf(v) : null }))
     .filter((r) => includeZero || r.points > 0)
-    .sort((a, b) => b.points - a.points || a.at - b.at || a.userKey.localeCompare(b.userKey));
+    .sort((a, b) => keyOf(b) - keyOf(a) || a.at - b.at || a.userKey.localeCompare(b.userKey));
   const myIndex = ranked.findIndex((r) => r.userKey === userKey);
   // Percentile: share of this quiz's first-attempt players (zero scores
   // included) the learner outscored. Sole player = 100th percentile.
@@ -387,7 +416,7 @@ function firstAttemptBoard(attempts, profileByKey, userKey, limit, includeZero =
   if (myFirst) {
     if (allFirst.length <= 1) percentile = 100;
     else {
-      const below = allFirst.filter((v) => v.points < myFirst.points).length;
+      const below = allFirst.filter((v) => keyOf(v) < keyOf(myFirst)).length;
       percentile = Math.round((below / (allFirst.length - 1)) * 1000) / 10;
     }
   }
@@ -397,6 +426,7 @@ function firstAttemptBoard(attempts, profileByKey, userKey, limit, includeZero =
       name: (profileByKey.get(r.userKey) || {}).name || 'Learner',
       avatar: (profileByKey.get(r.userKey) || {}).avatar ?? null,
       points: r.points,
+      marks: r.marks,
       attempted: r.attempted,
       wrong: r.wrong,
       isMe: r.userKey === userKey,
@@ -404,6 +434,7 @@ function firstAttemptBoard(attempts, profileByKey, userKey, limit, includeZero =
     myStanding: {
       rank: myIndex >= 0 ? myIndex + 1 : null,
       points: (firstByKey.get(userKey) || {}).points ?? 0,
+      marks: myFirst ? keyOf(myFirst) : null,
       percentile,
       players: allFirst.length,
     },
@@ -954,7 +985,7 @@ const actions = {
     if (!quiz) throw new HttpError(404, 'That live quiz does not exist.');
     const attempts = await store.listAttempts({ kind: 'live', refKey: String(id) });
     const profiles = await profileMap(store);
-    const board = firstAttemptBoard(attempts, profiles, userKey, 20);
+    const board = firstAttemptBoard(attempts, profiles, userKey, 20, false, 'live');
     return { title: quiz.title, total: quiz.questions.length,
       entries: board.entries, myStanding: board.myStanding };
   },
@@ -968,7 +999,7 @@ const actions = {
     const stored = quiz ? quiz.questions.length : 0;
     const total = stored || attempts.reduce((m, a) => Math.max(m, a.total), 0);
     const profiles = await profileMap(store);
-    const board = firstAttemptBoard(attempts, profiles, userKey, 10);
+    const board = firstAttemptBoard(attempts, profiles, userKey, 10, false, 'daily');
     return { total, entries: board.entries, myStanding: board.myStanding };
   },
 
@@ -980,13 +1011,15 @@ const actions = {
     const refKey = reqString(args.refKey, { min: 1, max: 40, name: 'refKey' });
     const { store, userKey } = ctx;
     await ensureUser(store, userKey, ctx.displayName);
-    const attempts = await store.listAttempts({ kind: args.kind, refKey });
+    let attempts = await store.listAttempts({ kind: args.kind, refKey });
+    // Daily PYQ board: live-window attempts only (see dailyPyqLiveAttempts).
+    if (args.kind === 'daily-pyq') attempts = dailyPyqLiveAttempts(attempts, refKey);
     const total = attempts.reduce((m, a) => Math.max(m, a.total), 0);
     const profiles = await profileMap(store);
-    const board = firstAttemptBoard(attempts, profiles, userKey, 10);
+    const board = firstAttemptBoard(attempts, profiles, userKey, 10, false, args.kind);
     // Full list of everyone who attempted (zero scorers included), so the
     // result page can show all names below the Top 10.
-    const full = firstAttemptBoard(attempts, profiles, userKey, 500, true);
+    const full = firstAttemptBoard(attempts, profiles, userKey, 500, true, args.kind);
     return { total, entries: board.entries, allEntries: full.entries, myStanding: board.myStanding };
   },
 
@@ -1000,9 +1033,10 @@ const actions = {
     const mine = await store.listAttempts({ userKey });
     const attempt = mine.find((a) => a.id === attemptId);
     if (!attempt) throw new HttpError(404, 'That attempt does not exist.');
-    const attempts = await store.listAttempts({ kind: attempt.kind, refKey: attempt.refKey });
+    let attempts = await store.listAttempts({ kind: attempt.kind, refKey: attempt.refKey });
+    if (attempt.kind === 'daily-pyq') attempts = dailyPyqLiveAttempts(attempts, attempt.refKey);
     const profiles = await profileMap(store);
-    const board = firstAttemptBoard(attempts, profiles, userKey, 10);
+    const board = firstAttemptBoard(attempts, profiles, userKey, 10, false, attempt.kind);
     return {
       id: attempt.id,
       kind: attempt.kind,
@@ -1110,4 +1144,4 @@ const actions = {
 
 function safeParse(s) { try { return JSON.parse(s); } catch (_) { return null; } }
 
-module.exports = { actions, seedInitialContent, HttpError, pollOptions, istDate, firstAttemptBoard };
+module.exports = { actions, seedInitialContent, HttpError, pollOptions, istDate, firstAttemptBoard, dailyPyqLiveAttempts };
