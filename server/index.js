@@ -265,7 +265,19 @@ app.post('/actions', async (req, res) => {
 });
 
 // Static frontend (the original client bundle).
-app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: '1h' }));
+// index.html must NEVER be cached: it points at the current hashed
+// bundle, and a cached copy leaves phones running a stale build for up
+// to an hour after a deploy (that is how the result-screen snag kept
+// reappearing after it was fixed). Hashed asset files stay cached —
+// their names change with every build, so they are safe to keep.
+app.use(express.static(path.join(__dirname, '..', 'public'), {
+  maxAge: '1h',
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith(`${path.sep}index.html`)) {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    }
+  },
+}));
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/actions') || req.path.startsWith('/api')) return next();
   res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
