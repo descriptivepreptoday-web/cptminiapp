@@ -65,11 +65,11 @@ const DAILY_PYQ_SWAPS = new Map([
 
 // RRB PO Live Quiz: one fixed start time every day (IST). Change this one
 // constant to move the live quiz. The quiz runs 15 minutes from the start.
-// Announced join time (20:33 IST): at this moment the agreement warning
+// Announced join time (20:30 IST): at this moment the agreement warning
 // appears to everyone who joined. The quiz itself starts 2 minutes later
 // (20:35) so late joiners still make it; 15 minutes from the start.
-const DAILY_PYQ_JOIN_IST = '20:33';
-const DAILY_PYQ_START_IST = '20:35';
+const DAILY_PYQ_JOIN_IST = '20:30';
+const DAILY_PYQ_START_IST = '20:32';
 const DAILY_PYQ_DURATION_MINUTES = 15;
 
 // The day's live window in IST: 'upcoming' before the join time,
@@ -209,7 +209,7 @@ function requireAdmin(userKey) {
 // owner publishes it from the admin panel.
 async function dailyPyqPublished(store) {
   // Published unless an admin explicitly unpublished (setting 'false').
-  // Pawan scheduled today's live quiz for 20:33 IST on 12 Dec 2026.
+  // Pawan scheduled today's live quiz for 20:30 IST on 12 Dec 2026.
   return (await store.getSetting('dailyPyqPublished')) !== 'false';
 }
 async function requireDailyPyqPublished(ctx) {
