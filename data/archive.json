@@ -1,0 +1,3517 @@
+{
+  "days": {
+    "2026-11-27": [
+      {
+        "stem": "Which property of a transaction states that either all of its operations are executed or none of them is done?",
+        "options": [
+          "Atomicity",
+          "Consistency",
+          "Isolation",
+          "Durability",
+          "None of These"
+        ],
+        "answerIndex": 0,
+        "explanation": "Atomicity property states that in a transaction either all of its operations are executed or nothing should be done.",
+        "topic": "database",
+        "time": "18:00",
+        "optionExplanations": [
+          "Atomicity means a transaction is all-or-nothing — either every one of its operations is executed, or none of them is done.",
+          "Consistency means a transaction takes the database from one valid state to another, obeying all its rules — not the all-or-nothing property asked here.",
+          "Isolation means concurrent transactions do not interfere with each other; each one runs as if it were alone.",
+          "Durability means that once a transaction is committed, its changes survive even a system failure.",
+          "One of the options above is correct — Atomicity — so 'None of These' does not apply."
+        ]
+      },
+      {
+        "stem": "A computer that can be accessed by users across a network mainly or exclusively for storing and supplying data files is known as ______?",
+        "options": [
+          "application server",
+          "data server",
+          "distributed server",
+          "file server",
+          "None of these"
+        ],
+        "answerIndex": 3,
+        "explanation": "A computer that can be accessed by users across a network mainly or exclusively for storing and supplying data files is known as a file server",
+        "topic": "networking",
+        "time": "19:00",
+        "optionExplanations": [
+          "An application server hosts and runs application programs for client machines; it is not dedicated mainly to storing and supplying data files.",
+          "Not the standard term for this role — the machine dedicated to files has its own specific name below.",
+          "There is no standard 'distributed server' role for this; distribution describes how a system is spread across machines, not this file-storing role.",
+          "A file server is a computer on a network dedicated mainly to storing data files and supplying them to the users who access it — exactly this description.",
+          "One of the options is correct — file server — so 'None of these' does not apply."
+        ]
+      },
+      {
+        "stem": "What is the full form of CAD?",
+        "options": [
+          "Computer-Aided Design",
+          "Computer-Aided Engineering",
+          "Computer Aided Instruction",
+          "Common Information Model",
+          "Command Line Interface"
+        ],
+        "answerIndex": 0,
+        "explanation": "CAD: Computer-Aided Design",
+        "topic": "abbreviations",
+        "time": "20:00",
+        "optionExplanations": [
+          "CAD stands for Computer-Aided Design — software used to create, draft and modify designs and technical drawings.",
+          "That expansion belongs to CAE (Computer-Aided Engineering) — engineering analysis software — not CAD.",
+          "That is CAI — using computers for teaching and instruction — not CAD.",
+          "That is CIM, a standard for describing IT management information — not CAD.",
+          "That is CLI, the text-based command line way of interacting with a computer — not CAD."
+        ]
+      },
+      {
+        "stem": "Which of the following are the important functions of the Operating System?",
+        "options": [
+          "Job Accounting",
+          "Error Detecting Aids",
+          "Coordination between other software and users",
+          "Device Management",
+          "All the above"
+        ],
+        "answerIndex": 4,
+        "explanation": "Security Control over system performance Job Accounting Error detecting aids Coordination between other software and users Memory Management Processor Management Device Management",
+        "topic": "os",
+        "time": "21:00",
+        "optionExplanations": [
+          "Job accounting — keeping track of the time and resources used by each job — is a genuine operating-system function.",
+          "Error-detecting aids — monitoring the system and reporting errors — are a genuine operating-system function.",
+          "The OS does coordinate between application software, hardware and the user — a genuine function.",
+          "Device management — controlling input/output devices through drivers — is a core operating-system function.",
+          "Every option listed is a genuine OS function, so 'All the above' is the correct answer."
+        ]
+      }
+    ],
+    "2026-11-28": [
+      {
+        "stem": "The first computer mouse was developed by _____________?",
+        "options": [
+          "Douglas Engelbart",
+          "William English",
+          "Daniel Cougher",
+          "Robert Zawaski",
+          "William Henry"
+        ],
+        "answerIndex": 0,
+        "explanation": "Development of the mouse began in the early 1960s by SRI International's Douglas Engelbart, while he was exploring the interactions between humans and computers. Bill English, then the chief engineer at SRI, built the first computer mouse prototype in 1964.",
+        "topic": "hardware",
+        "time": "08:00",
+        "optionExplanations": [
+          "Douglas Engelbart of SRI International developed the first computer mouse in the early 1960s and demonstrated it publicly in 1968.",
+          "William (Bill) English was Engelbart's chief engineer who helped build the mouse — the invention is credited to Engelbart.",
+          "Not a name associated with the invention of the mouse.",
+          "Not a name associated with the invention of the mouse.",
+          "Not a name associated with the invention of the mouse."
+        ]
+      },
+      {
+        "stem": "How many columns are there in the old version of MS Excel?",
+        "options": [
+          "242",
+          "246",
+          "254",
+          "256",
+          "266"
+        ],
+        "answerIndex": 3,
+        "explanation": "In older versions of Excel (2003 and prior), the last column was IV which is 256 columns.",
+        "topic": "ms-office",
+        "time": "09:00",
+        "optionExplanations": [
+          "Not the count — the old Excel's columns run from A to IV, which is more than 242.",
+          "Not the count — the columns of Excel 2003 and earlier go up to IV.",
+          "Close, but two short — the last column, IV, is the 256th.",
+          "Excel 2003 and earlier had exactly 256 columns, ending at column IV.",
+          "Too many — 266 exceeds the old 256-column limit (modern Excel has 16,384 columns)."
+        ]
+      },
+      {
+        "stem": "Which of the following is the first computer virus?",
+        "options": [
+          "Mcafree",
+          "Creepers",
+          "Firewall",
+          "Trojan",
+          "Harle"
+        ],
+        "answerIndex": 1,
+        "explanation": "The first computer virus is most frequently referred to as the creeper virus.",
+        "topic": "security",
+        "time": "10:00",
+        "optionExplanations": [
+          "McAfee is an antivirus company and its software — a protection tool, not a virus (and it is spelt 'McAfee').",
+          "Creeper (1971) is regarded as the first computer virus — it moved across ARPANET displaying 'I'm the creeper, catch me if you can!'.",
+          "A firewall is a security barrier that filters network traffic — it protects against viruses; it is not one.",
+          "A Trojan is a category of malware that disguises itself as legitimate software — a type, not the first virus.",
+          "No virus by this name is recorded as the first computer virus."
+        ]
+      },
+      {
+        "stem": "What does 'S' stand for in BASIC?",
+        "options": [
+          "Symbolic",
+          "System",
+          "Standard",
+          "Subject",
+          "Service"
+        ],
+        "answerIndex": 0,
+        "explanation": "BASIC: Beginner All-Purpose Symbolic Instruction Code.",
+        "topic": "fundamentals",
+        "time": "11:00",
+        "optionExplanations": [
+          "BASIC = Beginner's All-purpose Symbolic Instruction Code — the 'S' stands for Symbolic.",
+          "'System' appears in other expansions, but not in BASIC.",
+          "Not a part of the BASIC expansion.",
+          "Not a part of the BASIC expansion.",
+          "Not a part of the BASIC expansion."
+        ]
+      },
+      {
+        "stem": "Devices that connect LANs and work at the data link layer are called ______________?",
+        "options": [
+          "Hub",
+          "Tunnel",
+          "Bridges",
+          "HDLC",
+          "All the above"
+        ],
+        "answerIndex": 2,
+        "explanation": "Bridge devices connect and facilitate communication between two distinct networks at the data link layer of the Open System Interconnect (OSI) model.",
+        "topic": "networking",
+        "time": "12:00",
+        "optionExplanations": [
+          "A hub connects devices inside one LAN and broadcasts data to all its ports; it does not link separate LANs at the data link layer.",
+          "A tunnel is a technique for carrying one protocol inside another — not a LAN-connecting device.",
+          "A bridge connects LANs and works at the data link layer (Layer 2) of the OSI model, forwarding frames using MAC addresses.",
+          "HDLC (High-Level Data Link Control) is a data-link protocol, not a device.",
+          "Only bridges fit the description, so 'All the above' cannot be right."
+        ]
+      },
+      {
+        "stem": "Which of the following statements is not true for first-generation computers?",
+        "options": [
+          "They are about the size of the room.",
+          "They consume more power and generate more heat.",
+          "They are made up of semiconductor transistors.",
+          "They often fail to operate.",
+          "None is true"
+        ],
+        "answerIndex": 2,
+        "explanation": "The first-generation computers are large, about the size of a room. They consume more power and also generate enormous heat. Because they use vacuum tubes as switching devices. However, transistors are semiconductor devices used in the second generation of computers.",
+        "topic": "history",
+        "time": "13:00",
+        "optionExplanations": [
+          "True for the first generation — machines like ENIAC were about the size of a room.",
+          "True — their vacuum tubes consumed a lot of power and generated enormous heat.",
+          "This is the statement that is NOT true: first-generation computers used vacuum tubes; semiconductor transistors arrived in the second generation.",
+          "True — vacuum tubes burnt out frequently, so these machines often failed to operate.",
+          "One statement above (the transistor one) is indeed not true, so this option fails."
+        ]
+      },
+      {
+        "stem": "Different components in the motherboard of a PC unit are linked together by sets of parallel electrical conducting lines. What are these lines called?",
+        "options": [
+          "Conductors",
+          "Buses",
+          "Connectors",
+          "Consecutives",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "A bus is a common pathway through which information flows from one computer component to another. This pathway is used for communication purpose and it is established between two or more computer components.",
+        "topic": "hardware",
+        "time": "14:00",
+        "optionExplanations": [
+          "A general word for anything that carries current — not the name of the motherboard's parallel line sets.",
+          "These sets of parallel electrical conducting lines are called buses — they carry data, addresses and control signals between the components of the PC.",
+          "Connectors are the plugs and sockets that join cables or cards — not the parallel conducting pathways themselves.",
+          "Not a computer-hardware term.",
+          "One option is correct — Buses — so 'None of these' does not apply."
+        ]
+      },
+      {
+        "stem": "Which is the first network system that started the Internet?",
+        "options": [
+          "INTRANET",
+          "ARPANET",
+          "INTERNET",
+          "HYPERNET",
+          "HYDRANET"
+        ],
+        "answerIndex": 1,
+        "explanation": "The Advanced Research Projects Agency Network, or ARPANET, was developed in the late 1960s and served as the first functional prototype of the Internet. ARPANET, which was first supported by the US Department of Defense, used packet switching to enable multi-computer communication across a single network.",
+        "topic": "internet",
+        "time": "15:00",
+        "optionExplanations": [
+          "An intranet is a private internal network inside an organisation — it came later and is not the Internet's starting point.",
+          "ARPANET (Advanced Research Projects Agency Network), launched in the USA in 1969, was the first network system and the foundation the Internet grew from.",
+          "The Internet is the result that grew out of ARPANET, not the first network system itself.",
+          "No foundational network by this name started the Internet.",
+          "No foundational network by this name started the Internet."
+        ]
+      },
+      {
+        "stem": "When a key is pressed on the keyboard, which standard is used for converting the keystroke into the corresponding bits?",
+        "options": [
+          "ANSI",
+          "ASCII",
+          "EBCDIC",
+          "ISO",
+          "ACET"
+        ],
+        "answerIndex": 1,
+        "explanation": "When a key is pressed on the keyboard, the ASCII standard is used for converting the keystroke into the corresponding bits.",
+        "topic": "numbers",
+        "time": "16:00",
+        "optionExplanations": [
+          "ANSI is the American standards body that approves standards — the keystroke-to-bits code itself is ASCII.",
+          "ASCII (American Standard Code for Information Interchange) is the standard used for converting a keystroke into its corresponding bits.",
+          "EBCDIC is IBM's alternative character code, used mainly on IBM mainframes — not the standard used for ordinary keyboard input.",
+          "ISO is an international standards organisation, not the character-encoding standard asked here.",
+          "Not a character-encoding standard."
+        ]
+      },
+      {
+        "stem": "Which famous computer scientist is known as the 'Father of Artificial Intelligence'?",
+        "options": [
+          "Alan Turing",
+          "John McCarthy",
+          "Charles Babbage",
+          "Tim Berners-Lee",
+          "Bill Gates"
+        ],
+        "answerIndex": 1,
+        "explanation": "John McCarthy coined the term \"Artificial Intelligence\" in 1955. (Alan Turing is the father of theoretical computer science).",
+        "topic": "history",
+        "time": "17:00",
+        "optionExplanations": [
+          "Alan Turing is the father of theoretical computer science and proposed the Turing Test — but the 'Father of AI' title goes to McCarthy.",
+          "John McCarthy coined the term 'Artificial Intelligence' for the 1956 Dartmouth workshop and is known as the Father of Artificial Intelligence.",
+          "Charles Babbage is the father of the computer (the Analytical Engine), not of AI.",
+          "Tim Berners-Lee invented the World Wide Web, not AI.",
+          "Bill Gates co-founded Microsoft; he is not called the Father of AI."
+        ]
+      },
+      {
+        "stem": "The output quality of a printer is measured in _______________?",
+        "options": [
+          "dots per sq",
+          "dots per inch",
+          "dots printer per inch",
+          "All of these",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "PPI (pixels per inch) is the input resolution of an image or photograph, and DPI (dots per inch) is the output resolution of a printer or imagesetter. When an image is reproduced as a true physical object, such as when printed onto paper, the term \"DPI\" refers to the physical dot density of the image.",
+        "topic": "hardware",
+        "time": "18:00",
+        "optionExplanations": [
+          "Incomplete — printer quality is measured per inch, not per square unit.",
+          "The output quality (resolution) of a printer is measured in DPI — dots per inch.",
+          "A garbled phrase — the unit is simply 'dots per inch'.",
+          "Only 'dots per inch' is correct, so 'All of these' fails.",
+          "One option is correct, so 'None of these' does not apply."
+        ]
+      },
+      {
+        "stem": "Which of the following is used to convert one type of number system into the other form?",
+        "options": [
+          "Modifier",
+          "Translator",
+          "Decoder",
+          "Adder",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "Decoder will convert one type of number system into another form of numbers",
+        "topic": "numbers",
+        "time": "19:00",
+        "optionExplanations": [
+          "A modifier changes or adjusts something; it is not the circuit that converts between number forms.",
+          "A translator converts one programming language into another (compiler, interpreter, assembler) — not number-system forms in hardware.",
+          "A decoder converts information from one form into another — for example, coded binary inputs into a different number form or output lines.",
+          "An adder only performs addition of binary numbers; it does not convert between forms.",
+          "One option is correct — Decoder — so 'None of these' does not apply."
+        ]
+      },
+      {
+        "stem": "Which memory appears to exist as main storage, although most of it is supported by data held in secondary storage?",
+        "options": [
+          "Core memory",
+          "Virtual memory",
+          "RAM",
+          "Dynamic memory",
+          "None of the above"
+        ],
+        "answerIndex": 1,
+        "explanation": "Virtual Memory is the memory that appears to exist as main storage although most of it is supported by data held in secondary storage, transfer between the two being made automatically as required.",
+        "topic": "memory",
+        "time": "20:00",
+        "optionExplanations": [
+          "Core memory is the old magnetic-core main memory — real, physical storage, not the kind that only appears to exist.",
+          "Virtual memory is the memory that appears to exist as main storage while most of it is actually held in secondary storage and transferred in as required — exactly this description.",
+          "RAM is the real physical main memory — not an apparent one backed by secondary storage.",
+          "Dynamic memory (DRAM) is a type of physical RAM that needs constant refreshing — real storage, not virtual.",
+          "One option is correct — Virtual memory — so this does not apply."
+        ]
+      }
+    ],
+    "2026-11-29": [
+      {
+        "stem": "What is the term given to software that has so many features that it requires considerable disk space and memory resources to run?",
+        "options": [
+          "Spyware",
+          "Freeware",
+          "Bloatware",
+          "Adware",
+          "Delaware"
+        ],
+        "answerIndex": 2,
+        "explanation": "Software comes to be known as Bloatware when it becomes so unwieldy that its functionality is drowned out by its useless features. This is also known as software bloat.",
+        "topic": "networking",
+        "time": "08:00",
+        "optionExplanations": [
+          "Spyware secretly monitors the user and collects their information — a privacy threat, not the term for feature-stuffed heavy software.",
+          "Freeware is software available free of charge — that describes its price, not its size or heaviness.",
+          "Software that has so many features it becomes unwieldy and eats up considerable disk space and memory is called bloatware (software bloat).",
+          "Adware is defined by the unwanted advertisements it displays, not by heaviness.",
+          "Delaware is a US state, not a software category."
+        ]
+      },
+      {
+        "stem": "Which of the following is/are special-purpose registers used by CPU?",
+        "options": [
+          "Program counter (PC)",
+          "Stack pointer (SP)",
+          "Instruction register",
+          "Memory address register",
+          "All of the above"
+        ],
+        "answerIndex": 4,
+        "explanation": "A central processing unit, often known as a processor, has numerous special-purpose registers for various uses. They are the Memory address register, Instruction register and PC.",
+        "topic": "memory",
+        "time": "09:00",
+        "optionExplanations": [
+          "The Program Counter (PC) is a special-purpose register — it holds the address of the next instruction to execute.",
+          "The Stack Pointer (SP) is a special-purpose register — it points to the top of the stack.",
+          "The Instruction Register is a special-purpose register — it holds the instruction currently being executed.",
+          "The Memory Address Register is a special-purpose register — it holds the address of the memory location being accessed.",
+          "All four named registers are special-purpose CPU registers, so 'All of the above' is correct."
+        ]
+      },
+      {
+        "stem": "______ is a non-volatile memory chip used for storage and transferring data between a personal computer (PC) and digital devices.",
+        "options": [
+          "Optical Disk",
+          "Hard Drive",
+          "Magnetic Tape",
+          "Floppy Disk",
+          "Flash Memory"
+        ],
+        "answerIndex": 4,
+        "explanation": "Is a non-volatile memory chip used for storage and transferring data between a personal computer (PC) and digital devices. It can be electronically reprogrammed and erased. It is often found in USB flash drives, MP3 players, digital cameras, and solid-state drives.",
+        "topic": "memory",
+        "time": "10:00",
+        "optionExplanations": [
+          "An optical disk (CD/DVD) is a disc read by a laser — a storage medium, not a memory chip.",
+          "A hard drive is a magnetic-disk storage device fitted inside the computer — not a memory chip used across devices.",
+          "Magnetic tape is a sequential storage medium used mainly for backups — not a memory chip.",
+          "A floppy disk is an old magnetic-disk medium — not a non-volatile memory chip.",
+          "Flash memory is a non-volatile memory chip — used in pen drives, memory cards and SSDs — for storing and transferring data between a PC and digital devices."
+        ]
+      },
+      {
+        "stem": "What is a simulated experience generated by a computer like visiting outer space or stepping on Moon?",
+        "options": [
+          "Extended Reality",
+          "Virtual Reality",
+          "Augmented Reality",
+          "Snooping",
+          "Eavesdropping"
+        ],
+        "answerIndex": 1,
+        "explanation": "Virtual reality basically means 'near-reality’; it usually refers to a specific type of reality emulation which is simulated experience generated by a computer.",
+        "topic": "fundamentals",
+        "time": "11:00",
+        "optionExplanations": [
+          "Extended Reality (XR) is the umbrella term covering VR, AR and MR — broader than the fully simulated experience described here.",
+          "Virtual Reality is a computer-generated simulated experience — like visiting outer space or stepping on the Moon — that immerses the user in a virtual world.",
+          "Augmented Reality overlays digital content onto the real world instead of replacing it with a fully simulated experience.",
+          "Snooping is secretly watching data or someone's activity — a security term, not a simulated experience.",
+          "Eavesdropping is secretly listening in on communications — a security term, not a simulated experience."
+        ]
+      },
+      {
+        "stem": "Which among the following is a cloud computing platform and infrastructure created by Microsoft?",
+        "options": [
+          "Simple Storage Service",
+          "Atmos",
+          "Openstack Swift",
+          "OceanStore",
+          "Azure"
+        ],
+        "answerIndex": 4,
+        "explanation": "Microsoft is a cloud computing platform and infrastructure created by Microsoft for building, deploying, and managing applications and services through a global network of Microsoft-managed data centers. Azure was announced in October 2008 and released on 1 February 2010 as Windows Azure, before being renamed to Microsoft Azure on 25 March 2014.",
+        "topic": "banking-tech",
+        "time": "12:00",
+        "optionExplanations": [
+          "Simple Storage Service (S3) is Amazon's storage service, part of AWS — not Microsoft's platform.",
+          "Atmos is Dell EMC's cloud storage platform, not Microsoft's.",
+          "OpenStack Swift is the open-source OpenStack object-storage component, not Microsoft's platform.",
+          "OceanStore was a research storage project (UC Berkeley), not Microsoft's commercial platform.",
+          "Microsoft Azure is the cloud computing platform and infrastructure created by Microsoft for building, deploying and managing applications and services."
+        ]
+      },
+      {
+        "stem": "A ______ is a device that not only provides surge protection, but also furnishes your computer with battery backup power during a power outage.",
+        "options": [
+          "USB",
+          "UPS",
+          "URC",
+          "Battery Strip",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "UPS is a device that not only provides surge protection, but also furnishes your computer with battery backup power during a power outage.",
+        "topic": "fundamentals",
+        "time": "13:00",
+        "optionExplanations": [
+          "USB is a standard for connecting devices and transferring data — it provides no power backup.",
+          "A UPS (Uninterruptible Power Supply) not only provides surge protection but also furnishes battery backup power during a power outage — exactly this device.",
+          "Not a power-backup device.",
+          "There is no such device category — a plain power strip only adds outlets and gives no battery backup.",
+          "One option is correct — UPS — so 'None of these' does not apply."
+        ]
+      },
+      {
+        "stem": "Which of the following contains information about a single 'entity' in the database like a person, place, event, or thing?",
+        "options": [
+          "Query",
+          "Tool",
+          "Range",
+          "Table",
+          "Relation"
+        ],
+        "answerIndex": 3,
+        "explanation": "The table contains information about a single ‘entity’ in the database like a person, place, event, or thing.",
+        "topic": "database",
+        "time": "14:00",
+        "optionExplanations": [
+          "A query is a request to retrieve or manipulate data stored in the database — it does not itself contain an entity's information.",
+          "'Tool' is a generic word, not the database structure that stores one entity's information.",
+          "A range is a selection of cells or values (as in spreadsheets), not the entity store of a database.",
+          "A table contains information about a single 'entity' in the database — a person, place, event or thing — organised in rows and columns.",
+          "'Relation' is the formal relational-theory word behind a table; the database structure described here — holding one entity's information — is the table."
+        ]
+      },
+      {
+        "stem": "_____________ is a type of fraud in which a perpetrator uses email or other forms of contact to pose as a reliable organization or individual.",
+        "options": [
+          "Spoofing",
+          "Phishing",
+          "Spyware",
+          "Firewall",
+          "Cracker"
+        ],
+        "answerIndex": 1,
+        "explanation": "Phishing is a type of fraud in which a perpetrator uses email or other forms of contact to pose as a reliable organization or individual.",
+        "topic": "internet",
+        "time": "15:00",
+        "optionExplanations": [
+          "Spoofing is faking an identity or address (such as a forged sender ID) — a technique; the fraud of posing as a trusted body to trick people is phishing.",
+          "Phishing is the fraud in which a perpetrator uses email or other contact to pose as a reliable organisation or individual and steal sensitive information — exactly this.",
+          "Spyware is software that secretly spies on the user's activity; it does not itself pose as a trusted organisation.",
+          "A firewall is a protective barrier for network traffic — a defence, not a fraud.",
+          "A cracker is a person who breaks into systems; the pose-as-a-trusted-body fraud itself is called phishing."
+        ]
+      },
+      {
+        "stem": "What is the full form of DNS in a computer network?",
+        "options": [
+          "Domain Name System",
+          "Decimal Number System",
+          "Domain Numeric System",
+          "Dual Name System",
+          "Dual Number System"
+        ],
+        "answerIndex": 0,
+        "explanation": "With Domain Name System, DNS holds a variety of data. A domain name (also known as a computer hostname) is converted to an IP address using DNS.",
+        "topic": "abbreviations",
+        "time": "16:00",
+        "optionExplanations": [
+          "DNS stands for Domain Name System — the system that converts a domain name (hostname) into an IP address.",
+          "That is the base-10 counting system — unrelated to computer networks.",
+          "No such standard term — the middle word is 'Name', not 'Numeric'.",
+          "No such term in computer networks.",
+          "No such term in computer networks."
+        ]
+      },
+      {
+        "stem": "The diamond (rhombus) symbol in a flowchart is used for which among the following purposes?",
+        "options": [
+          "Start and end",
+          "Subroutines",
+          "Input/ Output",
+          "Labelled connectors",
+          "Conditional or decisional"
+        ],
+        "answerIndex": 4,
+        "explanation": "Conditional or decision is represented as a diamond (rhombus) showing where a decision is necessary, commonly a Yes/No question or True/False test. The conditional symbol is peculiar in that it has two arrows coming out of it, usually from the bottom point and right point, one corresponding to Yes or True, and one corresponding to No or False.",
+        "topic": "fundamentals",
+        "time": "17:00",
+        "optionExplanations": [
+          "Start and end are shown by the terminator (oval) symbol, not the diamond.",
+          "A subroutine / predefined process is shown by a rectangle with double vertical lines, not the diamond.",
+          "Input/Output is shown by a parallelogram, not the diamond.",
+          "Connectors are the small circles or arrows that join flow lines, not the diamond.",
+          "The diamond (rhombus) is the decision symbol — it marks a conditional or decisional point, commonly a Yes/No or True/False branch."
+        ]
+      },
+      {
+        "stem": "You can modify the organisation and layout of pages in a Microsoft Word document using ______.",
+        "options": [
+          "Word Processor",
+          "Page Setup",
+          "Page Down",
+          "Page Up",
+          "Spreadsheet"
+        ],
+        "answerIndex": 1,
+        "explanation": "You can modify the organization and layout of pages in a Microsoft Word document using Page Setup. You can alter the page setup of the document using the buttons in the \"Page Setup\" group on the \"Page Layout\" tab of the Ribbon.",
+        "topic": "banking-tech",
+        "time": "18:00",
+        "optionExplanations": [
+          "A word processor is the application itself (like MS Word), not the feature used to change a document's page organisation and layout.",
+          "Page Setup is where the organisation and layout of pages — margins, orientation, paper size — are modified in a Word document.",
+          "Page Down is a navigation key that moves the view down a screen — it changes nothing about the layout.",
+          "Page Up is a navigation key that moves the view up a screen — it changes nothing about the layout.",
+          "A spreadsheet (like Excel) is a different application for data in rows and columns, not Word's page-layout feature."
+        ]
+      },
+      {
+        "stem": "Which technology allows a phone to be used as a wireless modem for other devices?",
+        "options": [
+          "Bluetooth Computer Awareness for RRB PO Clerk Set 1",
+          "Tethering",
+          "NFC",
+          "GPS",
+          "Roaming"
+        ],
+        "answerIndex": 1,
+        "explanation": "Tethering (or Hotspot) allows sharing a mobile device's internet connection with other devices like laptops",
+        "topic": "networking",
+        "time": "19:00",
+        "optionExplanations": [
+          "Bluetooth is a short-range wireless link for pairing nearby devices; it is not the feature that turns a phone into a modem sharing its internet.",
+          "Tethering allows a phone to be used as a wireless modem — sharing its internet connection with other devices like laptops (also called hotspot sharing).",
+          "NFC is for very-short-range tap communication such as payments, not for sharing internet.",
+          "GPS provides location and positioning — it does not share an internet connection.",
+          "Roaming is using another operator's network when outside the home network — about coverage, not modem sharing."
+        ]
+      },
+      {
+        "stem": "Which power state saves the content of RAM (Random Access Memory) to the Hard Disk before powering off, allowing the computer to resume exactly where it left off without consuming power?",
+        "options": [
+          "Sleep",
+          "Hibernate",
+          "Restart",
+          "Log Off",
+          "Lock"
+        ],
+        "answerIndex": 1,
+        "explanation": "Saves the session to the disk (non-volatile). Sleep saves to RAM (volatile).",
+        "topic": "memory",
+        "time": "20:00",
+        "optionExplanations": [
+          "Sleep keeps the session in RAM and keeps drawing a small amount of power — it does not save to the hard disk or power off.",
+          "Hibernate saves the contents of RAM to the hard disk before powering off, so the computer resumes exactly where it left off while consuming no power.",
+          "Restart reboots the system afresh — the current session is not saved for resuming.",
+          "Log Off closes the current user's session and programs; it is not a power state that resumes the session.",
+          "Lock only secures the screen behind a sign-in while everything keeps running and consuming power."
+        ]
+      },
+      {
+        "stem": "Which input device is widely used in the banking industry to process cheques by reading characters printed in magnetic ink?",
+        "options": [
+          "OCR",
+          "OMR",
+          "MICR",
+          "Barcode Reader",
+          "None of these Computer Awareness for RRB PO Clerk Set 7"
+        ],
+        "answerIndex": 2,
+        "explanation": "MICR (Magnetic Ink Character Recognition) is used specifically for processing cheques because it is highly secure and accurate.",
+        "topic": "banking-tech",
+        "time": "21:00",
+        "optionExplanations": [
+          "OCR reads ordinary printed text and converts it into editable data — it does not read magnetic-ink characters on cheques.",
+          "OMR reads marked bubbles and boxes on forms such as answer sheets, not cheque characters.",
+          "MICR (Magnetic Ink Character Recognition) reads characters printed in magnetic ink on cheques — secure and accurate, which is why the banking industry uses it for cheque processing.",
+          "A barcode reader scans the barcodes printed on products and labels, not the magnetic-ink line on a cheque.",
+          "One option is correct — MICR — so 'None of these' does not apply."
+        ]
+      }
+    ],
+    "2026-11-30": [
+      {
+        "stem": "A ______ printer uses heat-sensitive paper and is commonly found in ATMs and Point of Sale (POS) receipt machines.",
+        "options": [
+          "Laser Printer",
+          "Thermal Printer",
+          "Dot Matrix Printer",
+          "Drum Printer",
+          "Inkjet Printer"
+        ],
+        "answerIndex": 1,
+        "explanation": "Thermal printers produce images by heating coated thermal paper; they do not use ink or toner.",
+        "topic": "banking-tech",
+        "time": "08:00",
+        "optionExplanations": [
+          "A laser printer uses a laser beam and toner on a drum — it does not use heat-sensitive paper and is not the receipt printer of ATMs and POS machines.",
+          "A thermal printer produces images by heating coated heat-sensitive paper — no ink or toner — which is why ATMs and Point of Sale receipt machines use it.",
+          "A dot-matrix printer strikes an inked ribbon with pins; it does not use heat-sensitive paper.",
+          "A drum printer is an old line printer with a rotating drum and hammers — not a receipt printer.",
+          "An inkjet printer sprays liquid ink droplets onto paper; it does not use heat-sensitive paper."
+        ]
+      },
+      {
+        "stem": "Which type of computer processes data in continuous physical magnitudes (like voltage, pressure, or temperature) rather than discrete binary digits?",
+        "options": [
+          "Digital Computer",
+          "Hybrid Computer",
+          "Analog Computer",
+          "Mainframe Computer",
+          "Supercomputer"
+        ],
+        "answerIndex": 2,
+        "explanation": "Analog Computers process continuous data. (Digital uses 0s and 1s; Hybrid combines both).",
+        "topic": "numbers",
+        "time": "09:00",
+        "optionExplanations": [
+          "A digital computer works on discrete binary digits (0s and 1s) — the opposite of continuous physical magnitudes.",
+          "A hybrid computer combines analog and digital processing; the purely continuous one is the analog computer.",
+          "An analog computer processes data in continuous physical magnitudes — like voltage, pressure or temperature — rather than discrete binary digits.",
+          "A mainframe is a large digital computer class defined by size and workload, not by continuous data.",
+          "A supercomputer is the fastest class of digital computer — defined by speed, not by continuous magnitudes."
+        ]
+      },
+      {
+        "stem": "Which internet standard protocol is used for sending emails from a client to a mail server?",
+        "options": [
+          "POP 3",
+          "IMAP",
+          "SMTP",
+          "HTTP",
+          "FTP"
+        ],
+        "answerIndex": 2,
+        "explanation": "SMTP (Simple Mail Transfer Protocol) is used for sending mail. POP3 and IMAP are used for receiving mail.",
+        "topic": "internet",
+        "time": "10:00",
+        "optionExplanations": [
+          "POP3 is used for receiving (downloading) email from a mail server, not for sending it.",
+          "IMAP is used for accessing and managing email stored on the server — a receiving-side protocol, not the sending one.",
+          "SMTP (Simple Mail Transfer Protocol) is the internet standard protocol used for sending emails from a client to a mail server.",
+          "HTTP transfers web pages between browsers and web servers — it is not the email-sending protocol.",
+          "FTP transfers files between computers — it is not used for sending email."
+        ]
+      },
+      {
+        "stem": "A mobile phone conversation is an example of which type of transmission, where both parties can speak and listen simultaneously?",
+        "options": [
+          "Simplex",
+          "Half-Duplex",
+          "Full-Duplex",
+          "Asynchronous",
+          "Parallel"
+        ],
+        "answerIndex": 2,
+        "explanation": "Explanation: In Full-Duplex, transmission can occur in both directions at the same time (like a two-way street).",
+        "topic": "networking",
+        "time": "11:00",
+        "optionExplanations": [
+          "Simplex transmission is one-way only, like a broadcast — both parties cannot speak and listen.",
+          "Half-duplex allows both directions but only one at a time, like a walkie-talkie — not simultaneously.",
+          "Full-duplex transmission allows both directions at the same time, so in a mobile phone conversation both parties can speak and listen simultaneously.",
+          "Asynchronous describes the timing of data (sent without a shared clock), not simultaneous two-way communication.",
+          "Parallel transmission sends several bits side by side over separate lines — about bits per transfer, not two-way conversation."
+        ]
+      },
+      {
+        "stem": "Time-sharing and online computation became possible in the ____ generation of computers?",
+        "options": [
+          "First",
+          "Second",
+          "Third",
+          "Fourth",
+          "Fifth"
+        ],
+        "answerIndex": 2,
+        "explanation": "",
+        "topic": "history",
+        "time": "12:00",
+        "optionExplanations": [
+          "First-generation machines (vacuum tubes) ran jobs one at a time in batch mode — no time-sharing.",
+          "Second-generation machines (transistors) improved batch processing, but time-sharing arrived in the next generation.",
+          "Time-sharing and online computation became possible in the third generation — integrated circuits let many users work interactively on one machine at the same time.",
+          "Fourth-generation machines (microprocessors) came after time-sharing had already become possible.",
+          "The fifth generation is centred on AI and parallel processing — long after time-sharing appeared."
+        ]
+      },
+      {
+        "stem": "In Microsoft Excel (MS Excel), which conditional formatting style shows bars in a cell range along with values?",
+        "options": [
+          "Data bars",
+          "Top/bottom rules",
+          "Highlight cell rules",
+          "Colour scales",
+          "Range bars"
+        ],
+        "answerIndex": 0,
+        "explanation": "In Excel make it very easy to visualize values in a range of cells. A longer bar represents a higher value. To add data bars: 1. Select a range 2. On the Home tab, in the Styles group, click Conditional Formatting 3. Click Data Bars and click a subtype.",
+        "topic": "banking-tech",
+        "time": "13:00",
+        "optionExplanations": [
+          "Data Bars draw a proportional bar inside each cell along with its value — a longer bar means a higher value, so values are easy to compare at a glance.",
+          "Highlights only the top or bottom items in a range, e.g. top 10 values or bottom 10 percent — not bars, just highlighted cells.",
+          "Highlights cells that meet a condition you set, e.g. greater than a number, equal to a text, or duplicate values — again, only colour highlighting, no bars.",
+          "Shades cells with a colour gradient based on value, e.g. green for high and red for low — colours, not bars.",
+          ""
+        ]
+      },
+      {
+        "stem": "_______ is a form of malware (malicious software) that hides on your device and serves you advertisements.",
+        "options": [
+          "Spyware",
+          "Adware",
+          "Malware",
+          "Firewall",
+          "Trojan"
+        ],
+        "answerIndex": 1,
+        "explanation": "Adware is a form of malware that hides on your device and serves you advertisements.",
+        "topic": "security",
+        "time": "14:00",
+        "optionExplanations": [
+          "It secretly watches what you do on your device and steals your data, like passwords. It hides — but it does not show ads.",
+          "Malware that hides on your device and shows unwanted ads and pop-ups, to earn money from clicks and views.",
+          "",
+          "A security wall that blocks harmful traffic from entering your device. It protects you — it is not malware.",
+          "Malware that pretends to be a safe file or app to trick you into installing it. It hides too, but its job is not showing ads."
+        ]
+      },
+      {
+        "stem": "Which number system is commonly used as a shortcut notation for groups of four binary digits?",
+        "options": [
+          "Binary",
+          "Decimal",
+          "Octal",
+          "Hexadecimal",
+          "None of these"
+        ],
+        "answerIndex": 3,
+        "explanation": "For representing binary digits, the hexadecimal notation is used commonly. Another advantage of using it is that a hexadecimal digit represents a nibble which is one half of a byte which has range from 00 to FF where F is 15 in decimal system.",
+        "topic": "numbers",
+        "time": "15:00",
+        "optionExplanations": [
+          "The base-2 system of 0s and 1s that computers use. It is not a shorthand — it is the long form itself.",
+          "The base-10 system we use every day (0–9). It is not used as a shortcut for binary groups.",
+          "Base-8 system, also used as a shorthand — but one octal digit stands for three bits, not four.",
+          "Base-16 system (0–9, A–F). One hex digit stands for a group of four binary digits, so it is the standard shorthand for binary.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which among the following is the reboot where the power to the system is physically turned off and back on again, causing an initial boot of the machine?",
+        "options": [
+          "Toggle",
+          "Cold booting",
+          "Warm booting",
+          "Logging oﬀ",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "Reboots can be either cold (alternatively known as hard) where the power to the system is physically turned oﬀ and back on again, causing an initial boot of the machine, or warm (alternatively known as soft) where the system restarts without the need to interrupt the power.",
+        "topic": "os",
+        "time": "16:00",
+        "optionExplanations": [
+          "A switch that turns something on or off. It is not a type of reboot.",
+          "The power is switched off and on again, so the computer starts fresh from the very beginning.",
+          "The computer restarts without cutting the power. It is quicker and skips the full start-up check.",
+          "It only signs the user out. The computer keeps running, so it is not a reboot at all.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following is NOT one of the four major data processing functions of a computer?",
+        "options": [
+          "Gathering data",
+          "Processing data into information",
+          "Analyzing the data or information",
+          "Storing the data or information",
+          "None of these Explanations:"
+        ],
+        "answerIndex": 2,
+        "explanation": "A computer has the function of taking data as input, processing it and then display output. If needed, it stores the data as well. But there is no such functionality in the computer where it can analyze the data to come out with diﬀerent conclusions.",
+        "topic": "fundamentals",
+        "time": "18:00",
+        "optionExplanations": [
+          "This is the input function. A computer takes in data through a keyboard, mouse or scanner.",
+          "This is a real function. The CPU works on raw data and turns it into useful information.",
+          "A computer does not analyse data to draw conclusions. That is not one of its four major functions.",
+          "This is the storage function. Data is saved in memory or on a disk for later use.",
+          ""
+        ]
+      },
+      {
+        "stem": "While CRAY-1 was a global milestone, what was the name of India's first indigenous supercomputer developed by C-DAC in 1991?",
+        "options": [
+          "PRATYUSH",
+          "MIHIR",
+          "PARAM 8000",
+          "SAGA-220",
+          "VIKRAM"
+        ],
+        "answerIndex": 2,
+        "explanation": "Was India's first supercomputer, developed by the Centre for Development of Advanced Computing (C-DAC) under the leadership ofDr.VijayBhatkar.",
+        "topic": "history",
+        "time": "19:00",
+        "optionExplanations": [
+          "A supercomputer at IITM Pune for weather and climate research. It came much later, not the first one.",
+          "A high-performance computer at NCMRWF, Noida, for weather forecasting. Not the first one.",
+          "Built by C-DAC (Centre for Development of Advanced Computing) and unveiled in 1991. India's first indigenous supercomputer.",
+          "Built by ISRO in 2011 for aerospace work. Not the first one.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which PowerPoint view allows you to run your presentation from the beginning, occupying the full screen to show it to an audience?",
+        "options": [
+          "Slide Sorter",
+          "Reading View",
+          "Slide Show",
+          "Normal View",
+          "Outline View"
+        ],
+        "answerIndex": 2,
+        "explanation": "Slide Show view is used for delivering the presentation to an audience.",
+        "topic": "ms-office",
+        "time": "20:00",
+        "optionExplanations": [
+          "Shows all slides as small thumbnails on one screen. Used to arrange slides, not to present them.",
+          "Shows the presentation like a document for reading on screen. It is for review, not for presenting to an audience.",
+          "Runs the presentation in full screen from the first slide. Press F5 to start. The audience sees only the slides.",
+          "The default editing view. You create and edit slides here, with the slide pane, notes and thumbnails.",
+          ""
+        ]
+      },
+      {
+        "stem": "_____ and _____ refer to the action of clicking and holding down the mouse button while moving the mouse and realigning it.",
+        "options": [
+          "Drag,Click",
+          "Drop, Drag",
+          "Drag, Drop",
+          "Click,RightClick",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "Drag and Drop refers to the action of clicking and holding down the mouse button while moving the mouse and realign it.",
+        "topic": "hardware",
+        "time": "21:00",
+        "optionExplanations": [
+          "Clicking only selects an item. It does not move it to a new place.",
+          "The order is wrong. You must drag the item first, and drop it only after moving it.",
+          "Press and hold the mouse button on an item, move it to a new place, then release the button to drop it there.",
+          "A right click opens a shortcut menu. It does not move an item on the screen.",
+          ""
+        ]
+      }
+    ],
+    "2026-12-01": [
+      {
+        "stem": "Which among the following is a program that places programs into main memory and prepares them for execution?",
+        "options": [
+          "Linker",
+          "Assembler",
+          "Dialler",
+          "Loader",
+          "Absolute entity"
+        ],
+        "answerIndex": 3,
+        "explanation": "A loader is a major component of an operating system that ensures all necessary programs and libraries are loaded, which is essential during the startup phase of running a program. It places the libraries and programs into the main memory in order to prepare them for execution.",
+        "topic": "memory",
+        "time": "08:00",
+        "optionExplanations": [
+          "A linker joins object files and libraries into one executable file. It works before the program runs.",
+          "An assembler converts assembly language code into machine code. It does not load programs into memory.",
+          "A dialler is used to connect to the internet over a telephone line. It has nothing to do with loading programs.",
+          "A loader loads a program into main memory and prepares it for execution. It is a part of the operating system.",
+          ""
+        ]
+      },
+      {
+        "stem": "The ability to recover and read deleted or damaged files from a criminal's computer is an example of a law enforcement speciality called _____________?",
+        "options": [
+          "Robotics",
+          "Simulation",
+          "Computer forensics",
+          "Animation",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "Computer forensics is the application of scientifically proven methods to gather, process, interpret, and to use digital evidence to provide a conclusive description of cyber- crime activities.",
+        "topic": "memory",
+        "time": "09:00",
+        "optionExplanations": [
+          "The science of building robots that do tasks like humans. It has nothing to do with recovering files from a computer.",
+          "Making a model of a real system on a computer to study how it works. It does not recover deleted files.",
+          "The science of recovering deleted or damaged files from a computer and using them as proof in court. Police use it to catch cyber criminals.",
+          "The art of making moving pictures and videos on a computer. It is not used for criminal investigation.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which among the following defines something that can be played and recorded and also be made a part of the live performance?",
+        "options": [
+          "Multimedia",
+          "Function Media",
+          "Distributive Media",
+          "Fraction Media",
+          "None of the above"
+        ],
+        "answerIndex": 0,
+        "explanation": "Multimedia is the field concerned with the computer-controlled integration of text, graphics, drawings, still and moving images (Video), animation, audio, and any other media where every type of information can be represented, stored, transmitted and processed digitally.",
+        "topic": "database",
+        "time": "10:00",
+        "optionExplanations": [
+          "Multimedia combines text, audio, images, animation and video in one presentation. It can be played, recorded and used in live shows.",
+          "There is no such term in computer awareness. It is only a made-up option.",
+          "There is no such term in computer awareness. It is only a made-up option.",
+          "There is no such term in computer awareness. It is only a made-up option.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which key deletes the character on the right side of the cursor without moving the cursor?",
+        "options": [
+          "Space",
+          "Enter",
+          "Back space",
+          "Delete",
+          "None of These"
+        ],
+        "answerIndex": 3,
+        "explanation": "Delete key ->Sometimes labelled as Del. ->It deletes the character which is on the right side of the cursor and does not moves the cursor. -> It also deletes the selected text.",
+        "topic": "fundamentals",
+        "time": "11:00",
+        "optionExplanations": [
+          "Space inserts a blank space. It does not delete any character.",
+          "Enter moves the cursor to the next line. It does not delete any character.",
+          "Backspace deletes the character on the left side of the cursor, not the right side.",
+          "Delete (Del) removes the character on the right side of the cursor. The cursor stays in the same place.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which one allows objects with different internal structures to have a common external interface?",
+        "options": [
+          "Encapsulation",
+          "Inheritance",
+          "Polymorphism",
+          "Message passing",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "Polymorphism -> Polymorphism allows objects with diﬀerent internal structures to have a common external interface.",
+        "topic": "fundamentals",
+        "time": "12:00",
+        "optionExplanations": [
+          "Encapsulation hides the internal details of an object and shows only what is needed. It is about hiding data, not sharing an interface.",
+          "Inheritance lets a class take properties from a parent class. It is about reusing code, not giving different objects one common interface.",
+          "In OOP (Object-Oriented Programming), Polymorphism lets objects with different internal structures share one common interface. Same interface, different behaviour.",
+          "Message passing is how objects send messages to each other to ask for work. It is how objects talk, not a shared interface.",
+          ""
+        ]
+      },
+      {
+        "stem": "You are planning on using a single network that supports 208 users. Which IP (Internet Protocol) address class would you choose to be the most efficient?",
+        "options": [
+          "Class A",
+          "Class B",
+          "Class C",
+          "Class D",
+          "Class E"
+        ],
+        "answerIndex": 2,
+        "explanation": "Class C type of IP is suﬃcient to provide connection to 208 users.",
+        "topic": "networking",
+        "time": "13:00",
+        "optionExplanations": [
+          "Made for very large networks. It supports about 16 million hosts — far too big for just 208 users.",
+          "Made for medium networks. It supports about 65,000 hosts — still much bigger than 208 users need.",
+          "Made for small networks. It supports up to 254 hosts, so it covers 208 users with almost no waste.",
+          "Reserved for multicast groups. It sends data to many devices at once and is not used to give addresses to hosts.",
+          ""
+        ]
+      },
+      {
+        "stem": "BIOS stands for _____________________________.",
+        "options": [
+          "Bias Integrated Output System",
+          "Basic Input Output System",
+          "Bias Integrated Operator System",
+          "Basic Input Output Software",
+          "Basic Integrated Output Software"
+        ],
+        "answerIndex": 1,
+        "explanation": "BIOS- basic input/output system",
+        "topic": "abbreviations",
+        "time": "14:00",
+        "optionExplanations": [
+          "Wrong words. \"Bias\" has nothing to do with BIOS — this is just a made-up full form.",
+          "BIOS is the first program that runs when you switch on the computer. It checks the hardware and starts the operating system.",
+          "Wrong words again. \"Operator\" is not part of the BIOS full form at all.",
+          "Close, but wrong. BIOS is firmware stored on a chip, not ordinary software you install.",
+          ""
+        ]
+      },
+      {
+        "stem": "A high quality CAD system uses which of the following for printing drawing and graphs?",
+        "options": [
+          "Dot matrix printer",
+          "Digital plotter",
+          "Line printer",
+          "All of the above",
+          "None of the above"
+        ],
+        "answerIndex": 1,
+        "explanation": "A high quality CAD system uses the Digital plotter for printing drawing and graphs. A digital plotter is a computer output device which draws curves and other computer graphics data on ordinary",
+        "topic": "fundamentals",
+        "time": "15:00",
+        "optionExplanations": [
+          "— Prints text with pins striking an ink ribbon. Good for bills and receipts, not for large CAD drawings.",
+          "— ✅ Correct Answer. An output device that draws large, high-quality drawings and graphs with pens. CAD (Computer-Aided Design) systems use it for blueprints and maps.",
+          "— Prints one full line of text at a time at high speed. Used for bulk text printing, not for drawings.",
+          "— Wrong, because only the digital plotter is made for printing large drawings and graphs.",
+          ""
+        ]
+      },
+      {
+        "stem": "The term \"FAT\" in computers stands for _____________?",
+        "options": [
+          "File Allocation Tree",
+          "File Allocation Table",
+          "File Allocation Graph",
+          "All the above",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "",
+        "topic": "abbreviations",
+        "time": "16:00",
+        "optionExplanations": [
+          "There is no file system called \"File Allocation Tree\". FAT uses a table, not a tree, to track files.",
+          "FAT stands for File Allocation Table. It is a file system by Microsoft that keeps a table of where each file is stored on the disk. Used in FAT12, FAT16 and FAT32.",
+          "There is no file system called \"File Allocation Graph\". The correct name uses \"Table\", not \"Graph\".",
+          "",
+          "This is wrong because one option is correct — FAT is the File Allocation Table."
+        ]
+      },
+      {
+        "stem": "An area of the microprocessor chip used to temporarily store instructions and data that the processor is likely to use frequently is termed a(n) ______________?",
+        "options": [
+          "ALU",
+          "Bus",
+          "Cache",
+          "CPU",
+          "Flash"
+        ],
+        "answerIndex": 2,
+        "explanation": "An area of the microprocessor chip used to temporarily store instructions and data that the processor is likely to use frequently is termed as Cache.",
+        "topic": "banking-tech",
+        "time": "18:00",
+        "optionExplanations": [
+          "(Arithmetic Logic Unit) — the part of the CPU that does maths and logic work, like adding and comparing. It does not store data.",
+          "— the set of wires that carry data between the CPU, memory and other parts. It moves data, it does not store it.",
+          "— a small, very fast memory on the processor chip. It keeps the instructions and data the CPU uses again and again, so the CPU gets them in no time.",
+          "(Central Processing Unit) — the brain of the computer that runs all instructions. The cache is only a small part inside it.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following converts digital signals into analog signals and vice versa?",
+        "options": [
+          "CPU",
+          "USB",
+          "MODEM",
+          "Network",
+          "ALU"
+        ],
+        "answerIndex": 2,
+        "explanation": "MODEM is responsible to convert digital signal to analogous and vice versa for the transmission and connection of computer",
+        "topic": "networking",
+        "time": "19:00",
+        "optionExplanations": [
+          "CPU is the brain of the computer. It processes data and runs programs, but it does not convert signals for transmission.",
+          "USB is a port used to connect devices like a pen drive or mouse to a computer. It does not convert digital signals into analog signals.",
+          "MODEM means Modulator-Demodulator. It changes digital signals into analog signals to send them, and changes analog signals back into digital signals to receive them.",
+          "A network is a group of connected computers that share data and resources. It is not a device that converts signals.",
+          ""
+        ]
+      },
+      {
+        "stem": "Copying a process from memory to disk to allow space for other processes is called __________?",
+        "options": [
+          "Swapping",
+          "Deadlock",
+          "Demand Paging",
+          "Page Fault",
+          "Cloud Computing"
+        ],
+        "answerIndex": 0,
+        "explanation": "Concept comes in terms of process scheduling. Scheduler removes process from CPU for duration and reduces the degree of multiprogramming. And after some time these process can again be reintroduced into main memory.",
+        "topic": "memory",
+        "time": "20:00",
+        "optionExplanations": [
+          "Swapping moves a whole process from RAM to disk to free space for other processes. It is a memory management technique of the operating system.",
+          "Deadlock is when two or more processes wait for each other forever and none can proceed. It blocks work, it does not free memory.",
+          "Demand paging loads only the needed pages of a process into RAM when required. It moves pages, not the whole process.",
+          "A page fault happens when a program asks for a page that is not in RAM. The OS then loads that page from disk.",
+          ""
+        ]
+      },
+      {
+        "stem": "Inside a GIF image, which among the following is a small program that is often embedded?",
+        "options": [
+          "Web browsers",
+          "Web bugs",
+          "Web fragments",
+          "Web sites",
+          "Web pages"
+        ],
+        "answerIndex": 1,
+        "explanation": "Web bug or web beacon is a file object that can be used in order to track the user behaviour. Unlike a cookie which can either be accepted or rejected by a user, this cannot be accepted or rejected by the user. Rather it appears as another file object inside a GIF image or for that matter as another GIF image itself",
+        "topic": "memory",
+        "time": "21:00",
+        "optionExplanations": [
+          "A web browser is a program like Chrome or Firefox used to open websites. It is not embedded inside a GIF image.",
+          "A web bug (web beacon) is a tiny invisible 1×1 GIF image embedded in a web page or email. It tracks user behaviour — IP address, browser and time of visit.",
+          "Web fragments are small parts of a web page, like a section or a link. They do not track users.",
+          "A website is a collection of web pages on the internet. It is not a small program hidden inside an image.",
+          ""
+        ]
+      }
+    ],
+    "2026-12-02": [
+      {
+        "stem": "A ____________ is a hardware device that receives analog information, such as sound or light, and records it digitally.",
+        "options": [
+          "Assembler",
+          "Interpreter",
+          "Compiler",
+          "Register",
+          "Digitizer"
+        ],
+        "answerIndex": 4,
+        "explanation": "A digitizer is a hardware device that receives analog information, such as sound or light, and records it digitally.",
+        "topic": "database",
+        "time": "08:00",
+        "optionExplanations": [
+          "An assembler is software that translates assembly language into machine code — not a hardware input device.",
+          "An interpreter is software that executes a program line by line — not a hardware device.",
+          "A compiler is software that translates a whole program into machine code — not a hardware device.",
+          "A register is a tiny, fast storage location inside the CPU — it holds data, it does not capture analog input.",
+          "A digitizer is a hardware device that receives analog information, such as sound or light, and records it digitally."
+        ]
+      },
+      {
+        "stem": "Which of the following is generally used for performing tasks like creating the structure of the relations, or deleting relation?",
+        "options": [
+          "DML (Data Manipulation Language)",
+          "Query",
+          "Relational Schema",
+          "DDL (Data Definition Language)",
+          "Relational Database"
+        ],
+        "answerIndex": 3,
+        "explanation": "The phrase \"DDL\" stands for Data Definition Language, which is utilised to carry out all other crucial functions, such erasing associated schemas and relational relationships when constructing a structural relation.",
+        "topic": "fundamentals",
+        "time": "09:00",
+        "optionExplanations": [
+          "DML works on the data inside tables — INSERT, UPDATE and DELETE. It does not change the table's structure.",
+          "A query is a request to fetch data from a database, like a SELECT statement. It does not create or delete tables.",
+          "A relational schema is the design or blueprint of a table — its columns and types. It is not a language or a command.",
+          "DDL defines the structure of a database. CREATE, ALTER and DROP commands create or delete tables (relations).",
+          ""
+        ]
+      },
+      {
+        "stem": "A __________ is a group of computer programs, usually malicious, that is used to gain unauthorized access to computers or parts of its software. They frequently conceal their own or other programs' presence.",
+        "options": [
+          "Rootkit",
+          "Trojan",
+          "Toolkit",
+          "Malware",
+          "Spyware"
+        ],
+        "answerIndex": 0,
+        "explanation": "A rootkit is a group of computer programs, usually malicious, that is used to gain unauthorized access to computers or parts of its software. They frequently conceal their own or other programs' presence.",
+        "topic": "memory",
+        "time": "10:00",
+        "optionExplanations": [
+          "A rootkit is a group of computer programs, usually malicious, used to gain unauthorised access to a computer or its software while frequently concealing its own or other programs' presence.",
+          "A Trojan disguises itself as useful software to get itself installed; concealing other programs and holding unauthorised access is the rootkit's speciality.",
+          "'Toolkit' is just a generic set of tools — not the name of this malicious program group.",
+          "Malware is the broad umbrella term for all malicious software; the specific concealment-focused group described here is the rootkit.",
+          "Spyware secretly collects information about the user; it is defined by spying, not by concealing access programs."
+        ]
+      },
+      {
+        "stem": "Which of the following is a technical standard for accessing information over a mobile wireless network?",
+        "options": [
+          "MAP",
+          "WAP",
+          "TAP",
+          "GAP",
+          "LAP"
+        ],
+        "answerIndex": 1,
+        "explanation": "Wireless Application Protocol (WAP) is a technical standard for accessing information over a mobile wireless network. It is a specification for a set of communication protocols to standardize the way that wireless devices, such as cellular telephones and radio transceivers, can be used for Internet access. A WAP browser is a web browser for mobile devices such as mobile phones that uses the protoco",
+        "topic": "networking",
+        "time": "11:00",
+        "optionExplanations": [
+          "MAP is not a standard for accessing information on mobile networks. It is only a similar-sounding option.",
+          "WAP = Wireless Application Protocol. It is a technical standard for accessing information over a mobile wireless network. Introduced in 1999, now obsolete.",
+          "TAP is not a standard for mobile internet access. It is only a similar-sounding option.",
+          "GAP is not a standard for mobile internet access. It is only a similar-sounding option.",
+          ""
+        ]
+      },
+      {
+        "stem": "SRAM retains data as long as power is supplied to the memory chip and need not be refreshed periodically. What does 'S' stand for in SRAM?",
+        "options": [
+          "Stagnant",
+          "Storage",
+          "Simple",
+          "Static",
+          "None of these"
+        ],
+        "answerIndex": 3,
+        "explanation": "SRAM retains data as long as power is provided to the memory chip and need not be refreshed periodically. SRAM stands for Static Random access memory.",
+        "topic": "memory",
+        "time": "12:00",
+        "optionExplanations": [
+          "Wrong. \"Stagnant\" means still or not moving — it has nothing to do with computer memory.",
+          "Wrong. SRAM does store data, but \"Storage\" is not what the letter S stands for here.",
+          "Wrong. \"Simple\" is just a plain English word — it is not part of the SRAM full form.",
+          "SRAM = Static Random Access Memory. \"Static\" means it holds data without refreshing, as long as power is on — unlike DRAM, which needs constant refreshing.",
+          ""
+        ]
+      },
+      {
+        "stem": "A ______ system is a small, wireless handheld computer that scans an item's tag and pulls up the current price (and any special offers) as you shop.",
+        "options": [
+          "PSS",
+          "POS",
+          "Inventory",
+          "Data mining",
+          "None of these"
+        ],
+        "answerIndex": 0,
+        "explanation": "Personal Shopping System or PSS is a handheld device that is given to customers shopping in a self-service retail market instead of a shopping cart or a trolley. This device is installed with a customer-friendly interface program or software that scans the price tags on the products and shows them the current price and various offers that may be associated with that product.",
+        "topic": "fundamentals",
+        "time": "13:00",
+        "optionExplanations": [
+          "A small wireless handheld device shoppers use in a store. It scans an item's tag and shows its price and special offers while you shop.",
+          "Point of Sale — the billing system at the checkout counter where you pay. It is not a handheld scanner.",
+          "The stock of goods a shop keeps. It is a list of items, not a scanning device.",
+          "Finding useful patterns in large amounts of data. It is a process, not a handheld device.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following is a network security device that monitors and controls incoming and outgoing network traffic based on pre-established security rules?",
+        "options": [
+          "Bridge",
+          "Firewall",
+          "Port",
+          "Domain",
+          "Protocol"
+        ],
+        "answerIndex": 1,
+        "explanation": "A firewall is a network security device used in computing that monitors and regulates incoming and outgoing network traffic following pre-established security rules.",
+        "topic": "networking",
+        "time": "14:00",
+        "optionExplanations": [
+          "A bridge connects two similar networks (LANs) and works at the data link layer. It does not check traffic against security rules.",
+          "A firewall is a network security device. It monitors and controls incoming and outgoing traffic based on pre-set security rules.",
+          "A port is a communication endpoint (like port 80 for web traffic). It is not a device that filters traffic.",
+          "A domain is a name of a website or network (like google.com). It does not control or filter network traffic.",
+          ""
+        ]
+      },
+      {
+        "stem": "Tablet PC (Personal Computer) is a type of ______ computer?",
+        "options": [
+          "Micro Computer",
+          "Mini Computer",
+          "Mainframe Computer",
+          "Embedded Computer",
+          "Nano Computer"
+        ],
+        "answerIndex": 0,
+        "explanation": "Tablet PC is a type of Microcomputer",
+        "topic": "database",
+        "time": "15:00",
+        "optionExplanations": [
+          "A microcomputer is a small, single-user computer built around a microprocessor. Desktops, laptops and tablet PCs are all microcomputers.",
+          "Mini computers are mid-sized computers, bigger than microcomputers but smaller than mainframes. A tablet is smaller and single-user, so it is not a mini computer.",
+          "Mainframe computers are large, powerful machines used by banks and big organisations for bulk data processing. A tablet is not a mainframe.",
+          "An embedded computer is built inside another device (like a washing machine or a car) to do one fixed job. A tablet is a general-purpose computer, not embedded.",
+          ""
+        ]
+      },
+      {
+        "stem": "The first graphical user interface (GUI) was developed at __________?",
+        "options": [
+          "Apple",
+          "Microsoft",
+          "Xerox Corporation",
+          "Dell",
+          "IBM"
+        ],
+        "answerIndex": 2,
+        "explanation": "The GUI was first developed at Xerox PARC by Alan Kay, Larry Tesler, Dan Ingalls, David Smith, Clarence Ellis, and some other researchers. It used windows, icons, and menus (including the first fixed drop-down menu) to support commands such as opening files, deleting files, moving files, etc.",
+        "topic": "fundamentals",
+        "time": "16:00",
+        "optionExplanations": [
+          "Wrong. Apple only popularised the GUI later — the Macintosh (1984) came after Xerox's work.",
+          "Wrong. Microsoft's Windows came even later — it was inspired by the GUI Xerox had already built.",
+          "The first GUI was built at Xerox PARC on the Xerox Alto (1973) — windows, icons and a mouse-driven cursor.",
+          "",
+          "Wrong. IBM built mainframes and the PC, but it did not invent the graphical user interface."
+        ]
+      },
+      {
+        "stem": "In HTTP (HyperText Transfer Protocol), what does the second 'T' stand for?",
+        "options": [
+          "Text",
+          "Telecommunication",
+          "Transfer",
+          "Transmitted",
+          "Transferring"
+        ],
+        "answerIndex": 2,
+        "explanation": "HTTP- Hypertext Transfer Protocol",
+        "topic": "internet",
+        "time": "17:00",
+        "optionExplanations": [
+          "'Text' is the FIRST T of HTTP (HyperText) — the question asks for the second T.",
+          "Not a part of the HTTP expansion.",
+          "HTTP = HyperText Transfer Protocol — the second 'T' stands for Transfer.",
+          "Not a part of the expansion — the word is 'Transfer'.",
+          "Not the form used in the expansion — it is the noun 'Transfer'."
+        ]
+      },
+      {
+        "stem": "The programming language \"Java\" was created by ______________?",
+        "options": [
+          "Jack Simplot",
+          "John Nauchly",
+          "James Gosling",
+          "Jory Hamington",
+          "None of the above"
+        ],
+        "answerIndex": 2,
+        "explanation": "James Gosling created Java at Sun Microsystems, where it was first released as a key element of the Java platform in May 1995.",
+        "topic": "networking",
+        "time": "18:00",
+        "optionExplanations": [
+          "American businessman who founded a potato and food company. He had nothing to do with computers or Java.",
+          "American physicist who co-invented ENIAC, one of the first general-purpose computers. Not the creator of Java.",
+          "Created Java at Sun Microsystems; it was released in May 1995. He is known as the \"Father of Java\".",
+          "",
+          "Wrong — Java has a known creator, James Gosling."
+        ]
+      },
+      {
+        "stem": "Which of the following is a connected internal network used only by businesses, such as banks, that uses web technology to share data or information?",
+        "options": [
+          "Web",
+          "Protocol",
+          "Topology",
+          "Intranet",
+          "Bus"
+        ],
+        "answerIndex": 3,
+        "explanation": "The term \"intranet\" refers to a connected internal network used only by businesses, such as banks and other financial institutions that uses web technology to share data or information.",
+        "topic": "networking",
+        "time": "19:00",
+        "optionExplanations": [
+          "Wrong. The Web (World Wide Web) is the public system of linked pages on the Internet — open to everyone, not a private business network.",
+          "Wrong. A protocol is only a set of rules for communication (like HTTP) — it is not a network itself.",
+          "Wrong. Topology is just the layout or arrangement of computers in a network — star, bus, ring — not a private network.",
+          "An intranet is a private internal network of an organisation, built with web technology to share data and information only within that business.",
+          ""
+        ]
+      },
+      {
+        "stem": "What is the term used for buying or selling of goods over the Internet?",
+        "options": [
+          "e-buying",
+          "e-selling",
+          "e-business",
+          "e-commerce",
+          "None of these"
+        ],
+        "answerIndex": 3,
+        "explanation": "Today, most people use e-commerce to perform monetary transaction (buying or selling goods) online because of the ease, convenience, and security that it provides.",
+        "topic": "internet",
+        "time": "20:00",
+        "optionExplanations": [
+          "Not a standard term. It covers only the buying side, not the whole trade.",
+          "Not a standard term either. It covers only the selling side.",
+          "The wider term for ALL business activities done online — marketing, supply chain and more — not just buying and selling.",
+          "Electronic Commerce: buying and selling goods and services over the Internet, e.g. Amazon and Flipkart.",
+          ""
+        ]
+      },
+      {
+        "stem": "Any pre-programmed formula that is used in Microsoft Excel (MS Excel) is known as ____________.",
+        "options": [
+          "Defined formula",
+          "Specified formula",
+          "Function",
+          "Defined function",
+          "Definite formula"
+        ],
+        "answerIndex": 2,
+        "explanation": "Worksheet formulas are built-in functions that are entered as part of a formula in a cell. These are the most basic functions used when learning Excel. VBA functions are built-in functions that are used in Excel's programming environment called Visual Basic for Applications (VBA).",
+        "topic": "ms-office",
+        "time": "21:00",
+        "optionExplanations": [
+          "Wrong. There is no such term in MS Excel — a formula you type yourself is just called a formula, not a \"defined formula\".",
+          "Wrong. \"Specified formula\" is not an Excel term at all — it is only a made-up distractor here.",
+          "A Function is a pre-defined formula in MS Excel — like SUM, AVERAGE or IF — that does a calculation using values called arguments.",
+          "Wrong. Excel does not call it a \"defined function\" — the correct term for a built-in, pre-written formula is simply Function.",
+          ""
+        ]
+      }
+    ],
+    "2026-12-03": [
+      {
+        "stem": "Who among the following is considered the Father of the Computer?",
+        "options": [
+          "Charles Babbage",
+          "Pascal",
+          "Herman Hollerith",
+          "Reynold Johnson",
+          "Gary Kildall"
+        ],
+        "answerIndex": 0,
+        "explanation": "Charles Babbage was considered to be the father of computing after his concept, and then later the invention of the Analytical Engine in 1837.",
+        "topic": "history",
+        "time": "08:00",
+        "optionExplanations": [
+          "Charles Babbage designed the Analytical Engine (1837) and is considered the Father of the Computer.",
+          "Blaise Pascal built an early mechanical calculator (the Pascaline, 1642) — a pioneer, but the Father of the Computer title belongs to Babbage.",
+          "Herman Hollerith built the punched-card tabulating machine used in the 1890 US census — a pioneer, but not the Father of the Computer.",
+          "Reynold Johnson led the IBM team that created the first hard disk drive (RAMAC) — not the Father of the Computer.",
+          "Gary Kildall created the CP/M operating system — not the Father of the Computer."
+        ]
+      },
+      {
+        "stem": "____________ is the automatic addition of names and addresses from a database to letters and envelopes in order to facilitate sending mail, especially advertising, to many addresses.",
+        "options": [
+          "Mail merge",
+          "Bcc",
+          "Cc",
+          "Balloons",
+          "New"
+        ],
+        "answerIndex": 0,
+        "explanation": "Is used to create multiple documents at once. These documents have identical layout, formatting, text, and graphics. Only specific sections of each document vary and are personalised.",
+        "topic": "database",
+        "time": "09:00",
+        "optionExplanations": [
+          "Mail merge is a Microsoft Word (MS Word) feature. It joins a letter template with a database list of names and addresses to make personalised letters and envelopes for many people at once.",
+          "Bcc means Blind Carbon Copy. It is a field in an email that hides the recipients' addresses from each other. It does not create letters.",
+          "Cc means Carbon Copy. It is a field in an email that sends a copy to other people, and everyone can see the addresses. It does not create letters.",
+          "In MS Word, balloons are the small boxes in the margin that show comments and tracked changes. They have nothing to do with sending mail.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following correctly names unencrypted data and encrypted data in computing?",
+        "options": [
+          "secret key, public key",
+          "public key, secret key",
+          "plain text, the cipher text",
+          "cipher text, plain text",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "In computing, unencrypted data is also known as plaintext and encrypted data is called ciphertext.",
+        "topic": "fundamentals",
+        "time": "10:00",
+        "optionExplanations": [
+          "These are keys used in encryption. They are not names of data.",
+          "Same two keys, just swapped. Still keys, not names of data.",
+          "The first blank is unencrypted data, which is plain text. The second blank is encrypted data, which is cipher text. The order matters.",
+          "Same words as the answer, but reversed. It would mean unencrypted data is cipher text, which is backwards.",
+          ""
+        ]
+      },
+      {
+        "stem": "In which network topology is every system connected directly to every other system?",
+        "options": [
+          "Star",
+          "Bus",
+          "Ring",
+          "Mesh",
+          "Mixed"
+        ],
+        "answerIndex": 3,
+        "explanation": "If each and every system in the network is connected together, such a topology is known as a Mesh Topology. In this setup, every device is connected to every other device via dedicated, direct links, oﬀering high redundancy and reliability.",
+        "topic": "networking",
+        "time": "11:00",
+        "optionExplanations": [
+          "All devices connect to one central hub or switch. If the hub fails, the whole network stops.",
+          "In a bus topology, all systems share one common backbone cable — each system is not connected directly to every other system.",
+          "Each device connects to two neighbours, forming a circle. Data travels around the ring in one direction.",
+          "Every device has a direct link to every other device. Data has many paths, so the network keeps working even if one link fails.",
+          "A mixed (hybrid) topology combines two or more topologies — it is not the one where every system connects directly to every other."
+        ]
+      },
+      {
+        "stem": "Raw, unprocessed facts, including text, numbers, images, and sounds, are called ______",
+        "options": [
+          "applets",
+          "data",
+          "metaware",
+          "product",
+          "script"
+        ],
+        "answerIndex": 1,
+        "explanation": "Raw, unprocessed facts, including text, numbers, images, and sounds, are called Data.",
+        "topic": "fundamentals",
+        "time": "12:00",
+        "optionExplanations": [
+          "Applets are small application programs (such as Java applets), not raw facts.",
+          "Raw, unprocessed facts — including text, numbers, images and sounds — are called data; processing turns data into information.",
+          "Not the term for raw, unprocessed facts.",
+          "'Product' would be an output or result, not the raw input facts.",
+          "A script is a set of instructions or code, not raw facts."
+        ]
+      },
+      {
+        "stem": "Which of the following terms is used for programs that automatically submit the search request to several search engines simultaneously?",
+        "options": [
+          "Metasearch engines",
+          "Webcrawlers",
+          "Terafinders",
+          "Megasearchers",
+          "None of the above"
+        ],
+        "answerIndex": 0,
+        "explanation": "",
+        "topic": "internet",
+        "time": "13:00",
+        "optionExplanations": [
+          "Sends your query to several search engines at once and merges all the results into one list. Examples: Dogpile, MetaCrawler.",
+          "Bots (spiders) that crawl web pages to build a search engine's index. They collect pages — they do not combine results from many engines.",
+          "Not a real term in computer awareness — a made-up option.",
+          "Not a standard term either — there is no such tool. A made-up option.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which program reports all the errors of a program along with the line numbers?",
+        "options": [
+          "Assembler",
+          "Compiler",
+          "Interpreter",
+          "Linker",
+          "Loader"
+        ],
+        "answerIndex": 1,
+        "explanation": "Compiler converts the program in a high-level language into low-level language and reports all the errors of the program along with the line numbers. C, C++ use compilers. Interpreter converts the programs in a high-level language to low-level language. It translates line by line and reports the error once after completing the translation process.",
+        "topic": "memory",
+        "time": "14:00",
+        "optionExplanations": [
+          "— converts assembly language (low-level code) into machine language. It does not check a high-level program or list its errors.",
+          "— translates the whole high-level program into machine language in one go and reports all the errors with their line numbers.",
+          "— converts and runs a high-level program line by line. It stops at the first error, so it cannot list all errors at once.",
+          "— joins different parts of a program (object files and libraries) into one final program. It does not translate or check the code.",
+          ""
+        ]
+      },
+      {
+        "stem": "_________ is a program that appears or pretends to be a genuine application, but actually causes damage to the executable files on the computer.",
+        "options": [
+          "Trojan horse",
+          "Adware",
+          "Spyware",
+          "Worm",
+          "Viruses"
+        ],
+        "answerIndex": 0,
+        "explanation": "Trojan horse is a malicious program which looks like a normal program and is accompanied with useful application like computer games. When you run the game, the Trojan horse gets activated and destroys the information in the background.",
+        "topic": "database",
+        "time": "15:00",
+        "optionExplanations": [
+          "Looks like a real, useful app, but secretly damages files and steals data once you run it. Named after the wooden horse of Troy.",
+          "Shows unwanted ads on your device. It annoys you, but it does not pretend to be a useful app.",
+          "Secretly watches what you do and steals your info, like passwords. It hides in the background — it does not act as a genuine app.",
+          "A virus-like program that copies itself and spreads to other computers on its own. It does not need to pretend to be a real app.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which process of decomposing a problem (program) into a set of modules so as to reduce the overall complexity of the problem?",
+        "options": [
+          "Polymorphism",
+          "Modularity",
+          "Hierarchy",
+          "Abstraction",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "Modularity -> Modularity is the process of decomposing a problem (program) into a set of modules so as to reduce the overall complexity of the problem.",
+        "topic": "memory",
+        "time": "16:00",
+        "optionExplanations": [
+          "Polymorphism is an OOP concept — one interface taking many forms (overloading/overriding) — not the decomposition of a problem into modules.",
+          "Modularity is the process of decomposing a problem (program) into a set of modules so as to reduce the overall complexity of the problem.",
+          "Hierarchy describes arrangement in levels; it is not the name of this decomposition process.",
+          "Abstraction hides internal details and shows only the essentials — related to design, but not the module-decomposition process asked here.",
+          "One option is correct — Modularity — so 'None of these' does not apply."
+        ]
+      },
+      {
+        "stem": "Which of the following describes a situation in which one person or program successfully masquerades as another by falsifying data?",
+        "options": [
+          "Authentication",
+          "Spoofing",
+          "Altering",
+          "Malpractice",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "Represents user identity and describes a situation in which one person or program successfully masquerades as another by falsifying data.",
+        "topic": "memory",
+        "time": "17:00",
+        "optionExplanations": [
+          "Authentication means proving your real identity, like entering a password. It is the opposite of pretending to be someone else.",
+          "Spoofing is when a person or program pretends to be someone else by falsifying data, to gain an unfair advantage. E.g. a fake email sender or fake caller ID.",
+          "Altering means changing data, but it does not mean pretending to be another person or program.",
+          "Malpractice means wrong or careless professional behaviour. It is not a cyber attack or identity trick.",
+          ""
+        ]
+      },
+      {
+        "stem": "A technique for searching special databases, called data warehouses, looking for related information and patterns is called _____.",
+        "options": [
+          "Data redundancy",
+          "Data mining",
+          "Data integrity",
+          "Data programming",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "A technique for searching special databases, called data warehouses, looking for related information and patterns is called Data mining.",
+        "topic": "database",
+        "time": "18:00",
+        "optionExplanations": [
+          "Same data stored again and again in many places. It wastes space and causes errors.",
+          "Searches large data sets in data warehouses and finds hidden patterns in them.",
+          "Means data is correct and complete. It does not search for patterns.",
+          "Writing computer programs. It has nothing to do with searching data warehouses.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which machine-readable code consists of a series of parallel black and white lines of varying widths, commonly used on product packaging for inventory scanning?",
+        "options": [
+          "QR Code",
+          "Barcode",
+          "MICR Code",
+          "OMR Code",
+          "ASCII Code"
+        ],
+        "answerIndex": 1,
+        "explanation": "A Barcode represents data with bars of varying widths, read by an optical scanner.",
+        "topic": "fundamentals",
+        "time": "19:00",
+        "optionExplanations": [
+          "A QR code is a two-dimensional square matrix of small squares — not a series of parallel lines.",
+          "A barcode is the machine-readable code of parallel black and white lines of varying widths, printed on product packaging and read by scanners for inventory.",
+          "MICR characters are printed in magnetic ink on cheques and read magnetically — not parallel lines on packaging.",
+          "OMR reads shaded marks and bubbles on forms; it is not a line pattern printed on products.",
+          "ASCII is a character-encoding standard for representing text, not a printed line pattern."
+        ]
+      },
+      {
+        "stem": "1 Megabyte (MB) = 1024 _______.",
+        "options": [
+          "Bytes",
+          "Kilobytes",
+          "Gigabyte",
+          "Terrabyte",
+          "Petabyte"
+        ],
+        "answerIndex": 1,
+        "explanation": "1 Megabyte = 1024 Kilobytes.",
+        "topic": "numbers",
+        "time": "20:00",
+        "optionExplanations": [
+          "— 1 Kilobyte (KB) = 1024 bytes. 1 Megabyte is much bigger than 1024 bytes, so this is too small.",
+          "— 1 Megabyte (MB) = 1024 Kilobytes (KB). Computers use binary (base-2), so each bigger unit is 1024 times the smaller one.",
+          "— 1 Gigabyte (GB) = 1024 Megabytes. It is bigger than a Megabyte, not smaller.",
+          "— 1 Terabyte (TB) = 1024 Gigabytes. It is far bigger than a Megabyte.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which hardware component converts AC power from the wall outlet into DC power suitable for the internal components of the computer?",
+        "options": [
+          "UPS",
+          "Motherboard",
+          "SMPS",
+          "CPU Fan",
+          "Inverter"
+        ],
+        "answerIndex": 2,
+        "explanation": "SMPS (Switched-Mode Power Supply) converts high-voltage AC to low-voltage DC for the computer.",
+        "topic": "database",
+        "time": "21:00",
+        "optionExplanations": [
+          "— UPS = Uninterruptible Power Supply. It gives backup power during a power cut. It does not convert AC to DC for the parts inside the computer.",
+          "— The main circuit board that connects the CPU, memory and other parts. It uses power but does not convert it.",
+          "— SMPS = Switched-Mode Power Supply. It converts high-voltage AC from the wall outlet into low-voltage DC that the computer's internal parts need.",
+          "— A small fan that cools the CPU (Central Processing Unit). It only removes heat; it does not supply power.",
+          ""
+        ]
+      }
+    ],
+    "2026-12-04": [
+      {
+        "stem": "Which of the following technologies converts scanned images of handwritten, typewritten or printed text into machine-encoded text that can be edited?",
+        "options": [
+          "MICR",
+          "OMR",
+          "OCR",
+          "Barcode Reader",
+          "Biometrics"
+        ],
+        "answerIndex": 2,
+        "explanation": "(Optical Character Recognition)analyzesthe light and dark patterns of an image to identify characters and convert them into digital text.",
+        "topic": "fundamentals",
+        "time": "08:00",
+        "optionExplanations": [
+          "— MICR = Magnetic Ink Character Recognition. It reads characters printed in magnetic ink, used by banks to process cheques. It does not read scanned text images.",
+          "— OMR = Optical Mark Recognition. It reads marks like ticked boxes on forms and answer sheets. It reads marks, not full text.",
+          "— OCR = Optical Character Recognition. It reads scanned images of printed or handwritten text and turns them into editable, searchable digital text.",
+          "— It reads barcodes — parallel black and white lines on product packs. It reads product codes, not text from documents.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which layer is the topmost (7th) layer of the OSI (Open Systems Interconnection) model?",
+        "options": [
+          "Presentation",
+          "Session",
+          "Application",
+          "Transport",
+          "Data Link"
+        ],
+        "answerIndex": 2,
+        "explanation": "The top layer of an OSI model (layer seven) is the application layer that delivers network services or protocols that comply with an end-user's data to the end-user.",
+        "topic": "fundamentals",
+        "time": "09:00",
+        "optionExplanations": [
+          "— Layer 6 of the OSI model. It formats, encrypts and compresses data for the Application layer. It sits just below the top layer.",
+          "— Layer 5 of the OSI model. It opens, manages and closes sessions between two computers. It is below the Presentation layer.",
+          "— Layer 7, the topmost layer of the OSI model. It is closest to the user and gives apps access to network services like HTTP, DNS and SMTP.",
+          "— Layer 4 of the OSI model. It delivers data end-to-end between computers (TCP, UDP). It works far below the top layer.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which application in the Microsoft Office suite is a Personal Information Manager (PIM) used for email, calendaring, and tasks?",
+        "options": [
+          "MS Access",
+          "MS Excel",
+          "MS Outlook",
+          "MS PowerPoint",
+          "MS OneNote"
+        ],
+        "answerIndex": 2,
+        "explanation": "Outlook is the standard PIM (Personal Information Manager) and email client in MS Office",
+        "topic": "banking-tech",
+        "time": "10:00",
+        "optionExplanations": [
+          "— A database program in MS Office. It stores and manages data in tables. It does not handle email or calendars.",
+          "— A spreadsheet program. It works with numbers, tables and charts. It is not an email or calendar tool.",
+          "— PIM = Personal Information Manager. Outlook manages email, calendar, contacts and tasks in one place.",
+          "— A presentation program. It makes slides for talks. It does not manage email or tasks.",
+          ""
+        ]
+      },
+      {
+        "stem": "In files, the ______ key is associated with each record and is used to differentiate among different records.",
+        "options": [
+          "Unique Key",
+          "Secondary Key",
+          "Primary Key",
+          "Index Key",
+          "Temporary Key"
+        ],
+        "answerIndex": 2,
+        "explanation": "In files, there is a key associated with each record which is used to differentiate among different records. For every file, there is at least one unique set of keys. Such a key is called the primary key.",
+        "topic": "database",
+        "time": "12:00",
+        "optionExplanations": [
+          "— A unique key also avoids duplicate values, but it is not the main key used to identify each record.",
+          "— A secondary key is used only to search or sort records faster, not to identify them uniquely.",
+          "— Primary Key = the key that identifies each record uniquely. No two records can have the same primary key value.",
+          "— An index key helps find records quickly, like an index in a book — it does not identify records uniquely.",
+          ""
+        ]
+      },
+      {
+        "stem": "On which of the following models does the working of Bluetooth devices depend?",
+        "options": [
+          "Client/server",
+          "Peer-to-peer",
+          "Master/slave",
+          "Analog/digital",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "The working of Bluetooth devices is based on a master/slave model. This model contains 266 devices out of which one is a master device and 255 and slave devices. Any device can be master and the master device can select up to seven slave devices and communicate with them simultaneously.",
+        "topic": "fundamentals",
+        "time": "13:00",
+        "optionExplanations": [
+          "A network model where clients request services from a central server. Not how Bluetooth links devices.",
+          "Devices talk directly as equals, with no controller. Bluetooth slaves can only talk through the master.",
+          "Bluetooth devices form a piconet on this model. One master controls the timing, and up to 7 slaves stay active (255 parked).",
+          "These are types of signals, not a network model. Bluetooth is a digital wireless technology.",
+          ""
+        ]
+      },
+      {
+        "stem": "________ is an image file format widely used for web graphics because it supports transparent backgrounds and lossless compression.",
+        "options": [
+          "JPEG",
+          "BMP",
+          "PNG",
+          "TXT",
+          "RAW"
+        ],
+        "answerIndex": 2,
+        "explanation": "(Portable Network Graphics) is preferred for web graphics when transparency is needed. (JPEG does not support transparency).",
+        "topic": "fundamentals",
+        "time": "14:00",
+        "optionExplanations": [
+          "Joint Photographic Experts Group. Lossy compression, best for photos — but it cannot show transparent backgrounds.",
+          "Bitmap image format. An old Windows format with almost no compression, so files are very large.",
+          "Portable Network Graphics. Lossless compression and full transparency — the standard choice for logos and web graphics.",
+          "A plain text file, not an image format at all.",
+          ""
+        ]
+      },
+      {
+        "stem": "While GPS (Global Positioning System) is used for finding location, which computer system is designed to capture, store, manipulate, analyse, manage, and present all types of geographical data?",
+        "options": [
+          "GUI (Graphical User Interface)",
+          "GIS (Geographic Information System)",
+          "GPRS (General Packet Radio Service)",
+          "GSM (Global System for Mobile)",
+          "HTML"
+        ],
+        "answerIndex": 1,
+        "explanation": "GIS is a framework for gathering, managing, and analyzing data rooted in the science of geography (used by mapmakers and urban planners).3",
+        "topic": "networking",
+        "time": "15:00",
+        "optionExplanations": [
+          "A GUI is the graphical interface of icons and windows a user interacts with — it does not manage geographical data.",
+          "GIS (Geographic Information System) is designed to capture, store, manipulate, analyse, manage and present all types of geographical data.",
+          "GPRS is a mobile data service ('2.5G') for packet data on GSM networks — a communication service, not a geographical-data system.",
+          "GSM is the mobile telephony standard — about phone networks, not geographical data.",
+          "HTML is the markup language used to build web pages — unrelated to geographical data."
+        ]
+      },
+      {
+        "stem": "What is the hexadecimal equivalent of the decimal number 15?",
+        "options": [
+          "A",
+          "C",
+          "E",
+          "F",
+          "10"
+        ],
+        "answerIndex": 3,
+        "explanation": "In Hexadecimal (Base 16), numbers 10-15 are represented by letters A-F.32 15 is represented by F.",
+        "topic": "numbers",
+        "time": "17:00",
+        "optionExplanations": [
+          "A in hexadecimal equals decimal 10, not 15.",
+          "C in hexadecimal equals decimal 12, not 15.",
+          "E in hexadecimal equals decimal 14 — one short of 15.",
+          "In hexadecimal (base 16), the values 10 to 15 are written as A to F — so decimal 15 is F.",
+          "'10' in hexadecimal means sixteen in decimal, not fifteen."
+        ]
+      },
+      {
+        "stem": "What command should be used to clear the screen and show the operating system prompt on the screen's first line?",
+        "options": [
+          "Cd",
+          "Md",
+          "Cls",
+          "Clx",
+          "Ex"
+        ],
+        "answerIndex": 2,
+        "explanation": "In computing, CLS (for the clear screen) is a command used by the command-line interpreter's COMMAND.",
+        "topic": "networking",
+        "time": "19:00",
+        "optionExplanations": [
+          "— Cd means \"change directory\". It moves you to a different folder, it does not clear the screen.",
+          "— Md means \"make directory\". It creates a new folder, it does not clear the screen.",
+          "— CLS = Clear Screen. It clears the screen in MS-DOS (Microsoft Disk Operating System) and shows the operating system prompt on the first line.",
+          "— This is not a real DOS command at all — it is only a made-up distractor.",
+          ""
+        ]
+      }
+    ],
+    "2026-12-05": [
+      {
+        "stem": "________ is software which has its source code freely available for use, viewing, modification, and redistribution.",
+        "options": [
+          "Source code",
+          "Free code",
+          "Open source",
+          "Free Software",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "Open Source is software which has its source code freely available for use, viewing, modification, and redistribution.",
+        "topic": "programming",
+        "time": "08:00",
+        "optionExplanations": [
+          "— Source code is the human-readable program written by a programmer. It is only one part of a software — not a type of software.",
+          "— \"Free code\" is not a standard software term in exams. It only means code available at no cost, not that you can view or change it.",
+          "— Open source software is software whose source code is freely available for anyone to use, view, modify and share. Examples: Linux, Firefox, LibreOffice.",
+          "— Free Software is about the freedom to run, study, change and share software (FSF idea). It is close, but the textbook name for this definition in exams is Open Source.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following is not an example of a Database Management System (DBMS)?",
+        "options": [
+          "SQL Server",
+          "Microsoft Access",
+          "FileMaker",
+          "Oracle",
+          "All the above are example of DBMS"
+        ],
+        "answerIndex": 4,
+        "explanation": "Some DBMS examples include MySQL, PostgreSQL, Microsoft Access, SQL Server, FileMaker, Oracle, RDBMS, dBASE, Clipper, and FoxPro.",
+        "topic": "database",
+        "time": "09:00",
+        "optionExplanations": [
+          "SQL Server (Microsoft) is a full-fledged relational DBMS — so it cannot be the 'not an example' answer.",
+          "Microsoft Access is a desktop DBMS from Microsoft — an example of a DBMS, not the exception.",
+          "FileMaker is a relational database application — an example of a DBMS.",
+          "Oracle Database is one of the most widely used enterprise DBMS products.",
+          "Every product listed really is a DBMS, so there is no non-DBMS among the options — 'All the above are example of DBMS' is the correct answer."
+        ]
+      },
+      {
+        "stem": "A _______ typically connects personal computers within a very limited geographical area, usually within a single building.",
+        "options": [
+          "LAN",
+          "MAN",
+          "WAN",
+          "HAN",
+          "None"
+        ],
+        "answerIndex": 0,
+        "explanation": "Local Area Network is the typically connects personal computers within a very limited geographical area, usually within a single building.",
+        "topic": "fundamentals",
+        "time": "11:00",
+        "optionExplanations": [
+          "A LAN (Local Area Network) typically connects personal computers within a very limited geographical area, usually within a single building.",
+          "A MAN (Metropolitan Area Network) covers a city or a large campus — much bigger than a single building.",
+          "A WAN (Wide Area Network) spans regions, countries or continents — the opposite end of the scale.",
+          "A HAN (Home Area Network) covers the devices of one home — the standard term for the single-building network asked here is LAN.",
+          "One option is correct — LAN — so 'None' does not apply."
+        ]
+      },
+      {
+        "stem": "Which of the following is a type of computer memory that can hold saved data even if the power is turned off?",
+        "options": [
+          "Volatile memory",
+          "Non-volatile memory",
+          "Sequential Memory",
+          "Direct Storage",
+          "Input Memory"
+        ],
+        "answerIndex": 1,
+        "explanation": "Non-volatile memory (NVM) is a type of computer memory that can hold saved data even if the power is turned oﬀ.",
+        "topic": "memory",
+        "time": "12:00",
+        "optionExplanations": [
+          "— Volatile memory needs power to hold data. RAM forgets everything when the power goes off, so this is wrong.",
+          "— Non-volatile memory (NVM) keeps saved data even after power is switched off. ROM and flash memory are examples.",
+          "— Sequential memory is about accessing data one after another, like on a magnetic tape. It is not the name for memory that keeps data without power.",
+          "— This is not a standard type of computer memory. It does not describe memory that keeps data without power.",
+          ""
+        ]
+      },
+      {
+        "stem": "___________ is an emerging branch in computer science, which interprets means and methods of making computers think like human beings.",
+        "options": [
+          "Blockchain",
+          "VR",
+          "AI",
+          "Cloud computing",
+          "Microchips"
+        ],
+        "answerIndex": 2,
+        "explanation": "Artificial Intelligence is an emerging branch of computer science, which interprets means and methods of making computers think like human beings.",
+        "topic": "networking",
+        "time": "13:00",
+        "optionExplanations": [
+          "— A shared digital record book kept on many computers. Records cannot be changed secretly. Used in crypto and secure record-keeping, not in making machines think.",
+          "— A computer-made 3D world you enter with a headset. Used in games, training and virtual tours. It creates virtual worlds, not thinking machines.",
+          "— The branch of computer science that makes computers think, learn and decide like human beings. Examples: chatbots, voice assistants, self-driving cars.",
+          "— Using software and storage over the internet instead of your own computer. Examples: Google Drive and online apps. It is about where computing happens, not thinking machines.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which device performs an action or outputs a signal in response to a signal from a computer?",
+        "options": [
+          "Absolute Address",
+          "Absolute Reference",
+          "Access Point",
+          "Artificial Intelligence",
+          "Actuator"
+        ],
+        "answerIndex": 4,
+        "explanation": "A Device that performs an action or outputs a signal in response to a signal from a computer is Actuator.",
+        "topic": "memory",
+        "time": "14:00",
+        "optionExplanations": [
+          "— A fixed memory location in a program. It is an address, not a device that acts.",
+          "",
+          "— A networking device that lets Wi-Fi devices join a wired network. It passes data, but does not turn signals into physical actions.",
+          "— Software that lets computers think and learn like humans. It is a program, not a physical device that acts.",
+          "— A device that turns a computer's signal into a physical action. Examples: a motor moving, a valve opening, a buzzer sounding."
+        ]
+      },
+      {
+        "stem": "When used with a computer's cathode-ray tube (CRT) display, __________ is an input device in the shape of a light-sensitive wand.",
+        "options": [
+          "Light pen",
+          "Joystick",
+          "Magnetic pen",
+          "Mouse",
+          "Scanner"
+        ],
+        "answerIndex": 0,
+        "explanation": "When used with a computer's cathode-ray tube display, a light pen is an input device in the shape of a light-sensitive wand.",
+        "topic": "networking",
+        "time": "15:00",
+        "optionExplanations": [
+          "A light pen is an input device in the shape of a light-sensitive wand, used with a computer's CRT display to point at and select items on the screen.",
+          "A joystick is a lever-based input device used mainly for games and simulators — not a light-sensitive wand for a CRT.",
+          "Not the standard name of the CRT pointing device described here.",
+          "A mouse is a hand-held pointing device moved over a surface; it is not light-sensitive and does not touch the CRT screen.",
+          "A scanner converts paper documents and photographs into digital images — an input device, but not a screen-pointing wand."
+        ]
+      },
+      {
+        "stem": "What is the default row height of Microsoft Excel (MS Excel)?",
+        "options": [
+          "8",
+          "10",
+          "11",
+          "13",
+          "15"
+        ],
+        "answerIndex": 4,
+        "explanation": "Rows can have a maximum height of 409. This number represents how many one-seventy seconds of an inch the row can hold. The default size of an Excel row is 15, which correlates to 20 pixels or about onefifth of an inch.",
+        "topic": "ms-office",
+        "time": "16:00",
+        "optionExplanations": [
+          "Not correct. 8.43 is the default column width in Excel, not the row height.",
+          "Not correct. No standard Excel setting uses 10 points as the default row height.",
+          "",
+          "Not correct. Close, but the standard default row height is 15 points, not 13.",
+          "The default row height in MS Excel is 15 points (20 pixels) with the default Calibri 11 font. Row height is measured in points, and the maximum is 409 points."
+        ]
+      },
+      {
+        "stem": "Which of the following file extensions is commonly associated with a portable document format that preserves the layout of a file regardless of the software used to view it?",
+        "options": [
+          ".txt",
+          ".pdf",
+          ".docx Computer Awareness for RRB PO Clerk Set 4",
+          ".gif",
+          ".mp 3"
+        ],
+        "answerIndex": 1,
+        "explanation": ".pdf stands for Portable Document Format, developed by Adobe. Unlike .docx or .txt, it maintains the visual formatting of the document across diﬀerent devices.",
+        "topic": "database",
+        "time": "17:00",
+        "optionExplanations": [
+          "A plain text file. It stores only words, with no fonts, images or layout.",
+          "PDF = Portable Document Format, made by Adobe. It keeps the layout, fonts and images the same on any device or software.",
+          "A Microsoft Word document. It is editable, and its layout can change on different devices.",
+          "An image file used for small pictures and short animations. It is not a document format.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which was the first computer worm distributed via the Internet in 1988, which resulted in the first felony conviction in the US under the Computer Fraud and Abuse Act?",
+        "options": [
+          "The Morris Worm",
+          "Code Red",
+          "ILOVEYOU",
+          "Melissa",
+          "Creeper"
+        ],
+        "answerIndex": 0,
+        "explanation": "Created by Robert Morris, it was the first major worm to spread via the Internet.",
+        "topic": "history",
+        "time": "18:00",
+        "optionExplanations": [
+          "Released in 1988 by Robert Morris, a Cornell student. It was the first worm spread over the Internet, and led to the first felony conviction under the US Computer Fraud and Abuse Act.",
+          "A worm from 2001 that attacked Microsoft IIS web servers. It came 13 years after the Morris Worm.",
+          "A worm from 2000 that spread through email attachments. It is famous, but it was not the first.",
+          "A virus from 1999 that spread through Word documents sent by email. It came after the Morris Worm.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following is the full form of WWW?",
+        "options": [
+          "World Wide Wizard",
+          "World Wide Web",
+          "Wide World Web",
+          "World Wide Wonder",
+          "Wonder Wide Web"
+        ],
+        "answerIndex": 1,
+        "explanation": "WWW- World Wide web",
+        "topic": "abbreviations",
+        "time": "19:00",
+        "optionExplanations": [
+          "A made-up expansion — 'Wizard' is not a part of WWW.",
+          "WWW stands for World Wide Web — the system of interlinked web pages invented by Tim Berners-Lee.",
+          "The word order is wrong — it is 'World Wide Web'.",
+          "A made-up expansion — 'Wonder' is not a part of WWW.",
+          "A made-up expansion with both the words and their order wrong."
+        ]
+      },
+      {
+        "stem": "Which universal standard port is designed to support \"Plug and Play\" functionality, allowing keyboards, mice, printers, and external drives to be connected easily?",
+        "options": [
+          "VGA",
+          "HDMI",
+          "USB",
+          "Ethernet Computer Awareness for RRB PO Clerk Set 4",
+          "PS/2"
+        ],
+        "answerIndex": 2,
+        "explanation": "USB (Universal Serial Bus) is the industry standard for short-distance digital data communications and allows hot-swapping (plugging in without restarting).",
+        "topic": "hardware",
+        "time": "21:00",
+        "optionExplanations": [
+          "An old analogue video-only port for monitors. It carries no data or power, and has no plug-and-play.",
+          "Carries high-quality video and audio to TVs and monitors. It is a display port, not for keyboards or printers.",
+          "The standard plug-and-play port. Keyboards, mice, printers and drives connect without restarting — the computer detects the device itself.",
+          "The wired network port (RJ-45 cable) that connects a computer to a LAN or the internet — not to peripherals.",
+          ""
+        ]
+      }
+    ],
+    "2026-12-06": [
+      {
+        "stem": "Which network protocol is used to transfer files between computers over a TCP-based network like the Internet?",
+        "options": [
+          "TCP",
+          "FTP",
+          "WWW",
+          "URL",
+          "LEI"
+        ],
+        "answerIndex": 1,
+        "explanation": "Transmission Control Protocol/Internet Protocol (TCP/IP) connections can be used to send files between computers using the FTP (File Transfer Protocol) network protocol.",
+        "topic": "internet",
+        "time": "08:00",
+        "optionExplanations": [
+          "— TCP moves data packets from source to destination. It is the transport layer, not the protocol that transfers files.",
+          "— FTP is the standard protocol for transferring files between computers over a TCP/IP network like the Internet.",
+          "— WWW is the system of linked web pages you view in a browser. It is not a file-transfer protocol.",
+          "— URL is the address of a web page or file. It only points to a location, it does not move files.",
+          ""
+        ]
+      },
+      {
+        "stem": "CD, DVD and Blu-ray discs are __________________.",
+        "options": [
+          "Solid state storage devices",
+          "Optical storage devices",
+          "Magnetic storage devices",
+          "Virtual Storage Devices",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "Optical storage devices(such as CDs, DVDs, and Blu-ray discs): Optical devices use a laser to scan the surface of a spinning disc made from metal and plastic. The disc surface is divided into tracks, with each track containing many flat areas and hollows. The flat areas are known as lands and the hollows as pits.",
+        "topic": "fundamentals",
+        "time": "09:00",
+        "optionExplanations": [
+          "Store data on silicon chips, with no moving parts. Examples are SSD (Solid State Drive) and pen drives — not CDs or DVDs.",
+          "CD, DVD and Blu-ray are optical storage devices. A laser beam reads data from tiny pits and lands on the disc surface.",
+          "Store data using magnetism on spinning disks or tape. Examples are hard disk drives (HDD) and magnetic tapes.",
+          "Not a real storage device type. It only sounds like a storage term — there is no such hardware called virtual storage.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which is the most widely used code that represents each character as a unique 8-bit code?",
+        "options": [
+          "ASCII",
+          "Unicode",
+          "Binary numbering system",
+          "EBCDIC",
+          "None of these"
+        ],
+        "answerIndex": 0,
+        "explanation": "Most modern character-encoding schemes are based on ASCII (American Standard Code for Information Interchange), although they support many additional characters.",
+        "topic": "numbers",
+        "time": "10:00",
+        "optionExplanations": [
+          "ASCII stands for American Standard Code for Information Interchange. Extended ASCII uses 8 bits per character, so it can show 256 characters — the most widely used character code.",
+          "Unicode covers characters from almost all world languages. It uses 16 bits or variable length (UTF-8), not a fixed 8-bit code.",
+          "This is the base-2 number system (0s and 1s) computers use for all data. It is a way of counting, not a character code.",
+          "EBCDIC stands for Extended Binary Coded Decimal Interchange Code. It is also an 8-bit code, made by IBM for mainframe computers — but it is not the most widely used code.",
+          ""
+        ]
+      },
+      {
+        "stem": "ENIAC (Electronic Numerical Integrator and Computer) was the world's first general-purpose computer. Who designed the first electronic computer — ENIAC?",
+        "options": [
+          "Von Neumann",
+          "Presper Eckert",
+          "John W Mauchly",
+          "Both (a) and (b)",
+          "Both (b) and (c)"
+        ],
+        "answerIndex": 4,
+        "explanation": "ENIAC (Electronic Numerical Integrator and Computer) was the world's first general-purpose computer. The credit for the invention of ENIAC is given to J. Presper Eckert and John Mauchly.",
+        "topic": "history",
+        "time": "12:00",
+        "optionExplanations": [
+          "John von Neumann contributed the stored-program architecture — he was not one of ENIAC's two designers.",
+          "J. Presper Eckert was one of the two designers of ENIAC — but he is only half of the correct pair.",
+          "John Mauchly was the other designer of ENIAC — but he is only half of the correct pair.",
+          "This pair includes von Neumann, who did not design ENIAC — so it is wrong.",
+          "ENIAC was designed by J. Presper Eckert and John Mauchly together — options (b) and (c) — so 'Both (b) and (c)' is correct."
+        ]
+      },
+      {
+        "stem": "A __________ is a piece of information from a website that is saved in a web browser for subsequent retrieval by the website.",
+        "options": [
+          "Cookies",
+          "Server",
+          "Router",
+          "Cache",
+          "Web"
+        ],
+        "answerIndex": 0,
+        "explanation": "A cookie is a piece of information from a website that is saved in a web browser for subsequent retrieval by the website.",
+        "topic": "internet",
+        "time": "13:00",
+        "optionExplanations": [
+          "— A small piece of data a website saves in your browser. It remembers your login, cart and settings for your next visit.",
+          "— A computer that stores websites and sends pages to your browser. It does not live inside your browser.",
+          "— A device that sends data between different networks, like your home network and the internet. It does not store website data for you.",
+          "— A temporary store of copies of web pages and files, so they load faster next time. It is not a piece of data a website sends to remember you.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which technology acts as a decentralized, distributed digital ledger that records transactions across many computers?",
+        "options": [
+          "Blockchain",
+          "Big Data",
+          "Virtual Reality",
+          "Dark Web",
+          "None of these"
+        ],
+        "answerIndex": 0,
+        "explanation": "Blockchain is the underlying technology for cryptocurrencies and secure banking ledgers, ensuring data cannot be altered retroactively.",
+        "topic": "database",
+        "time": "14:00",
+        "optionExplanations": [
+          "— A decentralized digital ledger shared across many computers. Once a transaction is recorded in a block, it cannot be changed.",
+          "— A term for very large sets of data. It is about storing and studying data, not a ledger of transactions.",
+          "— A computer-made 3D world you can step into with a headset. It has nothing to do with recording transactions.",
+          "— A hidden part of the internet that needs special software to visit. It is not a ledger technology.",
+          ""
+        ]
+      },
+      {
+        "stem": "While going through the 4G network, we may come across the term 'LTE'. What does E represent?",
+        "options": [
+          "Evolution",
+          "Improved",
+          "Envelop",
+          "Enabled",
+          "None of these"
+        ],
+        "answerIndex": 0,
+        "explanation": "‘LTE’ -> Long Term Evolution(LTE) is a 4G wireless communications standard developed by the 3rd Generation Partnership Project (3GPP) that's designed to provide up to 10x the speeds of 3G networks for mobile devices such as smartphones, tablets, netbooks, notebooks and wireless hotspots.",
+        "topic": "networking",
+        "time": "16:00",
+        "optionExplanations": [
+          "‘LTE’ -> Long Term Evolution(LTE) is a 4G wireless communications standard developed by the 3rd Generation Partnership Project (3GPP) that's designed to provide up to 10x the speeds of 3G networks for mobile devices such as smartphones, tablets, netbooks, notebooks and wireless hotspots.",
+          "LTE is not called \"Long Term Improved\". This word is not part of the full form.",
+          "Envelop means to wrap or cover something. It has nothing to do with LTE.",
+          "Enabled means switched on or allowed. It is not part of the LTE full form.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which among the following key can be used as a shortcut to rename a folder in Microsoft Windows 8 and higher versions?",
+        "options": [
+          "F2",
+          "F4",
+          "F6",
+          "F9",
+          "F11"
+        ],
+        "answerIndex": 0,
+        "explanation": "F2 is a shortcut to rename selected object in MS windows 8 and higher versions",
+        "topic": "banking-tech",
+        "time": "17:00",
+        "optionExplanations": [
+          "on the selected file or folder, type the new name, and press Enter. It works in Windows 8 and higher versions.",
+          "F4 alone does not rename. In File Explorer it moves the cursor to the address bar, and Alt + F4 closes a window.",
+          "F6 moves the focus between different parts of a window, like panes in File Explorer. It does not rename anything.",
+          "F9 has no rename job in Windows. In some programs it refreshes or sends and receives, but it never renames a file or folder.",
+          ""
+        ]
+      },
+      {
+        "stem": "When a real-time telephone call between people is made over the Internet using computers, it is called ___________.",
+        "options": [
+          "A chat session",
+          "An E-mail",
+          "An instant message",
+          "Internet telephony",
+          "None of these"
+        ],
+        "answerIndex": 3,
+        "explanation": "An Internet telephony service provider (ITSP) oﬀers digital telecommunications services based on Voice over Internet Protocol (VoIP) that are provisioned via the Internet.",
+        "topic": "internet",
+        "time": "18:00",
+        "optionExplanations": [
+          "People type text messages to each other in real time. It is text, not a voice call.",
+          "A written message sent from one person to another and read later. It is not a real-time call.",
+          "A short text message sent and received at once. It is text, not a voice call.",
+          "Real-time voice calls made over the Internet using computers. It uses VoIP (Voice over Internet Protocol) to send voice as data packets.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following is a special database that holds information about the computer's user, installed programs and hardware devices?",
+        "options": [
+          "History",
+          "Compiled help module",
+          "Dynamic link library",
+          "Initialization file",
+          "Windows Registry"
+        ],
+        "answerIndex": 4,
+        "explanation": "The Windows Registry, usually referred to as just the registry, is a collection of databases of configuration settings in Microsoft Windows operating systems.",
+        "topic": "database",
+        "time": "19:00",
+        "optionExplanations": [
+          "",
+          "A compiled help file (.chm) that holds help pages for a program. It does not store system settings.",
+          "A library file (.dll) with code and data that programs share and use. It is not a database of settings.",
+          "A plain text file (.ini) that stores settings for one program only. It is not the central system database.",
+          "The Windows Registry is a database in Windows that stores settings for the user, installed programs and hardware devices."
+        ]
+      },
+      {
+        "stem": "A computer that processes both analog and digital signals is known as ________.",
+        "options": [
+          "Micro Computer",
+          "Mainframe computer",
+          "Analog computer",
+          "Digital Computer",
+          "Hybrid Computer"
+        ],
+        "answerIndex": 4,
+        "explanation": "Signals can be analog or digital and a computer that processes the both type of signals is known as Hybrid Computer.",
+        "topic": "numbers",
+        "time": "20:00",
+        "optionExplanations": [
+          "",
+          "A large, powerful computer used by big organisations for bulk data processing. It is a digital computer by type, not a mix of analog and digital.",
+          "It works with continuous signals, like temperature or speed. It cannot process digital data directly.",
+          "It works with binary digits — 0 and 1. It handles discrete data, not continuous analog signals.",
+          "A hybrid computer combines an analog computer and a digital computer. So it can process both analog signals and digital data."
+        ]
+      }
+    ],
+    "2026-12-07": [
+      {
+        "stem": "The on-demand availability of computer system resources, in particular data storage and processing power, without direct active supervision by the user is known as _____________.",
+        "options": [
+          "Point of Time",
+          "Access Time",
+          "Local Reference",
+          "Cloud Computing",
+          "Computating"
+        ],
+        "answerIndex": 3,
+        "explanation": "The on-demand availability of computer system resources, in particular data storage and processing power, without direct active supervision by the user is known as cloud computing.",
+        "topic": "networking",
+        "time": "08:00",
+        "optionExplanations": [
+          "— A point of time is just a moment in time. It has nothing to do with computer resources or services.",
+          "— Access time is the time taken to read or write data in memory. It is a memory speed measure, not a service model.",
+          "— A local reference is a name or address used inside one program. It does not provide storage or computing power.",
+          "— Cloud computing gives storage and computing power on demand over the internet, without the user managing the systems directly.",
+          ""
+        ]
+      },
+      {
+        "stem": "Who developed the C programming language?",
+        "options": [
+          "Charles Babbage",
+          "Blaise Pascal",
+          "Bill Gates",
+          "Dennis Ritchie",
+          "Michael Baht"
+        ],
+        "answerIndex": 3,
+        "explanation": "C, a computer programming language created by American computer scientist Dennis M. Ritchie at Bell Laboratories in the early 1970s (formerly AT&T Bell Laboratories).",
+        "topic": "networking",
+        "time": "09:00",
+        "optionExplanations": [
+          "Known as the Father of the Computer. He designed the Analytical Engine, not the C language.",
+          "French mathematician. The Pascal language was named after him, but he did not create C.",
+          "Co-founder of Microsoft, known for Windows and MS-DOS. He did not create the C language.",
+          "Created the C language at Bell Labs in the early 1970s. C later became the base of C++, Java and many other languages.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following is the hexadecimal equivalent of the decimal number 15?",
+        "options": [
+          "A",
+          "C",
+          "E",
+          "F",
+          "10"
+        ],
+        "answerIndex": 3,
+        "explanation": "In Hexadecimal (Base 16), numbers 10-15 are represented by letters A-F.32 15 is represented by F.",
+        "topic": "numbers",
+        "time": "10:00",
+        "optionExplanations": [
+          "A stands for 10 in decimal, not 15.",
+          "C stands for 12 in decimal, not 15.",
+          "E stands for 14 in decimal — just one less than 15.",
+          "In hexadecimal (base 16), the values 10–15 are written as A–F. So decimal 15 = F.",
+          ""
+        ]
+      },
+      {
+        "stem": "When sending an email, what happens to a recipient added in the BCC (Blind Carbon Copy) field?",
+        "options": [
+          "The recipient is highlighted.",
+          "The recipient receives a physical copy.",
+          "The recipient's email address is hidden from other recipients.",
+          "The email is marked as urgent.",
+          "The email is encrypted."
+        ],
+        "answerIndex": 2,
+        "explanation": "BCC (Blind Carbon Copy) hides the recipient's identity from others on the email list.",
+        "topic": "internet",
+        "time": "11:00",
+        "optionExplanations": [
+          "BCC does not highlight the recipient in any way.",
+          "BCC is entirely electronic — no physical copy is sent to anyone.",
+          "In BCC (Blind Carbon Copy), the recipient's email address is hidden from the other recipients of the email.",
+          "Marking an email as urgent is done with the priority/importance flag, not with BCC.",
+          "BCC hides the address from other recipients; it does not encrypt the email."
+        ]
+      },
+      {
+        "stem": "In programming, the set of rules that defines the combinations of symbols that are considered to be a correctly structured document or fragment in that language is called ________.",
+        "options": [
+          "Semantics",
+          "Syntax Computer Awareness for RRB PO Clerk Set 4",
+          "Algorithm",
+          "Flowchart",
+          "Pseudocode"
+        ],
+        "answerIndex": 1,
+        "explanation": "Syntax refers to the spelling and grammar of a programming language. If the syntax is incorrect, the program will not run (Syntax Error).",
+        "topic": "networking",
+        "time": "12:00",
+        "optionExplanations": [
+          "Semantics is about the meaning of a program — what the code does when it runs. It does not decide whether the code is correctly written.",
+          "Syntax is the set of grammar rules of a programming language. It decides which combinations of symbols make a correctly structured program.",
+          "An algorithm is a step-by-step plan to solve a problem. It is a plan, not a set of language rules.",
+          "A flowchart is a diagram that shows the steps of a program with symbols and arrows. It is a picture of logic, not language rules.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which type of malicious software demands payment from the user to restore access to their encrypted data?",
+        "options": [
+          "Spyware",
+          "Ransomware",
+          "Adware",
+          "Rootkit",
+          "Keylogger"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ransomware encrypts a victim's files, with the attacker demanding a ransom to restore access.",
+        "topic": "banking-tech",
+        "time": "13:00",
+        "optionExplanations": [
+          "It secretly watches what you do on your computer and steals your data. It does not lock your files for money.",
+          "It locks or encrypts your files and asks for money (a ransom) to give them back. Never pay — restore from a backup instead.",
+          "It shows unwanted ads on your device. It is annoying, but it does not lock your files or ask for money.",
+          "It hides deep inside your system so an attacker can control it secretly. It does not demand money for your files.",
+          ""
+        ]
+      },
+      {
+        "stem": "Wi-Fi is a popular wireless networking technology. What is the full form commonly associated with this term?",
+        "options": [
+          "Wireless Finance",
+          "Wireless Fidelity",
+          "Wired Field",
+          "Wireless Frequency",
+          "Wide Fidelity"
+        ],
+        "answerIndex": 1,
+        "explanation": "While often debated technically, \"Wireless Fidelity\" is the widely accepted full form used in general computer awareness contexts",
+        "topic": "abbreviations",
+        "time": "14:00",
+        "optionExplanations": [
+          "A made-up expansion — Wi-Fi has nothing to do with finance.",
+          "Wi-Fi is commonly associated with the full form Wireless Fidelity — the widely accepted expansion in computer-awareness contexts.",
+          "Wi-Fi is wireless by definition, so 'Wired' cannot be a part of its expansion.",
+          "A plausible-sounding but incorrect expansion — the accepted one is Wireless Fidelity.",
+          "The first word is wrong — it is 'Wireless', not 'Wide'."
+        ]
+      },
+      {
+        "stem": "____ is a systematic approach to decomposing tables to eliminate data redundancy and anomalies.",
+        "options": [
+          "Aggregation",
+          "Specialization",
+          "Normalization",
+          "Denormalization",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "Is a systematic approach of decomposing tables to eliminate data redundancy and anomalies like insertion, update and deletion.",
+        "topic": "database",
+        "time": "15:00",
+        "optionExplanations": [
+          "Groups many small data values into one summary value. It does not split tables.",
+          "Creates sub-classes from a bigger class in E-R design. It does not remove repeated data.",
+          "Normalization splits big tables into smaller ones to remove repeated data and insertion, update and deletion anomalies.",
+          "Joins normalized tables back together to speed up reading. It is the opposite of normalization.",
+          ""
+        ]
+      },
+      {
+        "stem": "Any communication between memory and ALU (Arithmetic Logic Unit) of a computer is performed by which among the following?",
+        "options": [
+          "Electronic Bus",
+          "Universal Serial Bus",
+          "Control Unit",
+          "Memory Bus",
+          "All of the Above"
+        ],
+        "answerIndex": 2,
+        "explanation": "The Control Unit (CU) is a component of a computer's central processing unit (CPU) that directs the operation of the processor. It tells the computer's memory, arithmetic/logic unit and input and output devices how to respond to a program's instructions. It is also responsible for communication between the memory unit and ALU.",
+        "topic": "memory",
+        "time": "16:00",
+        "optionExplanations": [
+          "A bus is a set of wires that carries signals between parts of the computer. It only carries the signals — it does not control or direct the communication.",
+          "USB is a port standard for connecting external devices like keyboards and pen drives. It is not used for memory–ALU communication inside the CPU.",
+          "The Control Unit (CU) is the manager of the CPU. It directs data flow between memory and the ALU and tells every part how to respond to instructions.",
+          "A memory bus only carries data and addresses to and from memory. It is the path, not the part that directs the communication.",
+          ""
+        ]
+      },
+      {
+        "stem": "While GPS (Global Positioning System) is used for finding location, which computer system is designed to capture, store, manipulate, analyze, manage, and present all types of geographical data?",
+        "options": [
+          "GUI (Graphical User Interface)",
+          "GIS (Geographic Information System)",
+          "GPRS (General Packet Radio Service)",
+          "GSM (Global System for Mobile)",
+          "HTML"
+        ],
+        "answerIndex": 1,
+        "explanation": "GIS is a framework for gathering, managing, and analyzing data rooted in the science of geography (used by mapmakers and urban planners).3",
+        "topic": "networking",
+        "time": "18:00",
+        "optionExplanations": [
+          "GUI means the icons, buttons and windows you see and click on a screen. It is not for maps or location data.",
+          "GIS is a computer system that captures, stores, analyses and shows geographical data — maps, locations and places on Earth.",
+          "GPRS is an old mobile data service that lets phones use the Internet over 2G networks. It does not store map data.",
+          "GSM is the standard that lets mobile phones make calls and send texts. It is a mobile network, not a map system.",
+          ""
+        ]
+      },
+      {
+        "stem": "The ________ can be programmed one time by either the manufacturer or the computer user. Once programmed, it cannot be modified.",
+        "options": [
+          "RAM",
+          "ROM",
+          "PROM",
+          "EPROM",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "The PROM can be programmed onetime by either the manufacturer or the computer user. Once programmed, it cannotbe modified",
+        "topic": "networking",
+        "time": "19:00",
+        "optionExplanations": [
+          "RAM is the computer's temporary working memory. It loses all its data when the power is switched off.",
+          "ROM holds permanent instructions written by the maker, like the startup program. The user cannot program it.",
+          "PROM can be programmed only once, by the maker or the user. After that the data is permanent and can never be changed or erased.",
+          "EPROM can be programmed by the user too, but it can be erased with ultraviolet light and used again — so it is not one-time only.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which type of transmission medium uses glass or plastic threads (fibers) to transmit data as pulses of light?",
+        "options": [
+          "Coaxial Cable",
+          "Twisted Pair Cable",
+          "FiberOptic Cable",
+          "Radio Waves",
+          "Infrared"
+        ],
+        "answerIndex": 2,
+        "explanation": "FiberOptic cables transmit data via light, offering the highest bandwidth and speed compared to copper wires (Coaxial/Twisted Pair).",
+        "topic": "networking",
+        "time": "20:00",
+        "optionExplanations": [
+          "A copper cable with a central wire and metal shielding. It carries electrical signals and is used for cable TV and older networks.",
+          "Pairs of twisted copper wires that carry electrical signals. It is the common cable inside Ethernet (LAN) cables.",
+          "It carries data as pulses of light through thin glass or plastic fibers. It is the fastest medium, with the highest bandwidth.",
+          "Wireless signals that travel through the air, not through a cable. Wi-Fi and mobile networks use radio waves.",
+          ""
+        ]
+      },
+      {
+        "stem": "Operating System is otherwise known as ________________.",
+        "options": [
+          "Database",
+          "Application Software",
+          "System Software",
+          "Utility Software",
+          "Accounting Software"
+        ],
+        "answerIndex": 2,
+        "explanation": "An operating system (OS) is the program that, after being initially loaded into the computer by a boot program, manages all of the other application programs in a computer. The operating system is the bestknown example of system software.",
+        "topic": "os",
+        "time": "21:00",
+        "optionExplanations": [
+          "A database stores and organises data in tables. It does not run or manage the computer.",
+          "Programs made for a specific task, like MS Word or a browser. They run on top of the operating system.",
+          "An Operating System is system software. It manages the computer's hardware and software resources and provides common services for all programs.",
+          "Small helper programs like antivirus or disk cleanup. They assist the OS but do not run the computer.",
+          ""
+        ]
+      }
+    ],
+    "2026-12-08": [
+      {
+        "stem": "Who is considered the \"first computer programmer\" for creating the first algorithm?",
+        "options": [
+          "Charles Babbage",
+          "Alan Turing",
+          "Ada Lovelace",
+          "Grace Hopper",
+          "John von Neumann"
+        ],
+        "answerIndex": 2,
+        "explanation": "Wrote the first algorithm intended for Babbage's Analytical Engine in the 1840s.",
+        "topic": "history",
+        "time": "08:00",
+        "optionExplanations": [
+          "Known as the \"Father of the Computer\" — he designed the Analytical Engine, but he did not write the first algorithm for it.",
+          "The father of modern computing and AI — his Turing machine came nearly 100 years later, in 1936.",
+          "In the 1840s she wrote the first algorithm for Babbage's Analytical Engine (to calculate Bernoulli numbers) — so she is called the first computer programmer.",
+          "A US Navy officer who built the first compiler and helped create COBOL — a pioneer, but not the first programmer.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following electronic devices is used to process card payments at retail locations?",
+        "options": [
+          "OMR",
+          "MICR",
+          "EFT",
+          "POS",
+          "None of These"
+        ],
+        "answerIndex": 3,
+        "explanation": "Point of sale terminal (POS terminal)",
+        "topic": "banking-tech",
+        "time": "09:00",
+        "optionExplanations": [
+          "OMR (Optical Mark Recognition) reads marks on forms, like exam answer sheets. It does not read payment cards.",
+          "MICR (Magnetic Ink Character Recognition) reads the special magnetic ink printed on cheques. It is used in banks, not at shop counters.",
+          "EFT (Electronic Funds Transfer) is a system for moving money between banks, like NEFT and RTGS. It is not a device.",
+          "POS (Point of Sale) terminal is the device at a shop counter that reads a card and sends the payment to the bank for approval.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which low-level programming language uses mnemonics and corresponds closely to the hardware architecture?",
+        "options": [
+          "Java",
+          "Python",
+          "Assembly Language",
+          "C++",
+          "PHP"
+        ],
+        "answerIndex": 2,
+        "explanation": "Is a low-level language. Java, Python, and C++ are High-Level languages.",
+        "topic": "networking",
+        "time": "10:00",
+        "optionExplanations": [
+          "Java is a high-level language with English-like syntax, far removed from the hardware.",
+          "Python is a high-level language; it does not work in hardware-level mnemonics.",
+          "Assembly language is the low-level programming language that uses mnemonics and corresponds closely to the hardware architecture.",
+          "C++ is a high-level language, not the mnemonic-based language that mirrors the hardware.",
+          "PHP is a high-level scripting language used for web development."
+        ]
+      },
+      {
+        "stem": "Which protocol is primarily used by email clients to retrieve or download messages from a mail server?",
+        "options": [
+          "SMTP",
+          "FTP",
+          "POP3",
+          "HTTP",
+          "SNMP"
+        ],
+        "answerIndex": 2,
+        "explanation": "(Post Office Protocol version 3) is used to retrieve emails. SMTP is used to send emails.",
+        "topic": "internet",
+        "time": "11:00",
+        "optionExplanations": [
+          "SMTP is used to send email out to a server; it does not retrieve messages from one.",
+          "FTP transfers files between computers — not the protocol mail clients use to fetch email.",
+          "POP3 (Post Office Protocol version 3) is the protocol primarily used by email clients to retrieve or download messages from a mail server.",
+          "HTTP serves web pages — webmail runs over it in a browser, but the dedicated email-retrieval protocol here is POP3.",
+          "SNMP manages and monitors network devices — unrelated to email retrieval."
+        ]
+      },
+      {
+        "stem": "________ is a more advanced method of phishing, in which attackers create a duplicate or similar-looking website of a company to attract customers and steal their data.",
+        "options": [
+          "Worms",
+          "Phishing",
+          "Adware",
+          "Pharming",
+          "None of These"
+        ],
+        "answerIndex": 3,
+        "explanation": "Pharming ->More advance method of Phishing in which the attackers create duplicate or similar looking website of other companies, to attract the customers and steal the data.",
+        "topic": "internet",
+        "time": "12:00",
+        "optionExplanations": [
+          "A worm is malware that copies itself and spreads from one computer to another. It does not build fake websites.",
+          "Phishing tricks people through fake emails or messages with a link to a fake site. It needs a lure — an email or message.",
+          "Adware is software that shows unwanted ads on your device. It does not create fake copies of real websites.",
+          "Pharming is a more advanced form of phishing. Attackers redirect you to a fake lookalike website to steal your data — even without any email lure.",
+          ""
+        ]
+      },
+      {
+        "stem": "In which generation of computers was the microprocessor first launched?",
+        "options": [
+          "First",
+          "Second",
+          "Third",
+          "Fourth",
+          "Fifth"
+        ],
+        "answerIndex": 3,
+        "explanation": "As thousands of integrated circuits were packed onto a single silicon chip, the microprocessor gave rise to the fourth generation of computers.",
+        "topic": "history",
+        "time": "13:00",
+        "optionExplanations": [
+          "The first generation used vacuum tubes — microprocessors were far in the future.",
+          "The second generation used transistors — still no microprocessors.",
+          "The third generation used integrated circuits, but the microprocessor — thousands of ICs packed on a single chip — defines the next generation.",
+          "The microprocessor was first launched in the fourth generation (Intel 4004, 1971), putting the CPU onto a single chip.",
+          "The fifth generation centres on AI and advanced chips — the microprocessor had already arrived in the fourth."
+        ]
+      },
+      {
+        "stem": "An automatic machine that performs routine seemingly human tasks is _______.",
+        "options": [
+          "KIPS",
+          "Robot",
+          "PL",
+          "Artificial intelligence",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "An automatic machine that performs routine seemingly human tasks is called Robot.",
+        "topic": "networking",
+        "time": "15:00",
+        "optionExplanations": [
+          "KIPS means Knowledge Information Processing System — Japan's 5th-generation computer project, not a machine.",
+          "A robot is an automatic machine that performs routine tasks just like a human would — for example, robots on factory floors welding car parts.",
+          "PL stands for Programming Language — the language used to write programs, not a machine.",
+          "AI is the intelligence or \"brain\" that makes machines smart — it is a technology, not the physical machine itself.",
+          ""
+        ]
+      },
+      {
+        "stem": "What does DMA stand for?",
+        "options": [
+          "Distinct Memory Access",
+          "Direct Memory Access",
+          "Direct Module Access",
+          "Direct Memory Allocation",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "Direct memory access (DMA) is a means of having a peripheral device control a processor's memory bus directly. DMA permits the peripheral, such as a UART, to transfer data directly to or from memory without having each byte (or word) handled by the processor.",
+        "topic": "fundamentals",
+        "time": "16:00",
+        "optionExplanations": [
+          "This is not a real computer term. It is only a made-up option.",
+          "DMA lets hardware like a hard disk move data straight to and from memory, without the CPU handling each byte.",
+          "This is not a real computer term. No such standard exists.",
+          "This is not the full form of DMA. Memory allocation means giving memory to a program, which is a different thing.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which technology refers to the network of physical objects embedded with sensors and software to exchange data over the Internet?",
+        "options": [
+          "Cloud Computing",
+          "Internet of Things (IoT)",
+          "Block Computing",
+          "Artificial Intelligence",
+          "None of the above"
+        ],
+        "answerIndex": 1,
+        "explanation": "IoT allows everyday physical devices (like smart bulbs or thermostats) to connect to the internet and communicate with other devices.",
+        "topic": "internet",
+        "time": "17:00",
+        "optionExplanations": [
+          "On-demand use of storage and computing power over the Internet, without owning the hardware. It gives resources, not a network of physical things.",
+          "IoT is the network of physical objects fitted with sensors and software that connect and exchange data over the Internet. Examples: smart bulbs, thermostats, fitness bands.",
+          "A shared digital ledger that records transactions across many computers. It is used for cryptocurrencies, not for connecting everyday objects.",
+          "Technology that makes computers think and learn like humans. It is about smart behaviour, not about a network of connected devices.",
+          ""
+        ]
+      },
+      {
+        "stem": "Metropolitan Area Network (MAN) is defined for _______ and provides regional connectivity within a campus or small geographical area.",
+        "options": [
+          "More than 50km",
+          "Less than 30km",
+          "Less than 50km",
+          "Less than 60km",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "Metropolitan Area Network (MAN) is defined for Less than 50km and provides regional connectivity within a campus or small geographical area.",
+        "topic": "networking",
+        "time": "18:00",
+        "optionExplanations": [
+          "Wrong. A network covering more than 50 km is a WAN (Wide Area Network), not a MAN.",
+          "Wrong. A MAN can cover up to 50 km, so 30 km is too small a limit for it.",
+          "A MAN (Metropolitan Area Network) links LANs across a city. It covers a bigger area than a LAN but a smaller one than a WAN — typically up to 50 km.",
+          "Wrong. The standard MAN range is up to 50 km — 60 km goes beyond it.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which term is used for hardware devices that are not part of the main computer system and are often added later to the system?",
+        "options": [
+          "Clip art",
+          "Highlight",
+          "Execute",
+          "Peripheral",
+          "None of these"
+        ],
+        "answerIndex": 3,
+        "explanation": "A peripheral device is generally defined as any auxiliary device such as a computer mouse or keyboard that connects to and works with the computer in some way",
+        "topic": "hardware",
+        "time": "19:00",
+        "optionExplanations": [
+          "Ready-made pictures and graphics used in documents and presentations — not a hardware device.",
+          "To mark or select text on screen, e.g. with the highlighter tool in MS Word — not a device.",
+          "To run a program or command on a computer — an action, not a hardware device.",
+          "A peripheral is an auxiliary hardware device, like a keyboard, mouse or printer, that connects to a computer but is not part of its core system.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which file system is the default and most advanced file system used by modern Windows versions (XP and later) for hard drives?",
+        "options": [
+          "FAT 16",
+          "FAT 32",
+          "NTFS (New Technology File System)",
+          "HFS+",
+          "EXT 4"
+        ],
+        "answerIndex": 2,
+        "explanation": "NTFS supports large files, security permissions, and encryption.",
+        "topic": "os",
+        "time": "20:00",
+        "optionExplanations": [
+          "The oldest FAT file system. It supports only small partitions and files, so modern Windows does not use it.",
+          "An older Windows file system. A single file cannot be bigger than 4 GB, and it has no file permissions.",
+          "NTFS is the default file system of modern Windows. It supports very large files, file permissions and encryption.",
+          "Apple's file system for older Mac computers. It is not used by Windows at all.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which Microsoft PowerPoint view displays each slide of the presentation as a thumbnail and is useful for rearranging slides?",
+        "options": [
+          "Slide Sorter",
+          "Slide Show",
+          "Slide Master",
+          "Notes Page",
+          "Slide Design"
+        ],
+        "answerIndex": 0,
+        "explanation": "",
+        "topic": "ms-office",
+        "time": "21:00",
+        "optionExplanations": [
+          "Slide Sorter shows all slides as small thumbnails in rows. You can drag them to rearrange, delete or change several slides at once.",
+          "This runs the presentation full screen from the beginning, to show it to an audience. It does not show thumbnails.",
+          "This is the master slide that controls the design, fonts and layout applied to all slides. It is for editing the look, not reordering slides.",
+          "This view shows each slide with space below it to type speaker notes. It is for notes, not for rearranging slides.",
+          ""
+        ]
+      }
+    ],
+    "2026-12-09": [
+      {
+        "stem": "Which small disk storage device typically has a storage capacity of about 1.44 MB (Megabytes)?",
+        "options": [
+          "CD drive",
+          "Floppy drive",
+          "Hard disk drive",
+          "All of these",
+          "None of These"
+        ],
+        "answerIndex": 1,
+        "explanation": "A floppy is a small disk storage device that today typically has about 1.4 Megabytes of memory capacity.",
+        "topic": "memory",
+        "time": "08:00",
+        "optionExplanations": [
+          "A CD (Compact Disc) stores data with a laser. A normal CD holds about 700 MB — much more than 1.44 MB.",
+          "A floppy is a small disk storage device that today typically has about 1.4 Megabytes of memory capacity.",
+          "The hard disk is the main storage inside a computer. It holds GBs or TBs of data, not just 1.44 MB.",
+          "",
+          "Wrong — the floppy drive fits the question, so \"None of these\" is not the answer."
+        ]
+      },
+      {
+        "stem": "A type of surveillance technology used to record each keystroke typed on a specific computer's keyboard is known as: ____",
+        "options": [
+          "Keylogger",
+          "Rootkit",
+          "Screen Scraper",
+          "Mouse Logger",
+          "Clickjacker"
+        ],
+        "answerIndex": 0,
+        "explanation": "Keyloggers record keys struck to steal passwords and messages.",
+        "topic": "database",
+        "time": "09:00",
+        "optionExplanations": [
+          "Records every key you press on the keyboard, often secretly. Attackers use it to steal passwords and card details.",
+          "Hides itself deep in the system and gives attackers secret control. It does not record keystrokes by itself.",
+          "Copies text and images shown on the screen. It reads the display, not the keyboard.",
+          "Records mouse clicks and movements. It tracks the mouse, not the keys you type.",
+          ""
+        ]
+      },
+      {
+        "stem": "Software code that allows low-level control of a device's specific hardware (like a washing machine controller) is called:",
+        "options": [
+          "Firmware",
+          "Middleware",
+          "Groupware",
+          "Shareware",
+          "Freeware"
+        ],
+        "answerIndex": 0,
+        "explanation": "Firmware is embedded software that controls hardware devices.",
+        "topic": "programming",
+        "time": "10:00",
+        "optionExplanations": [
+          "Firmware is the software code embedded in a device that allows low-level control of its specific hardware — like a washing machine's controller.",
+          "Middleware is software that connects different applications and systems together — it does not directly control a device's hardware.",
+          "Groupware is collaboration software for teams — shared documents, calendars and messaging — unrelated to hardware control.",
+          "Shareware is a distribution model (try the software before buying it), not hardware-control software.",
+          "Freeware is software given away free of charge — a pricing model, not hardware-control software."
+        ]
+      },
+      {
+        "stem": "Which interface allows the transmission of both high-definition video and uncompressed audio data through a single cable?",
+        "options": [
+          "VGA",
+          "USB",
+          "HDMI",
+          "DVI",
+          "None of these"
+        ],
+        "answerIndex": 2,
+        "explanation": "HDMI (High-Definition Multimedia Interface) is the standard for transmitting digital video and audio from a source to a display.",
+        "topic": "networking",
+        "time": "11:00",
+        "optionExplanations": [
+          "Video Graphics Array — an old analogue connector for monitors. It carries video only, so sound needs a separate cable.",
+          "Universal Serial Bus — connects keyboards, mice, printers and drives. It is not a display interface for video and audio.",
+          "High-Definition Multimedia Interface — one cable carries uncompressed HD video and audio together to a TV or monitor.",
+          "Digital Visual Interface — a digital connector for video only. It carries no audio, so it cannot send sound with the picture.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following printers prints by deflecting a laser beam onto the photosensitive surface of a drum?",
+        "options": [
+          "Dot Matrix",
+          "Daisy Wheel",
+          "Laser printer",
+          "Electromagnetic printer",
+          "None"
+        ],
+        "answerIndex": 2,
+        "explanation": "In Laser printers, Printing is achieved by deflecting laser beam on to photosensitive surface of a drum.",
+        "topic": "hardware",
+        "time": "12:00",
+        "optionExplanations": [
+          "A dot-matrix printer forms characters by striking pins against an inked ribbon — no laser beam and no drum.",
+          "A daisy-wheel printer strikes petal-shaped type slugs against a ribbon — an impact printer with no laser.",
+          "A laser printer prints by deflecting a laser beam onto the photosensitive surface of a drum, which attracts toner to form the image.",
+          "Not the printer technology that works by deflecting a laser beam onto a photosensitive drum.",
+          "One option is correct — Laser printer — so 'None' does not apply."
+        ]
+      },
+      {
+        "stem": "An ____________ is a restricted private network that gives authorized customers, vendors and partners access to a portion of the information available on an organization's intranet.",
+        "options": [
+          "Internet",
+          "Extranet",
+          "Telnet",
+          "Hypertext",
+          "Hyperlink"
+        ],
+        "answerIndex": 1,
+        "explanation": "An extranet is a restricted private network that gives authorized customers, vendors, and partners access to a portion of the information available on an organization's intranet.",
+        "topic": "networking",
+        "time": "13:00",
+        "optionExplanations": [
+          "The Internet is a public network open to everyone. It is not restricted to authorized users of one organization.",
+          "An extranet is a private network that shares a part of an organization's intranet with trusted outsiders — customers, vendors and partners.",
+          "Telnet is an old protocol used to log in to another computer remotely. It is a protocol, not a type of network.",
+          "Hypertext is text with clickable links on web pages. It is a way of linking pages, not a network.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which type of software is distributed free but requires the users to pay some amount for further use?",
+        "options": [
+          "Freeware",
+          "Shareware",
+          "Rental ware",
+          "Public-domain software",
+          "Abandon ware"
+        ],
+        "answerIndex": 1,
+        "explanation": "Among the following mentioned options shareware is a type of software is distributed free but requires the users to pay some amount for further use.",
+        "topic": "programming",
+        "time": "14:00",
+        "optionExplanations": [
+          "Free to use forever, with no payment asked. Adobe Reader is a common example.",
+          "Free to try first, but you must pay to keep using it after the trial ends. WinZip and WinRAR are classic examples.",
+          "Software rented for a fixed time for a fee. It is not given free first.",
+          "Free for anyone to use and copy, with no copyright and no payment. It never asks for money.",
+          ""
+        ]
+      },
+      {
+        "stem": "Which of the following is NOT a web browser, but rather an Operating System?",
+        "options": [
+          "Microsoft Edge",
+          "Mozilla Firefox",
+          "Google Chrome",
+          "Apple Safari",
+          "Linux"
+        ],
+        "answerIndex": 4,
+        "explanation": "Linux is an Operating System.3 Edge, Firefox, Chrome, and Safari are all web browsers used to access the internet.",
+        "topic": "internet",
+        "time": "15:00",
+        "optionExplanations": [
+          "A web browser from Microsoft. It comes built-in with Windows and is used to open websites.",
+          "A free, open-source web browser made by the Mozilla Foundation. It is used to browse the Internet.",
+          "A web browser from Google. It is the most widely used browser in the world.",
+          "",
+          "Linux is an Operating System.3 Edge, Firefox, Chrome, and Safari are all web browsers used to access the internet."
+        ]
+      },
+      {
+        "stem": "When using client software to access a website, __________ is a string of characters that corresponds to a numeric IP address.",
+        "options": [
+          "Domain Name",
+          "HTML",
+          "URL",
+          "WWW",
+          "Web"
+        ],
+        "answerIndex": 0,
+        "explanation": "When using client software to access a website, a domain name is a string of characters that corresponds to a numeric IP address.",
+        "topic": "internet",
+        "time": "17:00",
+        "optionExplanations": [
+          "The easy-to-remember text address of a website, like google.com. DNS converts it into the site's numeric IP address.",
+          "HyperText Markup Language — the language used to build and structure web pages. It is not an address.",
+          "Uniform Resource Locator — the full web address, like https://www.google.com. It contains a domain name, but is more than just the name.",
+          "World Wide Web — the whole system of linked web pages on the Internet, not one website's address.",
+          ""
+        ]
+      },
+      {
+        "stem": "In Microsoft Excel (MS Excel), what is the intersection of a column and a row called?",
+        "options": [
+          "Grid",
+          "Cell",
+          "Table",
+          "Intersect",
+          "Diagonal"
+        ],
+        "answerIndex": 1,
+        "explanation": "A cell is the intersection of a row and a column—in other words, where a row and column meet. Columns are identified by letters (A, B, C), while rows are identified by numbers (1, 2, 3). Each cell has its name—or cell address—based on its column and row.",
+        "topic": "ms-office",
+        "time": "18:00",
+        "optionExplanations": [
+          "The grid is the whole pattern of rows and columns on a worksheet — not one single box.",
+          "A cell is the small box where one column and one row meet in MS Excel. It is where you type data, and it has an address like A1.",
+          "A table is a group of related cells with headers, used to organise data — not one single box.",
+          "Intersect is a verb meaning \"to cross\". It is not the name of a box in Excel.",
+          ""
+        ]
+      },
+      {
+        "stem": "____________ refers to a key used to represent relationships between tables.",
+        "options": [
+          "Unique Key",
+          "Secondary Key",
+          "Primary Key",
+          "Index Key",
+          "Foreign Key"
+        ],
+        "answerIndex": 4,
+        "explanation": "A foreign key aids in defining the connection between tables. In a relational database, this special key transmits one or more relationships between two or more tables.",
+        "topic": "database",
+        "time": "19:00",
+        "optionExplanations": [
+          "A unique key is a column where every value must be different. No two rows can have the same value in it.",
+          "A secondary key is an extra key you can use to find rows. It is a candidate key that was not chosen as the primary key.",
+          "A primary key uniquely identifies each row in its own table. It cannot be empty, and a table has only one primary key.",
+          "",
+          "A foreign key is a column in one table that points to the primary key of another table. It links the two tables together."
+        ]
+      },
+      {
+        "stem": "Which of the following keys is used in the operating system to display or hide the Start menu?",
+        "options": [
+          "Windows Logo",
+          "Windows logo + Break",
+          "Windows Logo + D",
+          "Windows Logo + M",
+          "Windows Logo + T"
+        ],
+        "answerIndex": 0,
+        "explanation": "The windows logo is used to display or hide the start menu.",
+        "topic": "os",
+        "time": "20:00",
+        "optionExplanations": [
+          "The Windows Logo key, pressed on its own, is used in the operating system to display or hide the Start menu.",
+          "Windows Logo + Break opens the System properties window — it does not toggle the Start menu.",
+          "Windows Logo + D shows or hides the desktop — it does not display the Start menu itself.",
+          "Windows Logo + M minimises all open windows — not the Start-menu key.",
+          "Windows Logo + T cycles through the apps on the taskbar — not the Start-menu key."
+        ]
+      },
+      {
+        "stem": "The Information Technology Act, which provides the legal framework for electronic commerce in India, was enacted in which year?",
+        "options": [
+          "1995",
+          "1998",
+          "2000",
+          "2005",
+          "2008"
+        ],
+        "answerIndex": 2,
+        "explanation": "The Information Technology Act, 2000 is the primary law in India dealing with cybercrime and electronic commerce.",
+        "topic": "memory",
+        "time": "21:00",
+        "optionExplanations": [
+          "Too early. In 1995 India had no cyber law at all — the UN model law on e-commerce itself came only in 1996.",
+          "Also too early. The IT Bill was still being drafted then; Parliament passed it in the budget session of 2000.",
+          "The Information Technology Act, 2000 was enacted on 9 June 2000 and came into force on 17 October 2000. It is India's primary law for cybercrime and electronic commerce.",
+          "Too late. By 2005 the Act had already been in force for five years. (2008 was the year of its major amendment, not its enactment.)",
+          ""
+        ]
+      }
+    ],
+    "2026-12-10": [
+      {
+        "stem": "The Octal number system uses a base of _______ and includes digits from _______.",
+        "options": [
+          "10, 0-9",
+          "16, 0-9 and A-F",
+          "2, 0-1",
+          "8, 0-7"
+        ],
+        "answerIndex": 3,
+        "explanation": "Octal is a base-8 system, so it uses only the digits 0 to 7. Each octal digit equals 3 binary bits.",
+        "optionExplanations": [
+          "That is the decimal system — the everyday system with base 10, using digits 0 to 9.",
+          "That is hexadecimal — base 16, using digits 0–9 plus the letters A to F.",
+          "That is binary — base 2, using only the digits 0 and 1.",
+          "Octal is a base-8 number system, so it uses only the digits 0, 1, 2, 3, 4, 5, 6 and 7. Each octal digit equals 3 binary bits."
+        ],
+        "topic": "numbers",
+        "time": "08:00"
+      },
+      {
+        "stem": "Which input device, commonly found on laptops, uses a touch-sensitive surface to translate finger motion into cursor movement on the screen?",
+        "options": [
+          "Trackball",
+          "Joystick",
+          "Touchpad",
+          "Light Pen"
+        ],
+        "answerIndex": 2,
+        "explanation": "A touchpad (trackpad) is a flat touch-sensitive pad on laptops. Sliding a finger on it moves the cursor on the screen.",
+        "optionExplanations": [
+          "A ball you roll with your fingers to move the cursor. It is not a flat touch-sensitive surface.",
+          "A stick you tilt to control games and machines. It moves by tilting, not by finger slides on a flat pad.",
+          "A flat touch-sensitive pad built into laptops. Sliding a finger on it moves the cursor on the screen. Also called a trackpad.",
+          "A light-sensitive pen used on old CRT screens. You point it at the screen — it is not a laptop touch pad."
+        ],
+        "topic": "hardware",
+        "time": "09:00"
+      },
+      {
+        "stem": "In a Flowchart, __________ shaped boxes are used for 'Start' or 'End' command.",
+        "options": [
+          "Oval",
+          "Rectangular",
+          "Diamond",
+          "Parallelogram"
+        ],
+        "answerIndex": 0,
+        "explanation": "The oval is the terminator symbol in a flowchart — it marks where a process starts and ends. Rectangle = a step, diamond = a decision.",
+        "optionExplanations": [
+          "The terminator symbol in a flowchart. It marks where a process starts and where it ends — with &#x27;Start&#x27; or &#x27;End&#x27; written inside it.",
+          "The process symbol. A rectangle shows one step or action in the process, like &#x27;Calculate total&#x27; — not the start or end.",
+          "The decision symbol. A diamond asks a yes/no question that sends the flow down different paths — not the start or end.",
+          "The input/output symbol. A parallelogram shows data coming into the process or going out of it — not the start or end."
+        ],
+        "topic": "programming",
+        "time": "10:00"
+      },
+      {
+        "stem": "Which one of the following is a structured text that uses logical links (hyperlinks) between nodes containing text?",
+        "options": [
+          "DNS",
+          "URL",
+          "HTML",
+          "HTTP"
+        ],
+        "answerIndex": 2,
+        "explanation": "HTML (HyperText Markup Language) writes hypertext — text with hyperlinks that connect nodes of text. HTTP is only the protocol that transfers it.",
+        "optionExplanations": [
+          "Domain Name System. It turns website names like google.com into IP addresses — it is a naming system, not a text format.",
+          "Uniform Resource Locator. It is the address of a web page — it tells the browser where a page lives, not how the text is written.",
+          "HyperText Markup Language. It is the language used to write hypertext — structured text in which hyperlinks connect one node (piece of text) to another.",
+          "HyperText Transfer Protocol. It is only the set of rules for transferring hypertext between a browser and a server — not the text itself."
+        ],
+        "topic": "internet",
+        "time": "11:00"
+      },
+      {
+        "stem": "Which of the following is NOT a component of the Central Processing Unit (CPU)?",
+        "options": [
+          "Control Unit (CU)",
+          "Arithmetic Logic Unit (ALU)",
+          "Registers",
+          "Hard Disk Drive"
+        ],
+        "answerIndex": 3,
+        "explanation": "Central Processing Unit (CPU) = Control Unit + Arithmetic Logic Unit + Registers. Hard Disk Drive is a secondary storage device, not part of the CPU.",
+        "optionExplanations": [
+          "It directs the flow of data and instructions inside the CPU — it is a core part of the CPU, not the answer.",
+          "It does all the arithmetic and logical operations — addition, subtraction and comparison — inside the CPU.",
+          "Small, super-fast storage inside the CPU that holds the data and instructions being worked on right now.",
+          "It is a secondary storage device that stores data permanently. It sits outside the CPU and does no processing."
+        ],
+        "topic": "hardware",
+        "time": "12:00"
+      },
+      {
+        "stem": "Which type of storage device uses flash memory and has no moving mechanical parts?",
+        "options": [
+          "Hard Disk Drive (HDD)",
+          "Floppy Disk",
+          "Solid State Drive (SSD)",
+          "Compact Disc (CD)"
+        ],
+        "answerIndex": 2,
+        "explanation": "SSD (Solid State Drive) stores data in NAND flash memory chips with no moving parts, so it is faster and more shock-proof than an HDD (Hard Disk Drive).",
+        "optionExplanations": [
+          "Stores data on spinning magnetic platters with a moving read/write head. It has moving parts, so it is slower and can fail if dropped.",
+          "An old magnetic storage disk that also spins inside the drive. It has moving parts and holds very little data (1.44 MB).",
+          "✅ Correct Answer — Stores data in NAND flash memory chips with no moving parts at all. That makes it faster, silent and more shock-proof than an HDD.",
+          "An optical disc read by a laser. It spins in the drive, so it also has moving parts — and it is read-only or slow to write."
+        ],
+        "topic": "memory",
+        "time": "13:00"
+      },
+      {
+        "stem": "Which of the following are the functions of a Router in a Computer Network?",
+        "options": [
+          "Receive, analyse and forward data packets",
+          "Manage traffic by forwarding packets to intended IP addresses",
+          "Allow multiple devices to share one Internet connection",
+          "All the above"
+        ],
+        "answerIndex": 3,
+        "explanation": "A router receives, analyses and forwards data packets between networks, directs traffic by IP address, and lets many devices share one Internet connection — so all the options are correct.",
+        "optionExplanations": [
+          "A router receives data packets, checks them and forwards them toward their destination. This is a real function of a router.",
+          "A router reads the IP address on each packet and sends it toward the right network. This is also a real function.",
+          "A router lets many devices — phones, laptops, printers — share one Internet connection. This is also a real function.",
+          "A router does all three jobs — receiving and forwarding packets, directing traffic by IP address, and sharing one connection — so all the options are correct."
+        ],
+        "topic": "networking",
+        "time": "14:00"
+      },
+      {
+        "stem": "When a computer is switched on, the BIOS (Basic Input Output System) performs a diagnostic test to check if all hardware components — RAM (Random Access Memory), disk and keyboard — are working properly. What is this test called?",
+        "options": [
+          "BOOT",
+          "CMOS Check",
+          "POST",
+          "LOAD"
+        ],
+        "answerIndex": 2,
+        "explanation": "POST = Power-On Self-Test. The BIOS runs it first at switch-on to check RAM, disk, keyboard etc. before the OS loads.",
+        "optionExplanations": [
+          "Boot (or booting) is the whole process of starting the computer and loading the operating system. It is not the name of the BIOS hardware test.",
+          "CMOS is a small memory chip that stores BIOS settings like date and time. There is no BIOS test called &#x27;CMOS Check&#x27;.",
+          "POST = Power-On Self-Test. The BIOS runs it first at switch-on to check RAM, disk, keyboard and other hardware before the operating system loads.",
+          "Load means to copy a program or data into memory. It is not the name of the BIOS diagnostic test at switch-on."
+        ],
+        "topic": "fundamentals",
+        "time": "15:00"
+      },
+      {
+        "stem": "Third-generation computers (1965-1971) saw a massive reduction in size and heat generation due to the replacement of transistors with which component?",
+        "options": [
+          "Vacuum Tubes",
+          "Microprocessors",
+          "Artificial Intelligence",
+          "Integrated Circuits (ICs)"
+        ],
+        "answerIndex": 3,
+        "explanation": "Third-generation computers (1964-1971) used Integrated Circuits (ICs) - many transistors on one silicon chip - making computers smaller, faster and cooler.",
+        "optionExplanations": [
+          "Vacuum tubes powered first-generation computers (1940s–50s). They were big, hot and unreliable, and were replaced by transistors in the second generation.",
+          "A microprocessor is a whole CPU on one chip. It defines the fourth generation (from 1971, Intel 4004), not the third.",
+          "AI is a field of computing, not a hardware part. It is linked to fifth-generation computers, not to replacing transistors.",
+          "Third-generation computers (1965–1971) used ICs — many transistors packed onto one small silicon chip. This made computers smaller, faster and cooler."
+        ],
+        "topic": "history",
+        "time": "16:00"
+      },
+      {
+        "stem": "In Microsoft PowerPoint, the special effects used to introduce slides in a presentation are called __________.",
+        "options": [
+          "Effect",
+          "Transitions",
+          "Custom animations",
+          "Present animations"
+        ],
+        "answerIndex": 1,
+        "explanation": "Transitions are the visual effects that appear when one slide changes to the next; animations apply to objects on a slide, not between slides.",
+        "optionExplanations": [
+          "Effect is a general word for animation on text or objects on a slide. It does not introduce the next slide.",
+          "Transitions are the visual effects that appear when one slide changes to the next, like Fade, Push or Wipe. Set them from the Transitions tab.",
+          "Custom animations move or change text, pictures or objects on one single slide. They do not work between slides.",
+          "This is not a PowerPoint feature name. It is only a made-up distractor option here."
+        ],
+        "topic": "ms-office",
+        "time": "17:00"
+      },
+      {
+        "stem": "What is the full form of BHIM in the banking system?",
+        "options": [
+          "Banking Interface for Mobile",
+          "Bharat Interface for Money",
+          "Banking Interface for Money",
+          "Bharat Interface for Mobile"
+        ],
+        "answerIndex": 1,
+        "explanation": "BHIM = Bharat Interface for Money. NPCI's UPI-based mobile payment app, launched 30 Dec 2016, named after Dr B. R. Ambedkar.",
+        "optionExplanations": [
+          "Wrong. BHIM starts with \"Bharat\", not \"Banking\", and it is an interface for money, not for mobile.",
+          "BHIM is NPCI&#x27;s mobile payment app that works on UPI. It was launched on 30 Dec 2016 and is named after Dr B. R. Ambedkar.",
+          "Wrong. The first word is \"Bharat\", not \"Banking\". BHIM stands for Bharat Interface for Money.",
+          "Wrong. The last word is \"Money\", not \"Mobile\" — BHIM is a payment app for sending and receiving money."
+        ],
+        "topic": "banking-tech",
+        "time": "18:00"
+      }
+    ]
+  }
+}
