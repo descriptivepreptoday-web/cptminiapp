@@ -80,6 +80,14 @@ class MemoryStore {
     return this.saved.filter((x) => x.userKey === userKey).sort((a, b) => b.id - a.id)
       .map((r) => ({ ...r, question: clone(r.question) }));
   }
+  async deleteUserData(userKey) {
+    this.users.delete(userKey);
+    this.attempts = this.attempts.filter((a) => a.userKey !== userKey);
+    for (const k of [...this.progress.keys()]) {
+      if (k.startsWith(`${userKey}|`)) this.progress.delete(k);
+    }
+    this.saved = this.saved.filter((x) => x.userKey !== userKey);
+  }
 }
 
 // Guest wrapper: content (questions/daily/live) reads delegate to the main
@@ -118,6 +126,7 @@ class GuestStore {
   deleteSavedOwned(...a) { return this.mem.deleteSavedOwned(...a); }
   countSaved(k) { return this.mem.countSaved(k); }
   listSaved(k) { return this.mem.listSaved(k); }
+  deleteUserData(k) { return this.main.deleteUserData(k); }
 }
 
 function mapQuestion(r) {
@@ -311,6 +320,12 @@ class PgStore {
     return r.rows.map((x) => ({ id: x.id, userKey: x.user_key, stem: x.stem,
       question: typeof x.question === 'string' ? JSON.parse(x.question) : x.question,
       sourceLabel: x.source_label, createdAt: asDate(x.created_at) }));
+  }
+  async deleteUserData(userKey) {
+    await this.pool.query('DELETE FROM cpt_attempts WHERE user_key = $1', [userKey]);
+    await this.pool.query('DELETE FROM cpt_question_progress WHERE user_key = $1', [userKey]);
+    await this.pool.query('DELETE FROM cpt_saved_questions WHERE user_key = $1', [userKey]);
+    await this.pool.query('DELETE FROM cpt_users WHERE user_key = $1', [userKey]);
   }
 }
 

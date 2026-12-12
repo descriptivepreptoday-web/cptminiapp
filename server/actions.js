@@ -221,6 +221,18 @@ function firstAttemptBoard(attempts, profileByKey, userKey, limit) {
     .filter((r) => r.points > 0)
     .sort((a, b) => b.points - a.points || a.at - b.at || a.userKey.localeCompare(b.userKey));
   const myIndex = ranked.findIndex((r) => r.userKey === userKey);
+  // Percentile: share of this quiz's first-attempt players (zero scores
+  // included) the learner outscored. Sole player = 100th percentile.
+  const allFirst = [...firstByKey.values()];
+  const myFirst = firstByKey.get(userKey);
+  let percentile = null;
+  if (myFirst) {
+    if (allFirst.length <= 1) percentile = 100;
+    else {
+      const below = allFirst.filter((v) => v.points < myFirst.points).length;
+      percentile = Math.round((below / (allFirst.length - 1)) * 1000) / 10;
+    }
+  }
   return {
     entries: ranked.slice(0, limit).map((r, i) => ({
       rank: i + 1,
@@ -232,6 +244,8 @@ function firstAttemptBoard(attempts, profileByKey, userKey, limit) {
     myStanding: {
       rank: myIndex >= 0 ? myIndex + 1 : null,
       points: (firstByKey.get(userKey) || {}).points ?? 0,
+      percentile,
+      players: allFirst.length,
     },
   };
 }
@@ -560,6 +574,46 @@ const actions = {
     return { deleted: true, id };
   },
 
+  // Admin user moderation (owner only): list IDs, reset an offensive
+  // username (scores kept, user must set up again), or delete an ID
+  // completely (scores, progress and saved questions go too).
+  async adminListUsers(ctx) {
+    requireAdmin(ctx.userKey);
+    const users = await ctx.store.listUsers();
+    return {
+      users: users
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .map((u) => ({
+          userKey: u.userKey,
+          username: u.username || null,
+          displayName: u.displayName || '',
+          avatar: u.avatar || null,
+          createdAt: new Date(u.createdAt).toISOString(),
+          isAdmin: isAdminUser(u.userKey),
+        })),
+    };
+  },
+
+  async adminResetUsername(ctx, args) {
+    requireAdmin(ctx.userKey);
+    const userKey = reqString(args.targetUserKey, { trim: true, min: 1, max: 80, name: 'targetUserKey' });
+    if (isAdminUser(userKey)) bad('Admin IDs cannot be reset.');
+    const user = await ctx.store.getUser(userKey);
+    if (!user) throw new HttpError(404, 'That user does not exist.');
+    await ctx.store.updateUser(userKey, { username: null, usernameChangedAt: null });
+    return { reset: true, userKey };
+  },
+
+  async adminDeleteUser(ctx, args) {
+    requireAdmin(ctx.userKey);
+    const userKey = reqString(args.targetUserKey, { trim: true, min: 1, max: 80, name: 'targetUserKey' });
+    if (isAdminUser(userKey)) bad('Admin IDs cannot be deleted.');
+    const user = await ctx.store.getUser(userKey);
+    if (!user) throw new HttpError(404, 'That user does not exist.');
+    await ctx.store.deleteUserData(userKey);
+    return { deleted: true, userKey };
+  },
+
   async getLiveQuiz(ctx, args) {
     const id = reqInt(args.id, { min: 1, name: 'id' });
     const row = await ctx.store.getLive(id);
@@ -601,6 +655,47 @@ const actions = {
     const profiles = await profileMap(store);
     const board = firstAttemptBoard(attempts, profiles, userKey, 10);
     return { total, entries: board.entries, myStanding: board.myStanding };
+  },
+
+  // Top 10 + rank + percentile for any quiz (daily/topic/pyq/live),
+  // first attempt per learner — shown on every result screen.
+  async getQuizBoard(ctx, args) {
+    if (!['daily', 'topic', 'pyq', 'live'].includes(args.kind)) bad('Invalid kind.');
+    const refKey = reqString(args.refKey, { min: 1, max: 40, name: 'refKey' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const attempts = await store.listAttempts({ kind: args.kind, refKey });
+    const total = attempts.reduce((m, a) => Math.max(m, a.total), 0);
+    const profiles = await profileMap(store);
+    const board = firstAttemptBoard(attempts, profiles, userKey, 10);
+    return { total, entries: board.entries, myStanding: board.myStanding };
+  },
+
+  // One past attempt in full (Recent Practice tap): score, stored
+  // questions + picks for the Solution view, and that quiz's Top 10
+  // board with the learner's rank and percentile.
+  async getAttemptDetail(ctx, args) {
+    const attemptId = reqInt(args.attemptId, { min: 1, name: 'attemptId' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const mine = await store.listAttempts({ userKey });
+    const attempt = mine.find((a) => a.id === attemptId);
+    if (!attempt) throw new HttpError(404, 'That attempt does not exist.');
+    const attempts = await store.listAttempts({ kind: attempt.kind, refKey: attempt.refKey });
+    const profiles = await profileMap(store);
+    const board = firstAttemptBoard(attempts, profiles, userKey, 10);
+    return {
+      id: attempt.id,
+      kind: attempt.kind,
+      refKey: attempt.refKey,
+      title: attempt.title,
+      score: attempt.score,
+      total: attempt.total,
+      date: istDate(attempt.createdAt),
+      questions: attempt.payload ? attempt.payload.questions : null,
+      picks: attempt.payload ? attempt.payload.picks : null,
+      board: { total: attempt.total, entries: board.entries, myStanding: board.myStanding },
+    };
   },
 
   async toggleSavedQuestion(ctx, args) {
