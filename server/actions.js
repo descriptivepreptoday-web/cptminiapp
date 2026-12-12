@@ -7,6 +7,7 @@
 // initData -> "tg:<id>", or an ephemeral guest key). Args' userKey is
 // NEVER trusted for tg: identities.
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
@@ -54,6 +55,9 @@ function pollOptions(q) {
   };
 }
 
+function likeIdOf(userKey) {
+  return crypto.createHash('sha256').update(String(userKey)).digest('hex').slice(0, 16);
+}
 function istDate(d) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
 }
@@ -494,11 +498,30 @@ const actions = {
     return { solution: null };
   },
 
+  async toggleLike(ctx, args) {
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const likeId = reqString(args.likeId, { trim: true, min: 1, max: 64, name: 'likeId' });
+    const users = await store.listUsers();
+    const target = users.find((u) => likeIdOf(u.userKey) === likeId);
+    if (!target) bad('That learner was not found.');
+    if (target.userKey === userKey) bad('You cannot like yourself.');
+    const result = await store.toggleLike(userKey, target.userKey);
+    return { likeId, liked: result.liked, likes: result.count };
+  },
+
   async getLeaderboard(ctx) {
     const { store, userKey } = ctx;
     await ensureUser(store, userKey, ctx.displayName);
     const allAttempts = await store.listAttempts({});
     const profiles = await profileMap(store);
+    const allLikes = await store.listLikes();
+    const likeCount = new Map();
+    const likedByMe = new Set();
+    for (const l of allLikes) {
+      likeCount.set(l.targetKey, (likeCount.get(l.targetKey) || 0) + 1);
+      if (l.likerKey === userKey) likedByMe.add(l.targetKey);
+    }
     const today = istDate(new Date());
     const parts = today.split('-').map(Number);
     const todayDate = new Date(parts[0], parts[1] - 1, parts[2]);
@@ -525,6 +548,9 @@ const actions = {
           name: (profiles.get(r.userKey) || {}).name || 'Learner',
           avatar: (profiles.get(r.userKey) || {}).avatar ?? null,
           points: r.points, isMe: r.userKey === userKey,
+          likeId: likeIdOf(r.userKey),
+          likes: likeCount.get(r.userKey) || 0,
+          likedByMe: likedByMe.has(r.userKey),
         })),
         mine: { rank: myIndex >= 0 ? myIndex + 1 : null, points: pointsByKey.get(userKey) || 0 },
       };

@@ -12,7 +12,7 @@ function asDate(v) { return v instanceof Date ? v : new Date(v); }
 class MemoryStore {
   constructor() {
     this.questions = []; this.daily = new Map(); this.users = new Map();
-    this.attempts = []; this.progress = new Map(); this.live = []; this.saved = [];
+    this.attempts = []; this.progress = new Map(); this.live = []; this.saved = []; this.likes = new Set();
     this.nextId = { questions: 1, daily: 1, users: 1, attempts: 1, progress: 1, live: 1, saved: 1 };
   }
   async listQuestions({ source, topic } = {}) {
@@ -43,6 +43,14 @@ class MemoryStore {
   }
   async updateUser(userKey, fields) { const u = this.users.get(userKey); if (u) Object.assign(u, fields); }
   async listUsers() { return [...this.users.values()].map((u) => ({ ...u })); }
+  async listLikes() { return [...this.likes].map((k) => { const [likerKey, targetKey] = k.split('|'); return { likerKey, targetKey }; }); }
+  async toggleLike(likerKey, targetKey) {
+    const key = `${likerKey}|${targetKey}`;
+    const liked = !this.likes.has(key);
+    if (liked) this.likes.add(key); else this.likes.delete(key);
+    const count = [...this.likes].filter((k) => k.endsWith(`|${targetKey}`)).length;
+    return { liked, count };
+  }
   async insertAttempt(row) {
     const r = { id: this.nextId.attempts++, payload: null, ...clone(row), createdAt: new Date() };
     this.attempts.push(r); return r.id;
@@ -127,6 +135,8 @@ class GuestStore {
   countSaved(k) { return this.mem.countSaved(k); }
   listSaved(k) { return this.mem.listSaved(k); }
   deleteUserData(k) { return this.main.deleteUserData(k); }
+  listLikes() { return this.main.listLikes(); }
+  toggleLike(a, b) { return this.main.toggleLike(a, b); }
 }
 
 function mapQuestion(r) {
@@ -241,6 +251,24 @@ class PgStore {
   async listUsers() {
     const r = await this.pool.query('SELECT * FROM cpt_users');
     return r.rows.map(mapUser);
+  }
+  async listLikes() {
+    const r = await this.pool.query('SELECT liker_key, target_key FROM cpt_likes');
+    return r.rows.map((x) => ({ likerKey: x.liker_key, targetKey: x.target_key }));
+  }
+  async toggleLike(likerKey, targetKey) {
+    const del = await this.pool.query(
+      'DELETE FROM cpt_likes WHERE liker_key = $1 AND target_key = $2', [likerKey, targetKey]);
+    let liked = false;
+    if (del.rowCount === 0) {
+      await this.pool.query(
+        'INSERT INTO cpt_likes (liker_key, target_key) VALUES ($1, $2) ON CONFLICT DO NOTHING',
+        [likerKey, targetKey]);
+      liked = true;
+    }
+    const r = await this.pool.query(
+      'SELECT count(*)::int AS n FROM cpt_likes WHERE target_key = $1', [targetKey]);
+    return { liked, count: r.rows[0].n };
   }
   async insertAttempt(row) {
     const r = await this.pool.query(
