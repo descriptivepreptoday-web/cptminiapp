@@ -89,6 +89,25 @@ app.get('/leaderboard-today', async (req, res) => {
   }
 });
 
+// Public counts only (no names) — signups and quizzes played.
+app.get('/stats', async (req, res) => {
+  try {
+    if (!mainStore) return res.status(503).json({ error: 'starting' });
+    const [users, attempts] = await Promise.all([
+      mainStore.listUsers(), mainStore.listAttempts({}),
+    ]);
+    const today = istDate(new Date());
+    const signedUp = users.filter((u) => u.username).length;
+    const playedToday = new Set(attempts
+      .filter((a) => a.kind !== 'live' && istDate(a.createdAt) === today)
+      .map((a) => a.userKey)).size;
+    res.json({ signups: signedUp, totalUsers: users.length, attempts: attempts.length, playedToday });
+  } catch (err) {
+    console.error('[stats]', err.message);
+    res.status(500).json({ error: 'failed' });
+  }
+});
+
 // --- Telegram bot /start greeting (webhook) ---
 // On /start in a private chat: kitten sticker, then welcome message with
 // an "Open Computer Prep Today" Mini App button. Webhook is registered
