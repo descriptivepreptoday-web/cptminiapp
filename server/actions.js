@@ -30,6 +30,84 @@ function shuffle(arr) {
   return a;
 }
 
+// Deterministic shuffle (mulberry32): same seed, same order, every boot.
+function seededShuffle(arr, seed) {
+  let a = seed >>> 0;
+  const rand = () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    const t = out[i]; out[i] = out[j]; out[j] = t;
+  }
+  return out;
+}
+
+// Verified-answer swaps for the Daily PYQ Quiz (12 Dec 2026): 4 questions
+// in the seeded slices have wrong marked answers, so each is replaced by a
+// verified spare from the remaining 184 PYQ questions. Keyed by question
+// id, not by day, so the replacement holds whichever slice the question
+// lands in. data/pyq.json is untouched. Spare sources: 215 WAN = Wide Area
+// Network (Testbook/Wikipedia), 400 first generation = Vacuum Tube
+// (Wikipedia), 53 RAM stores data temporarily (GKToday), 392 most widely
+// used DBMS = Relational database (Testbook).
+const DAILY_PYQ_SWAPS = new Map([
+  [274, 215], // marked "Shareware" — correct is "Public domain" (Testbook).
+  [287, 400], // marked "All of these" — Mozilla is the org, Firefox the browser.
+  [269, 53], // marked "Motherboard" — correct is "Control unit" (Testbook).
+  [190, 392], // marked "750 MB" — no 750 MB CD-ROM exists; standard is 700 MB.
+]);
+
+// RRB PO Live Quiz: one fixed start time every day (IST). Change this one
+// constant to move the live quiz. The quiz runs 15 minutes from the start.
+const DAILY_PYQ_START_IST = '20:00';
+const DAILY_PYQ_DURATION_MINUTES = 15;
+
+// The day's live window in IST: [startAt, endAt). 'upcoming' before the
+// start, 'live' between start and end, 'ended' after the end. Every
+// player shares the same end — the quiz ends for everyone at once.
+function dailyPyqWindow(date) {
+  const startAt = new Date(`${date}T${DAILY_PYQ_START_IST}:00+05:30`);
+  const endAt = new Date(startAt.getTime() + DAILY_PYQ_DURATION_MINUTES * 60 * 1000);
+  const now = Date.now();
+  return {
+    startAt, endAt,
+    status: now < startAt.getTime() ? 'upcoming' : now < endAt.getTime() ? 'live' : 'ended',
+  };
+}
+
+// 0-based day index of a Daily PYQ date (2026-12-12 = day 0); throws 404
+// outside the 12–19 Dec 2026 series.
+function dailyPyqDayIndex(date) {
+  const day = Math.floor((new Date(`${date}T00:00:00+05:30`) - new Date('2026-12-12T00:00:00+05:30')) / 86400000);
+  if (!Number.isInteger(day) || day < 0 || day > 7) {
+    throw new HttpError(404, 'The Daily PYQ Quiz runs 12–19 Dec 2026.');
+  }
+  return day;
+}
+
+// Lobby joins, keyed so one mechanism serves every lobby: the Daily PYQ
+// lobby for a date ('daily-pyq:2026-12-13') and each admin-set live quiz
+// ('live:42'). Joiners come back newest first.
+async function lobbyPayload(store, lobbyKey, userKey) {
+  const rows = await store.listLobbyJoins(lobbyKey);
+  const profiles = await profileMap(store);
+  return {
+    joined: userKey ? rows.some((r) => r.userKey === userKey) : false,
+    count: rows.length,
+    joiners: rows.map((r) => ({
+      name: (profiles.get(r.userKey) || {}).name || 'Learner',
+      avatar: (profiles.get(r.userKey) || {}).avatar ?? null,
+      joinedAt: new Date(r.joinedAt).toISOString(),
+    })),
+  };
+}
+
 // Original pollOptions(): the channel poll carried only 4 of 5 Guidely
 // options; serve those same 4 (see original actions.ts for full rationale).
 function pollOptions(q) {
@@ -115,6 +193,19 @@ const ADMIN_USER_KEYS = new Set(['tg:5095439879', 'tg:8622918244']);
 function isAdminUser(userKey) { return ADMIN_USER_KEYS.has(userKey); }
 function requireAdmin(userKey) {
   if (!isAdminUser(userKey)) throw new HttpError(403, 'Admin access belongs to the channel owner only.');
+}
+
+// Daily PYQ Live Quiz publish gate: draft (unpublished) by default.
+// Admins always pass; everyone else is blocked from the quiz until the
+// owner publishes it from the admin panel.
+async function dailyPyqPublished(store) {
+  return (await store.getSetting('dailyPyqPublished')) === 'true';
+}
+async function requireDailyPyqPublished(ctx) {
+  if (isAdminUser(ctx.userKey)) return;
+  if (!(await dailyPyqPublished(ctx.store))) {
+    throw new HttpError(403, 'This live quiz is not published yet.');
+  }
 }
 
 async function liveQuizSummaries(store, userKey, sinceMs) {
@@ -225,17 +316,34 @@ async function seedInitialContent(store) {
   };
 }
 
+// Attempted/wrong counts for a board entry, from the attempt's stored
+// payload (questions + picks). Null when the attempt predates payloads —
+// the board row then falls back to the plain correct count.
+function attemptCounts(a) {
+  const parsed = typeof a.payload === 'string' ? safeParse(a.payload) : a.payload;
+  if (!parsed || !Array.isArray(parsed.picks) || !Array.isArray(parsed.questions)) {
+    return { attempted: null, wrong: null };
+  }
+  return {
+    attempted: parsed.picks.filter((p) => p >= 0).length,
+    wrong: parsed.picks.filter((p, i) => p >= 0 && p !== parsed.questions[i]?.answerIndex).length,
+  };
+}
+
 function firstAttemptBoard(attempts, profileByKey, userKey, limit) {
   const firstByKey = new Map();
   const chronological = [...attempts].sort(
     (a, b) => (new Date(a.createdAt) - new Date(b.createdAt)) || (a.id - b.id));
   for (const a of chronological) {
     if (!firstByKey.has(a.userKey)) {
-      firstByKey.set(a.userKey, { points: a.score, at: new Date(a.createdAt).getTime() });
+      firstByKey.set(a.userKey, {
+        points: a.score, at: new Date(a.createdAt).getTime(), ...attemptCounts(a),
+      });
     }
   }
   const ranked = [...firstByKey.entries()]
-    .map(([k, v]) => ({ userKey: k, points: v.points, at: v.at }))
+    .map(([k, v]) => ({ userKey: k, points: v.points, at: v.at,
+      attempted: v.attempted, wrong: v.wrong }))
     .filter((r) => r.points > 0)
     .sort((a, b) => b.points - a.points || a.at - b.at || a.userKey.localeCompare(b.userKey));
   const myIndex = ranked.findIndex((r) => r.userKey === userKey);
@@ -257,6 +365,8 @@ function firstAttemptBoard(attempts, profileByKey, userKey, limit) {
       name: (profileByKey.get(r.userKey) || {}).name || 'Learner',
       avatar: (profileByKey.get(r.userKey) || {}).avatar ?? null,
       points: r.points,
+      attempted: r.attempted,
+      wrong: r.wrong,
       isMe: r.userKey === userKey,
     })),
     myStanding: {
@@ -312,6 +422,12 @@ const actions = {
       .filter((t) => t.count > 0)
       .sort((a, b) => b.count - a.count);
     const total = await store.countQuestions('pyq');
+    const dailyPyqAttempts = await store.listAttempts({ userKey, kind: 'daily-pyq' });
+    const dailyPyqBest = {};
+    for (const a of dailyPyqAttempts) {
+      const prev = dailyPyqBest[a.refKey];
+      if (prev === undefined || a.score > prev) dailyPyqBest[a.refKey] = a.score;
+    }
     const pyqAttempts = await store.listAttempts({ userKey, kind: 'pyq' });
     const bestBySet = {};
     for (const a of pyqAttempts) {
@@ -331,6 +447,7 @@ const actions = {
       liveQuizzes: await liveQuizSummaries(store, userKey, Date.now() - 24 * 60 * 60 * 1000),
       stats, archiveDates, topics,
       pyq: { total, sets20: Math.ceil(total / 20), sets40: Math.ceil(total / 40), bestBySet },
+      dailyPyq: { bestByDate: dailyPyqBest, published: await dailyPyqPublished(store) },
     };
   },
 
@@ -433,8 +550,108 @@ const actions = {
     };
   },
 
+  // Daily 40 PYQ Quiz (12–19 Dec 2026): RRB PO Mains Computer Knowledge
+  // pattern — 40 questions, 20 marks (0.5 each), 15 minutes, −0.25 per
+  // wrong answer. One seeded shuffle of the whole 504-question bank; day N
+  // (0-based from 2026-12-12) serves slice [N*40, N*40+40) — no repeats
+  // across the 8 days, and the same date always serves the same 40.
+  // Swaps live in DAILY_PYQ_SWAPS at module scope (see above); data/pyq.json
+  // is untouched.
+  async getDailyPyq(ctx, args) {
+    const date = reqString(args.date, { pattern: /^\d{4}-\d{2}-\d{2}$/, name: 'date' });
+    await requireDailyPyqPublished(ctx);
+    const day = dailyPyqDayIndex(date);
+    const window = dailyPyqWindow(date);
+    const ordered = seededShuffle(
+      [...PYQ.questions].sort((a, b) => a.id - b.id), 20261212);
+    const slice = ordered.slice(day * 40, day * 40 + 40).map((q) => {
+      const spareId = DAILY_PYQ_SWAPS.get(q.id);
+      return spareId === undefined ? q : (PYQ.questions.find((s) => s.id === spareId) || q);
+    });
+    return {
+      date, day: day + 1,
+      startAt: window.startAt.toISOString(),
+      endAt: window.endAt.toISOString(),
+      status: window.status,
+      questions: slice.map((q) => ({
+        id: null, stem: q.stem, options: q.options, answerIndex: q.answerIndex,
+        explanation: q.explanation, optionExplanations: [],
+        topic: TOPIC_NAMES.get(q.topic) || q.topic, tag: q.tag,
+      })),
+    };
+  },
+
+  // RRB PO Live Quiz lobby: the day's start/end times, whether the quiz
+  // is upcoming / live / ended, and the joiners list (newest first) with
+  // a live count. Polled every ~10s while the lobby is open. No identity
+  // needed to look; joining needs one.
+  async getDailyPyqLobby(ctx, args) {
+    const date = reqString(args.date, { pattern: /^\d{4}-\d{2}-\d{2}$/, name: 'date' });
+    await requireDailyPyqPublished(ctx);
+    const day = dailyPyqDayIndex(date);
+    const window = dailyPyqWindow(date);
+    const lobby = await lobbyPayload(ctx.store, `daily-pyq:${date}`, ctx.userKey);
+    return {
+      date, day: day + 1,
+      startAt: window.startAt.toISOString(),
+      endAt: window.endAt.toISOString(),
+      status: window.status,
+      ...lobby,
+    };
+  },
+
+  // Registers the caller for today's live quiz. Joining twice is a
+  // no-op; the lobby payload comes back so the list updates at once.
+  async joinDailyPyq(ctx, args) {
+    const date = reqString(args.date, { pattern: /^\d{4}-\d{2}-\d{2}$/, name: 'date' });
+    await requireDailyPyqPublished(ctx);
+    const day = dailyPyqDayIndex(date);
+    const window = dailyPyqWindow(date);
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    await store.joinLobby(`daily-pyq:${date}`, userKey);
+    const lobby = await lobbyPayload(store, `daily-pyq:${date}`, userKey);
+    return {
+      date, day: day + 1,
+      startAt: window.startAt.toISOString(),
+      endAt: window.endAt.toISOString(),
+      status: window.status,
+      ...lobby,
+    };
+  },
+
+  // Admin-set live quiz lobby: same joiners list + live count as the
+  // Daily PYQ lobby, for the quiz the owner set.
+  async getLiveQuizLobby(ctx, args) {
+    const id = reqInt(args.id, { min: 1, name: 'id' });
+    const quiz = await ctx.store.getLive(id);
+    if (!quiz) throw new HttpError(404, 'That live quiz does not exist.');
+    const lobby = await lobbyPayload(ctx.store, `live:${id}`, ctx.userKey);
+    return {
+      id, title: quiz.title,
+      startsAt: new Date(quiz.startsAt).toISOString(),
+      state: new Date(quiz.startsAt).getTime() > Date.now() ? 'upcoming' : 'open',
+      ...lobby,
+    };
+  },
+
+  // Registers the caller for an admin-set live quiz.
+  async joinLiveQuiz(ctx, args) {
+    const id = reqInt(args.id, { min: 1, name: 'id' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    const quiz = await store.getLive(id);
+    if (!quiz) throw new HttpError(404, 'That live quiz does not exist.');
+    await store.joinLobby(`live:${id}`, userKey);
+    const lobby = await lobbyPayload(store, `live:${id}`, userKey);
+    return { id, ...lobby };
+  },
+
   async recordAttempt(ctx, args) {
-    if (!['daily', 'topic', 'pyq', 'live'].includes(args.kind)) bad('Invalid kind.');
+    if (!['daily', 'topic', 'pyq', 'live', 'daily-pyq'].includes(args.kind)) bad('Invalid kind.');
+    // A draft Daily PYQ quiz must not collect scores either — a crafted
+    // client could otherwise submit results without ever seeing questions.
+    if (args.kind === 'daily-pyq') await requireDailyPyqPublished(ctx);
     const refKey = reqString(args.refKey, { min: 1, max: 40, name: 'refKey' });
     const title = reqString(args.title, { min: 1, max: 120, name: 'title' });
     const score = reqInt(args.score, { min: 0, max: 500, name: 'score' });
@@ -481,7 +698,8 @@ const actions = {
   },
 
   async getSolution(ctx, args) {
-    if (!['daily', 'topic', 'pyq', 'live'].includes(args.kind)) bad('Invalid kind.');
+    if (!['daily', 'topic', 'pyq', 'live', 'daily-pyq'].includes(args.kind)) bad('Invalid kind.');
+    if (args.kind === 'daily-pyq') await requireDailyPyqPublished(ctx);
     const refKey = reqString(args.refKey, { min: 1, max: 40, name: 'refKey' });
     const { store, userKey } = ctx;
     await ensureUser(store, userKey, ctx.displayName);
@@ -614,6 +832,16 @@ const actions = {
     return { deleted: true, id };
   },
 
+  // Daily PYQ Live Quiz publish gate (owner only): flip the quiz between
+  // draft (only admins can see or play it) and published (everyone).
+  // Default is draft — getSetting returns null until the owner sets it.
+  async setDailyPyqPublished(ctx, args) {
+    requireAdmin(ctx.userKey);
+    if (typeof args.published !== 'boolean') bad('Invalid published.');
+    await ctx.store.setSetting('dailyPyqPublished', args.published ? 'true' : 'false');
+    return { published: args.published };
+  },
+
   // Admin user moderation (owner only): list IDs, reset an offensive
   // username (scores kept, user must set up again), or delete an ID
   // completely (scores, progress and saved questions go too).
@@ -700,7 +928,8 @@ const actions = {
   // Top 10 + rank + percentile for any quiz (daily/topic/pyq/live),
   // first attempt per learner — shown on every result screen.
   async getQuizBoard(ctx, args) {
-    if (!['daily', 'topic', 'pyq', 'live'].includes(args.kind)) bad('Invalid kind.');
+    if (!['daily', 'topic', 'pyq', 'live', 'daily-pyq'].includes(args.kind)) bad('Invalid kind.');
+    if (args.kind === 'daily-pyq') await requireDailyPyqPublished(ctx);
     const refKey = reqString(args.refKey, { min: 1, max: 40, name: 'refKey' });
     const { store, userKey } = ctx;
     await ensureUser(store, userKey, ctx.displayName);

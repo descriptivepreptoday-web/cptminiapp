@@ -13,6 +13,8 @@ class MemoryStore {
   constructor() {
     this.questions = []; this.daily = new Map(); this.users = new Map();
     this.attempts = []; this.progress = new Map(); this.live = []; this.saved = []; this.likes = new Set();
+    this.lobbyJoins = new Map();
+    this.settings = new Map();
     this.nextId = { questions: 1, daily: 1, users: 1, attempts: 1, progress: 1, live: 1, saved: 1 };
   }
   async listQuestions({ source, topic } = {}) {
@@ -26,6 +28,10 @@ class MemoryStore {
     const q = this.questions.find((x) => x.id === id);
     if (q) { q.options = clone(options); q.answerIndex = answerIndex; if (stem) q.stem = stem; }
   }
+  // Key/value settings (e.g. 'dailyPyqPublished' -> 'true'/'false').
+  // Absent key reads as null; callers treat null as the default (draft).
+  async getSetting(key) { const v = this.settings.get(key); return v === undefined ? null : v; }
+  async setSetting(key, value) { this.settings.set(key, value); }
   async listDaily() {
     return [...this.daily.values()].sort((a, b) => b.quizDate.localeCompare(a.quizDate)).map(clone);
   }
@@ -50,6 +56,22 @@ class MemoryStore {
     if (liked) this.likes.add(key); else this.likes.delete(key);
     const count = [...this.likes].filter((k) => k.endsWith(`|${targetKey}`)).length;
     return { liked, count };
+  }
+  // Live-lobby joins, keyed so one mechanism serves every lobby: the Daily
+  // PYQ lobby for a date ('daily-pyq:2026-12-13') and each admin-set live
+  // quiz ('live:42'). Joining twice is a no-op; the list comes back
+  // newest first, so new joiners appear at the top.
+  async joinLobby(lobbyKey, userKey) {
+    const key = `${lobbyKey}|${userKey}`;
+    if (!this.lobbyJoins.has(key)) {
+      this.lobbyJoins.set(key, { lobbyKey, userKey, joinedAt: new Date() });
+    }
+  }
+  async listLobbyJoins(lobbyKey) {
+    return [...this.lobbyJoins.values()]
+      .filter((r) => r.lobbyKey === lobbyKey)
+      .sort((a, b) => b.joinedAt - a.joinedAt || a.userKey.localeCompare(b.userKey))
+      .map((r) => ({ ...r }));
   }
   async insertAttempt(row) {
     const r = { id: this.nextId.attempts++, payload: null, ...clone(row), createdAt: new Date() };
@@ -137,6 +159,10 @@ class GuestStore {
   deleteUserData(k) { return this.main.deleteUserData(k); }
   listLikes() { return this.main.listLikes(); }
   toggleLike(a, b) { return this.main.toggleLike(a, b); }
+  joinLobby(...a) { return this.main.joinLobby(...a); }
+  listLobbyJoins(...a) { return this.main.listLobbyJoins(...a); }
+  getSetting(k) { return this.main.getSetting(k); }
+  setSetting(...a) { return this.main.setSetting(...a); }
 }
 
 function mapQuestion(r) {
@@ -202,6 +228,16 @@ class PgStore {
       await this.pool.query('UPDATE cpt_questions SET options = $1, answer_index = $2 WHERE id = $3',
         [JSON.stringify(options), answerIndex, id]);
     }
+  }
+  async getSetting(key) {
+    const r = await this.pool.query('SELECT value FROM cpt_settings WHERE key = $1 LIMIT 1', [key]);
+    return r.rows[0] ? r.rows[0].value : null;
+  }
+  async setSetting(key, value) {
+    await this.pool.query(
+      `INSERT INTO cpt_settings (key, value) VALUES ($1, $2)
+       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,
+      [key, value]);
   }
   async listDaily() {
     const r = await this.pool.query('SELECT * FROM cpt_daily_quizzes ORDER BY quiz_date DESC');
@@ -269,6 +305,18 @@ class PgStore {
     const r = await this.pool.query(
       'SELECT count(*)::int AS n FROM cpt_likes WHERE target_key = $1', [targetKey]);
     return { liked, count: r.rows[0].n };
+  }
+  async joinLobby(lobbyKey, userKey) {
+    await this.pool.query(
+      `INSERT INTO cpt_lobby_joins (lobby_key, user_key) VALUES ($1, $2)
+       ON CONFLICT (lobby_key, user_key) DO NOTHING`,
+      [lobbyKey, userKey]);
+  }
+  async listLobbyJoins(lobbyKey) {
+    const r = await this.pool.query(
+      `SELECT user_key, joined_at FROM cpt_lobby_joins
+       WHERE lobby_key = $1 ORDER BY joined_at DESC, user_key ASC`, [lobbyKey]);
+    return r.rows.map((x) => ({ lobbyKey, userKey: x.user_key, joinedAt: asDate(x.joined_at) }));
   }
   async insertAttempt(row) {
     const r = await this.pool.query(
