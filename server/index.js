@@ -11,7 +11,7 @@ const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
 const { MemoryStore, GuestStore, PgStore } = require('./store');
-const { actions, seedInitialContent, HttpError } = require('./actions');
+const { actions, seedInitialContent, HttpError, istDate } = require('./actions');
 const { validateInitData } = require('./telegram');
 
 const app = express();
@@ -53,6 +53,41 @@ async function initStore() {
 app.get('/healthz', (req, res) => res.json({
   ok: true, db: dbReady, time: new Date().toISOString(),
 }));
+
+// Public Today's Top 10 (same board the app shows) — used by the nightly
+// 9:05 PM channel post. Names/DPs/points only, already visible in-app.
+app.get('/leaderboard-today', async (req, res) => {
+  try {
+    if (!mainStore) return res.status(503).json({ error: 'starting' });
+    const today = istDate(new Date());
+    const [attempts, users] = await Promise.all([
+      mainStore.listAttempts({}), mainStore.listUsers(),
+    ]);
+    const profiles = new Map(users.map((u) => [u.userKey,
+      { name: u.username || u.displayName || 'Learner', avatar: u.avatar ?? null }]));
+    const pointsByKey = new Map();
+    for (const a of attempts) {
+      if (a.kind === 'live') continue;
+      if (istDate(a.createdAt) !== today) continue;
+      pointsByKey.set(a.userKey, (pointsByKey.get(a.userKey) || 0) + a.score);
+    }
+    const entries = [...pointsByKey.entries()]
+      .map(([k, points]) => ({ userKey: k, points }))
+      .filter((r) => r.points > 0)
+      .sort((a, b) => b.points - a.points || a.userKey.localeCompare(b.userKey))
+      .slice(0, 10)
+      .map((r, i) => ({
+        rank: i + 1,
+        name: (profiles.get(r.userKey) || {}).name || 'Learner',
+        avatar: (profiles.get(r.userKey) || {}).avatar ?? null,
+        points: r.points,
+      }));
+    res.json({ date: today, entries });
+  } catch (err) {
+    console.error('[leaderboard-today]', err.message);
+    res.status(500).json({ error: 'failed' });
+  }
+});
 
 // --- Telegram bot /start greeting (webhook) ---
 // On /start in a private chat: kitten sticker, then welcome message with
