@@ -1,0 +1,16 @@
+{
+  "name": "cptminiapp",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Computer Prep Today — Telegram Mini App, ditto port of the original app (Node.js + Postgres)",
+  "main": "server/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
