@@ -3761,6 +3761,217 @@
         "topic": "os",
         "time": "21:00"
       }
+    ],
+    "2026-12-12": [
+      {
+        "stem": "Which term is used for the unauthorized copying of software for personal gain, instead of for a personal backup?",
+        "options": [
+          "Program thievery",
+          "Data snatching",
+          "Software piracy",
+          "Program looting"
+        ],
+        "answerIndex": 2,
+        "explanation": "Software piracy is the unauthorized copying, distribution or use of copyrighted software without the owner's permission or a proper licence.",
+        "optionExplanations": [
+          "This is not a standard computer term. The exam term for illegally copying software is software piracy.",
+          "This is not a standard term for copying software. Stealing data is data theft, not software piracy.",
+          "Software piracy is the unauthorized copying, distribution or use of copyrighted software without permission or a proper licence.",
+          "This is not a standard computer term. It is only a distractor option in this question."
+        ],
+        "topic": "security",
+        "time": "08:00"
+      },
+      {
+        "stem": "In Microsoft Excel (MS Excel), ______ are tiny charts placed inside individual cells to show trends in data.",
+        "options": [
+          "Slicer",
+          "Sparkline",
+          "Macro",
+          "None of these"
+        ],
+        "answerIndex": 1,
+        "explanation": "Sparklines are tiny charts inside single worksheet cells. They show a trend in data, such as rising or falling values, at a glance.",
+        "optionExplanations": [
+          "A Slicer is a visual filter for a Table or PivotTable. It filters data, but it is not a tiny in-cell chart.",
+          "A Sparkline is a tiny chart inside a single cell in Microsoft Excel (MS Excel). It shows the trend of nearby data at a glance.",
+          "A Macro records or runs a set of actions to automate repeated tasks. It does not create a small chart inside a cell.",
+          "This is wrong because Sparkline is the correct Excel feature for tiny charts inside individual cells."
+        ],
+        "topic": "ms-office",
+        "time": "09:00"
+      },
+      {
+        "stem": "Which principle requires Internet Service Providers (ISPs) to enable access to all content and applications equally, regardless of the source?",
+        "options": [
+          "Net Servicing",
+          "Net Equality",
+          "Net Neutrality",
+          "Fair Usage Policy"
+        ],
+        "answerIndex": 2,
+        "explanation": "Net neutrality is the principle that Internet service providers and governments regulating most of the Internet must treat all data on the Internet the same, and not discriminate or charge differentially by user, content, website, platform, application, type of attached equipment, or method of communication.",
+        "optionExplanations": [
+          "",
+          "",
+          "Net neutrality is the principle that Internet service providers and governments regulating most of the Internet must treat all data on the Internet the same, and not discriminate or charge differentially by user, content, website, platform, application, type of attached equipment, or method of communication.",
+          ""
+        ],
+        "topic": "internet",
+        "time": "10:00"
+      },
+      {
+        "stem": "What is the name of the primary (topmost) folder on a storage device?",
+        "options": [
+          "Platform",
+          "Interface",
+          "Root Directory",
+          "Device Driver"
+        ],
+        "answerIndex": 2,
+        "explanation": "The root directory is the topmost folder on a storage device. All other files and folders are stored inside it, like branches of an upside-down tree.",
+        "optionExplanations": [
+          "A platform is the hardware or software environment on which programs run, not a folder.",
+          "An interface is the point where a user or two systems interact, not the primary folder.",
+          "The root directory is the topmost folder on a storage device. All other files and folders are stored inside it.",
+          "A device driver is software that lets the operating system control a hardware device."
+        ],
+        "topic": "os",
+        "time": "11:00"
+      },
+      {
+        "stem": "In Object-Oriented Programming (OOP), which of the following mechanisms permits new classes to be created from existing classes by extending and refining their capabilities?",
+        "options": [
+          "Encapsulation",
+          "Inheritance",
+          "Class",
+          "Data Hiding"
+        ],
+        "answerIndex": 1,
+        "explanation": "Inheritance lets a new (derived) class reuse and extend an existing (base) class's properties and methods, so code is reused instead of rewritten.",
+        "optionExplanations": [
+          "Encapsulation bundles data and methods together in one unit and controls access to them.",
+          "Inheritance creates a new derived class from an existing base class, reusing and extending its properties and methods.",
+          "A class is a blueprint or template used to create objects; it is not the mechanism of extending another class.",
+          "Data hiding restricts direct access to an object's internal data, protecting it from outside changes."
+        ],
+        "topic": "programming",
+        "time": "12:00"
+      },
+      {
+        "stem": "Each process is waiting for a resource held by another process, which in turn is waiting for the first process to release the resource. This condition is called ______.",
+        "options": [
+          "Non-preemptive",
+          "Mutual exclusion",
+          "Partial allocation",
+          "Circular wait"
+        ],
+        "answerIndex": 3,
+        "explanation": "Circular wait is a deadlock condition: processes form a chain, each waiting for a resource held by the next, so none can proceed.",
+        "optionExplanations": [
+          "Here a resource cannot be taken away by force; only the process holding it can release it voluntarily.",
+          "This means a resource can be used by only one process at a time, like a printer printing one job.",
+          "This is hold and wait — a process holds some resources while still waiting to get more resources.",
+          "Processes form a circle, each waiting for a resource held by the next one, so none can move ahead. This is one of the four deadlock conditions."
+        ],
+        "topic": "os",
+        "time": "13:00"
+      },
+      {
+        "stem": "Which of the following is a program that links object modules of a program into a single object file?",
+        "options": [
+          "Compiler",
+          "Linker",
+          "Assembler",
+          "Interpreter"
+        ],
+        "answerIndex": 1,
+        "explanation": "A computer system application known as a linker or link editor combines one or more object files into a single executable file, library file, or other 'object' file in computing.",
+        "optionExplanations": [
+          "",
+          "A computer system application known as a linker or link editor combines one or more object files into a single executable file, library file, or other 'object' file in computing.",
+          "",
+          ""
+        ],
+        "topic": "programming",
+        "time": "14:00"
+      },
+      {
+        "stem": "__________ is a program that allows you to search the files of all the Internet FTP (File Transfer Protocol) servers that offer anonymous FTP.",
+        "options": [
+          "Applet",
+          "Adware",
+          "Algorithm",
+          "Archie"
+        ],
+        "answerIndex": 3,
+        "explanation": "Archie (1990, Alan Emtage) is the first Internet search engine — it indexed file names on public anonymous FTP servers so users could find files.",
+        "optionExplanations": [
+          "A small Java program that runs inside a web page in a browser. It does not search FTP servers.",
+          "Software that shows ads on your device to earn money. It is a type of malware, not a search tool.",
+          "A step-by-step set of rules to solve a problem. It is a method, not a program that searches FTP files.",
+          "Archie (1990, Alan Emtage) is the first Internet search engine. It indexed file names on public anonymous FTP (File Transfer Protocol) servers so users could find files."
+        ],
+        "topic": "internet",
+        "time": "15:00"
+      },
+      {
+        "stem": "Vacuum tubes were used in computers of which generation?",
+        "options": [
+          "First generation",
+          "Second generation",
+          "Third generation",
+          "Fourth generation"
+        ],
+        "answerIndex": 0,
+        "explanation": "First-generation computers (1946-1959) used vacuum tubes for memory and CPU circuits; they produced a lot of heat and were very expensive.",
+        "optionExplanations": [
+          "First-generation computers (1946–1959) used vacuum tubes for memory and CPU circuits. ENIAC and UNIVAC are famous examples.",
+          "Second-generation computers used transistors instead of vacuum tubes. They were smaller, faster and used less power.",
+          "Third-generation computers used Integrated Circuits (ICs). One small chip held many transistors.",
+          "Fourth-generation computers use microprocessors (VLSI chips). A whole CPU fits on one tiny chip."
+        ],
+        "topic": "history",
+        "time": "16:00"
+      },
+      {
+        "stem": "______ is four binary digits or half of an eight-bit byte.",
+        "options": [
+          "Nibble",
+          "Bits",
+          "Cache",
+          "Zettabyte"
+        ],
+        "answerIndex": 0,
+        "explanation": "A nibble is 4 binary digits — half of an 8-bit byte. 1 byte = 8 bits, so 1 byte = 2 nibbles.",
+        "optionExplanations": [
+          "A nibble is 4 binary digits — half of an 8-bit byte. One hex digit (0–F) stands for one nibble.",
+          "A bit is a single binary digit, 0 or 1 — the smallest unit of data. 8 bits make 1 byte, not 4.",
+          "Cache is a small, very fast memory between the CPU and main memory. It stores data, it is not a unit of data.",
+          "A zettabyte is a huge unit of storage — 1 ZB = 1024 exabytes. It is far bigger than half a byte."
+        ],
+        "topic": "numbers",
+        "time": "17:00"
+      },
+      {
+        "stem": "Which type of e-commerce model is exemplified by Amazon?",
+        "options": [
+          "B2C (Business to Consumer)",
+          "B2B (Business to Business)",
+          "C2C (Consumer to Consumer)",
+          "C2B (Consumer to Business)"
+        ],
+        "answerIndex": 0,
+        "explanation": "Amazon sells products directly to individual consumers online — that is the Business-to-Consumer (B2C) e-commerce model.",
+        "optionExplanations": [
+          "Amazon is a business that sells products directly to individual consumers online. This is the B2C model.",
+          "In B2B, trade happens between two businesses — for example, a manufacturer selling goods to a wholesaler.",
+          "In C2C, one consumer sells to another consumer, usually through a website like OLX or eBay.",
+          "In C2B, a consumer provides a product or service to a business — for example, a freelancer offering work to a company."
+        ],
+        "topic": "internet",
+        "time": "21:00"
+      }
     ]
   }
 }
