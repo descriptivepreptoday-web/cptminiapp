@@ -174,8 +174,11 @@ function quizQuestionInput(q) {
 async function seedInitialContent(store) {
   const existingGuidely = await store.listQuestions({ source: 'guidely' });
   const pyqSeeded = (await store.countQuestions('pyq')) > 0;
-  const storedByStem = new Map(existingGuidely.map((r) => [r.stem, r]));
-  const bankByStem = new Map(BANK.questions.map((q) => [q.stem, q]));
+  // Match stored rows to data-file questions by normalised stem, so stem
+  // clean-ups in the data files update the row instead of duplicating it.
+  const normStem = (s) => s.replace(/^\s*\d+[\.\)]\s*/, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const storedByStem = new Map(existingGuidely.map((r) => [normStem(r.stem), r]));
+  const bankByStem = new Map(BANK.questions.map((q) => [normStem(q.stem), q]));
   const toInsert = [];
   if (!pyqSeeded) {
     for (const q of PYQ.questions) {
@@ -185,17 +188,28 @@ async function seedInitialContent(store) {
   }
   let inserted = 0;
   for (const q of BANK.questions) {
-    if (storedByStem.has(q.stem)) continue;
+    if (storedByStem.has(normStem(q.stem))) continue;
     inserted++;
     toInsert.push({ source: 'guidely', topic: q.topic, stem: q.stem, options: q.options,
       answerIndex: q.answerIndex, explanation: q.explanation, year: null, tag: null, setRef: q.setRef });
   }
   if (toInsert.length) await store.insertQuestions(toInsert);
-  for (const row of existingGuidely) {
-    if (!row.options.some((o) => !o.trim())) continue;
-    const fixed = bankByStem.get(row.stem);
-    if (!fixed) continue;
-    await store.updateQuestion(row.id, fixed.options, fixed.answerIndex);
+  // Sync stored questions with the data files, so option/answer fixes in
+  // data/*.json reach the live database on the next boot.
+  const pyqByStem = new Map(PYQ.questions.map((q) => [normStem(q.stem), q]));
+  const bankByRef = new Map(BANK.questions.map((q) => [`${q.setRef}|${normStem(q.stem)}`, q]));
+  const existingPyq = pyqSeeded ? await store.listQuestions({ source: 'pyq' }) : [];
+  for (const [rows, byStem] of [[existingGuidely, bankByStem], [existingPyq, pyqByStem]]) {
+    for (const row of rows) {
+      const fixed = (row.setRef && bankByRef.get(`${row.setRef}|${normStem(row.stem)}`))
+        || byStem.get(normStem(row.stem));
+      if (!fixed) continue;
+      const same = row.stem === fixed.stem
+        && row.answerIndex === fixed.answerIndex
+        && row.options.length === fixed.options.length
+        && row.options.every((o, i) => o === fixed.options[i]);
+      if (!same) await store.updateQuestion(row.id, fixed.options, fixed.answerIndex, fixed.stem);
+    }
   }
   for (const [date, qs] of Object.entries(ARCHIVE.days)) {
     await store.upsertDaily(date, qs);

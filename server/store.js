@@ -22,9 +22,9 @@ class MemoryStore {
   async insertQuestions(rows) {
     for (const r of rows) this.questions.push({ id: this.nextId.questions++, year: null, tag: null, setRef: null, explanation: '', ...clone(r) });
   }
-  async updateQuestion(id, options, answerIndex) {
+  async updateQuestion(id, options, answerIndex, stem) {
     const q = this.questions.find((x) => x.id === id);
-    if (q) { q.options = clone(options); q.answerIndex = answerIndex; }
+    if (q) { q.options = clone(options); q.answerIndex = answerIndex; if (stem) q.stem = stem; }
   }
   async listDaily() {
     return [...this.daily.values()].sort((a, b) => b.quizDate.localeCompare(a.quizDate)).map(clone);
@@ -184,9 +184,14 @@ class PgStore {
         params9);
     }
   }
-  async updateQuestion(id, options, answerIndex) {
-    await this.pool.query('UPDATE cpt_questions SET options = $1, answer_index = $2 WHERE id = $3',
-      [JSON.stringify(options), answerIndex, id]);
+  async updateQuestion(id, options, answerIndex, stem) {
+    if (stem) {
+      await this.pool.query('UPDATE cpt_questions SET options = $1, answer_index = $2, stem = $3 WHERE id = $4',
+        [JSON.stringify(options), answerIndex, stem, id]);
+    } else {
+      await this.pool.query('UPDATE cpt_questions SET options = $1, answer_index = $2 WHERE id = $3',
+        [JSON.stringify(options), answerIndex, id]);
+    }
   }
   async listDaily() {
     const r = await this.pool.query('SELECT * FROM cpt_daily_quizzes ORDER BY quiz_date DESC');
