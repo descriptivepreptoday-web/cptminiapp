@@ -181,7 +181,7 @@ app.post('/bot-webhook', async (req, res) => {
 });
 
 // Actions that do not need an identity (original schemas have no identity).
-const NO_IDENTITY = new Set(['getDailyQuiz', 'getPyqSet', 'getLiveQuiz', 'refreshDailyArchive']);
+const NO_IDENTITY = new Set(['getDailyQuiz', 'getPyqSet', 'getDailyPyq', 'getDailyPyqLobby', 'getLiveQuiz', 'getLiveQuizLobby', 'refreshDailyArchive']);
 
 function resolveContext(req, action, args) {
   const initData = req.get('x-telegram-init-data');
