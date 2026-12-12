@@ -104,6 +104,7 @@ async function lobbyPayload(store, lobbyKey, userKey) {
       name: (profiles.get(r.userKey) || {}).name || 'Learner',
       avatar: (profiles.get(r.userKey) || {}).avatar ?? null,
       joinedAt: new Date(r.joinedAt).toISOString(),
+      isMe: userKey ? r.userKey === userKey : false,
     })),
   };
 }
