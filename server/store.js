@@ -198,10 +198,20 @@ function mapUser(r) {
     usernameChangedAt: r.username_changed_at ? asDate(r.username_changed_at) : null,
     mascot: r.mascot, createdAt: asDate(r.created_at) };
 }
+// A payload that fails to parse must never take a whole board/list
+// fetch down: one bad row used to make listAttempts throw, so every
+// board for that quiz came back 500 and the result screen showed no
+// rank and no leaderboard at all. Unparsable payload -> null (the
+// attempt still counts for score/rank; only its question detail is lost).
+function safeParsePayload(v) {
+  if (!v) return null;
+  if (typeof v !== 'string') return v;
+  try { return JSON.parse(v); } catch (_) { return null; }
+}
 function mapAttempt(r) {
   return { id: r.id, userKey: r.user_key, kind: r.kind, refKey: r.ref_key, title: r.title,
     score: r.score, total: r.total,
-    payload: r.payload ? (typeof r.payload === 'string' ? JSON.parse(r.payload) : r.payload) : null,
+    payload: safeParsePayload(r.payload),
     createdAt: asDate(r.created_at) };
 }
 
