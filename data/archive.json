@@ -3512,6 +3512,255 @@
         "topic": "banking-tech",
         "time": "18:00"
       }
+    ],
+    "2026-12-11": [
+      {
+        "stem": "A ________ computer is a large and expensive computer capable of simultaneously processing data for hundreds or thousands of users.",
+        "options": [
+          "Server",
+          "Mainframe",
+          "Desktop",
+          "Tablet"
+        ],
+        "answerIndex": 1,
+        "explanation": "A mainframe is a large, powerful computer that processes huge amounts of data for hundreds or thousands of users at once, used by banks and big organisations.",
+        "optionExplanations": [
+          "A computer that provides services or data to other computers on a network. It is not the biggest class of computer.",
+          "A large, powerful computer that processes huge amounts of data for hundreds or thousands of users at once. Banks use it for daily transactions.",
+          "A personal computer made for one user at a time, kept on a desk. It cannot serve thousands of users.",
+          "A small touch-screen device for one user. It cannot process data for thousands of users at once."
+        ],
+        "topic": "hardware",
+        "time": "08:00"
+      },
+      {
+        "stem": "In Microsoft Word (MS Word), which shortcut key runs a Thesaurus check on a selected word?",
+        "options": [
+          "Shift + A",
+          "Shift + Y",
+          "Shift + F7",
+          "Shift + F3"
+        ],
+        "answerIndex": 2,
+        "explanation": "Shift+F7 opens the Thesaurus in MS Word, which shows synonyms and antonyms for the selected word. F7 alone runs spell check; Shift+F3 changes case.",
+        "optionExplanations": [
+          "Shift with A only types a capital letter A. It does not open any Word tool.",
+          "Shift with Y only types a capital letter Y. It does not open any Word tool.",
+          "Shift+F7 opens the Thesaurus in MS Word. It shows synonyms and antonyms for the selected word.",
+          "Shift+F3 changes the case of the selected text — lowercase, UPPERCASE or Capitalize Each Word. It is not the Thesaurus."
+        ],
+        "topic": "ms-office",
+        "time": "10:00"
+      },
+      {
+        "stem": "Extensible Markup Language (XML) is a simple, very flexible text format, which is derived from _______.",
+        "options": [
+          "HTML",
+          "ETML",
+          "STML",
+          "SGML"
+        ],
+        "answerIndex": 3,
+        "explanation": "XML (Extensible Markup Language) is a simplified subset of SGML (Standard Generalized Markup Language), made for easy data exchange on the web.",
+        "optionExplanations": [
+          "HyperText Markup Language — the language used to display web pages. It is based on SGML, but XML is not derived from it.",
+          "Not a real markup language — a made-up distractor option.",
+          "Not a real markup language — a made-up distractor option.",
+          "Standard Generalized Markup Language — the parent standard. XML is its simplified subset, made for easy data exchange on the web."
+        ],
+        "topic": "internet",
+        "time": "11:00"
+      },
+      {
+        "stem": "Which of the following correctly describes the Octal number system?",
+        "options": [
+          "Base 10, digits 0-9",
+          "Base 16, digits 0-9 and A-F",
+          "Base 2, digits 0-1",
+          "Base 8, digits 0-7"
+        ],
+        "answerIndex": 3,
+        "explanation": "Octal is a base-8 number system. It uses only eight digits: 0, 1, 2, 3, 4, 5, 6, 7. Each octal digit equals three binary digits.",
+        "optionExplanations": [
+          "This is the Decimal system we use in daily life, not Octal.",
+          "This is the Hexadecimal system, which uses 16 symbols including letters A to F.",
+          "This is the Binary system, which uses only two digits: 0 and 1.",
+          "Octal is a base-8 number system. It uses only eight digits: 0, 1, 2, 3, 4, 5, 6, 7."
+        ],
+        "topic": "numbers",
+        "time": "12:00"
+      },
+      {
+        "stem": "______ is used to transfer data intended for a peripheral device into a disk, so that it can be transmitted to the peripheral device at a more suitable time or in bulk.",
+        "options": [
+          "Virtual programming",
+          "Multiprogramming",
+          "Caching",
+          "Spooling"
+        ],
+        "answerIndex": 3,
+        "explanation": "Spooling (Simultaneous Peripheral Operations On-Line) stores data on disk first, then sends it to a slow peripheral like a printer when it is ready.",
+        "optionExplanations": [
+          "Not a standard term for this. It does not mean storing peripheral data on disk for later transfer.",
+          "Keeping several programs in memory so the CPU (Central Processing Unit) always has work. It is about CPU use, not peripheral data storage.",
+          "Storing frequently used data in fast memory for quick access. It speeds up access, it does not queue data for a peripheral.",
+          "Spooling (Simultaneous Peripheral Operations On-Line) stores data on disk first, then sends it to a slow peripheral like a printer when it is ready."
+        ],
+        "topic": "os",
+        "time": "13:00"
+      },
+      {
+        "stem": "Which of the following registers is used to keep track of the address of the memory location where the next instruction is located?",
+        "options": [
+          "Memory Address Register (MAR)",
+          "Memory Data Register (MDR)",
+          "Instruction Register (IR)",
+          "Program Counter (PC)"
+        ],
+        "answerIndex": 3,
+        "explanation": "Program Counter (PC) holds the address of the next instruction to be fetched and executed.",
+        "optionExplanations": [
+          "Holds the address of the memory location currently being accessed for reading or writing.",
+          "Temporarily holds the data being transferred to or from memory.",
+          "Holds the current instruction that is being decoded and executed.",
+          "It keeps track of the address of the next instruction to be fetched from memory."
+        ],
+        "topic": "hardware",
+        "time": "14:00"
+      },
+      {
+        "stem": "In Structured Query Language (SQL), which one is used for renaming a column temporarily, without affecting the database?",
+        "options": [
+          "Constraints",
+          "Literals",
+          "Column Alias",
+          "Concatenation"
+        ],
+        "answerIndex": 2,
+        "explanation": "A Column Alias (using AS) gives a column a temporary name in the query result only. The actual column name in the database does not change.",
+        "optionExplanations": [
+          "Rules applied on table data, like NOT NULL or UNIQUE, to keep data valid. They do not rename columns.",
+          "Fixed values written directly in a query, such as 'Delhi' or 100. They are data values, not column names.",
+          "Using AS, a Column Alias gives a column a temporary name in the result only. The real column name in the database stays unchanged.",
+          "Joining two or more strings into one, such as first name + last name. It combines values, it does not rename a column."
+        ],
+        "topic": "database",
+        "time": "15:00"
+      },
+      {
+        "stem": "________ ensures secure transfer of data over an unsecured network, such as the Internet.",
+        "options": [
+          "Antivirus",
+          "Hacking",
+          "Cracking",
+          "Cryptography"
+        ],
+        "answerIndex": 3,
+        "explanation": "Cryptography scrambles data into unreadable form, so only the intended receiver can restore it. This keeps data safe on unsecured networks like the Internet.",
+        "optionExplanations": [
+          "Software that detects and removes malicious software like viruses. It protects a device, but it does not secure data transfer.",
+          "Gaining unauthorised access to a computer or network. It is an attack, not a way to protect data.",
+          "Breaking security, such as passwords or software protection, for harmful use. It weakens security instead of ensuring it.",
+          "It scrambles data into unreadable form. Only the intended receiver can restore it, so data stays safe on unsecured networks like the Internet."
+        ],
+        "topic": "security",
+        "time": "16:00"
+      },
+      {
+        "stem": "In the Transmission Control Protocol/Internet Protocol (TCP/IP) model, the lowest layer — the Network Interface Layer — corresponds to which two layers of the Open Systems Interconnection (OSI) model?",
+        "options": [
+          "Network and Transport",
+          "Physical and Data Link",
+          "Session and Presentation",
+          "Application and Network"
+        ],
+        "answerIndex": 1,
+        "explanation": "TCP/IP's Network Interface (Link) Layer combines OSI Layer 1 (Physical) and Layer 2 (Data Link) — it handles actual transmission over the network medium.",
+        "optionExplanations": [
+          "These are OSI Layers 3 and 4. In TCP/IP they stay separate — Network becomes the Internet Layer, and Transport remains the Transport Layer.",
+          "The Network Interface (Link) Layer is the lowest TCP/IP layer. It combines OSI Layer 1 (Physical) and Layer 2 (Data Link) and handles actual transmission over the network medium, like Ethernet or Wi-Fi.",
+          "These are OSI Layers 5 and 6, near the top. In TCP/IP they are merged into the Application Layer, not the lowest layer.",
+          "Application is OSI Layer 7 and Network is Layer 3 — they are never combined. TCP/IP's Application Layer covers OSI Layers 5, 6 and 7."
+        ],
+        "topic": "networking",
+        "time": "17:00"
+      },
+      {
+        "stem": "The methodical process of finding and resolving defects or problems within a computer program that prevent correct operation is known as ________.",
+        "options": [
+          "Compiling",
+          "Decoding",
+          "Debugging",
+          "Formatting"
+        ],
+        "answerIndex": 2,
+        "explanation": "Debugging is finding, isolating and fixing bugs (defects) in a program so it works correctly. Compiling only translates source code into machine code.",
+        "optionExplanations": [
+          "Compiling translates source code written by a programmer into machine code that the computer can execute. It does not fix defects.",
+          "Decoding converts encoded data back into its original, readable form — for example, turning coded signals or data into plain information.",
+          "Debugging is the methodical process of finding, isolating and fixing bugs (defects) in a program so it operates correctly.",
+          "Formatting prepares a storage device or document for use, such as setting up a disk's file system. It does not repair program defects."
+        ],
+        "topic": "programming",
+        "time": "18:00"
+      },
+      {
+        "stem": "Which is a special type of stored procedure that is automatically invoked whenever the data in the table is modified?",
+        "options": [
+          "Tripped",
+          "Trigger",
+          "Procedure",
+          "Cursor"
+        ],
+        "answerIndex": 1,
+        "explanation": "A trigger is a special stored procedure that runs automatically when data in a table is inserted, updated or deleted. It is not called manually.",
+        "optionExplanations": [
+          "Tripped is not a database object. It is only a distractor word that looks similar to \"trigger\".",
+          "A trigger is a special stored procedure that runs automatically when data in a table is inserted, updated or deleted. It is not called manually.",
+          "A stored procedure is a saved set of SQL (Structured Query Language) statements, but it runs only when it is called manually.",
+          "A cursor lets a program fetch and process the rows of a query result one row at a time. It does not run automatically when table data changes."
+        ],
+        "topic": "database",
+        "time": "19:00"
+      },
+      {
+        "stem": "Choose the group that consists of only output devices.",
+        "options": [
+          "Scanner, monitor, printer",
+          "Mouse, monitor, printer",
+          "Keyboard, monitor, printer",
+          "Monitor, printer, plotter"
+        ],
+        "answerIndex": 3,
+        "explanation": "Monitor, printer and plotter all give output. Scanner, mouse and keyboard are input devices, so the other groups are wrong.",
+        "optionExplanations": [
+          "Monitor and printer are output devices, but a scanner is an input device — it converts paper documents and photos into digital form.",
+          "Monitor and printer are output devices, but a mouse is an input device — it sends pointer movement and clicks to the computer.",
+          "Monitor and printer are output devices, but a keyboard is an input device — it sends typed text and commands to the computer.",
+          "All three are output devices. The monitor shows results, the printer prints them on paper, and the plotter draws large diagrams and plans."
+        ],
+        "topic": "hardware",
+        "time": "20:00"
+      },
+      {
+        "stem": "The core software component that manages the Central Processing Unit (CPU), memory and peripheral devices is called the ________?",
+        "options": [
+          "Shell",
+          "Kernel",
+          "BIOS",
+          "Registry"
+        ],
+        "answerIndex": 1,
+        "explanation": "The kernel is the core of the operating system. It manages the CPU, memory and peripheral devices and links software with hardware.",
+        "optionExplanations": [
+          "The shell is the interface where users type commands. It passes commands to the operating system, but does not manage hardware itself.",
+          "The kernel is the core of the operating system. It manages the CPU, memory and devices, and links software with hardware.",
+          "BIOS is firmware that starts the computer and checks hardware at switch-on. It hands over control to the operating system after booting.",
+          "The Registry is a Windows database of settings and configuration. It stores options; it does not run or manage the CPU and memory."
+        ],
+        "topic": "os",
+        "time": "21:00"
+      }
     ]
   }
 }
