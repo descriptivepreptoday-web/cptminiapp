@@ -343,41 +343,11 @@ async function seedInitialContent(store) {
   for (const [date, qs] of Object.entries(ARCHIVE.days)) {
     await store.upsertDaily(date, qs);
   }
-  // ONE-OFF demo quiz (12 Dec 2026 only, for the owner to test the
-  // submit → result flow after the blank-screen fix): 5 questions,
-  // opens 22:00 IST. Date-gated so it never re-seeds on later boots;
-  // delete it from the admin panel when the test is done.
-  try {
-    const demoDate = '2026-12-12';
-    const demoTitle = 'Demo Quiz — result test';
-    const live = await store.listLive();
-    const existingDemo = live.find((r) => r.title === demoTitle
-      && new Date(r.startsAt).toISOString().slice(0, 10) === demoDate);
-    if (!existingDemo) {
-      await store.insertLive({
-        title: demoTitle,
-        startsAt: new Date('2026-12-12T22:00:00+05:30'),
-        // 5-minute timer: the demo runs on the shared deadline
-        // (startsAt + duration), like the Daily PYQ live quiz.
-        durationMinutes: 5,
-        questions: [
-          { stem: 'What does CPU stand for?', options: ['Central Processing Unit', 'Computer Personal Unit', 'Central Program Unit', 'Control Processing Unit'], answerIndex: 0, explanation: '' },
-          { stem: 'Which of the following is an input device?', options: ['Monitor', 'Printer', 'Keyboard', 'Speaker'], answerIndex: 2, explanation: '' },
-          { stem: '1 KB is equal to how many bytes?', options: ['1000 bytes', '512 bytes', '1024 bytes', '2048 bytes'], answerIndex: 2, explanation: '' },
-          { stem: 'What does WWW stand for?', options: ['World Wide Web', 'World Web Window', 'Wide World Web', 'Web World Wide'], answerIndex: 0, explanation: '' },
-          { stem: 'Which part is known as the brain of the computer?', options: ['Monitor', 'Keyboard', 'Mouse', 'CPU'], answerIndex: 3, explanation: '' },
-        ],
-      });
-      console.log('[seed] demo quiz inserted for 12 Dec 22:00 IST');
-    } else if ((existingDemo.durationMinutes ?? null) !== 5) {
-      // The row was seeded before the timer existed: give the existing
-      // demo its 5-minute timer (its one attempt stays untouched).
-      await store.updateLiveDuration(existingDemo.id, 5);
-      console.log('[seed] demo quiz timer set to 5 minutes');
-    }
-  } catch (e) {
-    console.error('[seed] demo quiz skipped:', e.message);
-  }
+  // The one-off demo quiz ("Demo Quiz — result test", 12 Dec 2026) was
+  // removed permanently at the owner's word: the seed that re-inserted it
+  // on every server boot used to bring it back after each deploy, even
+  // after he deleted it from the admin panel. No demo seed lives here
+  // anymore — do not re-add one without his explicit word.
   return {
     seeded: inserted > 0 || !pyqSeeded,
     questions: await store.countQuestions(),
@@ -421,16 +391,24 @@ function dailyPyqLiveAttempts(attempts, refKey) {
   });
 }
 
-function firstAttemptBoard(attempts, profileByKey, userKey, limit, includeZero = false, kind) {
+// Per-quiz board: one standing per learner.
+// LIVE quiz kinds (daily-pyq, live): only the FIRST attempt counts —
+// the first attempt decides the rank, re-attempts never move it.
+// Every other kind (daily, topic, pyq): the LATEST attempt counts —
+// a re-attempt replaces the previous standing with the new marks, so
+// the rank can go up or down with the new score.
+const LIVE_BOARD_KINDS = new Set(['daily-pyq', 'live']);
+function quizBoard(attempts, profileByKey, userKey, limit, includeZero = false, kind) {
   const firstByKey = new Map();
+  const liveKind = LIVE_BOARD_KINDS.has(kind);
   const chronological = [...attempts].sort(
     (a, b) => (new Date(a.createdAt) - new Date(b.createdAt)) || (a.id - b.id));
   for (const a of chronological) {
-    if (!firstByKey.has(a.userKey)) {
-      firstByKey.set(a.userKey, {
-        points: a.score, at: new Date(a.createdAt).getTime(), ...attemptCounts(a),
-      });
-    }
+    // Live kinds keep the earliest attempt; other kinds keep the latest.
+    if (liveKind && firstByKey.has(a.userKey)) continue;
+    firstByKey.set(a.userKey, {
+      points: a.score, at: new Date(a.createdAt).getTime(), ...attemptCounts(a),
+    });
   }
   // Daily PYQ ranks by MARKS (0.5 / −0.125), not by correct-answer count:
   // ranking by count lets a player with more wrong answers outrank one
@@ -445,8 +423,9 @@ function firstAttemptBoard(attempts, profileByKey, userKey, limit, includeZero =
     .filter((r) => includeZero || r.points > 0)
     .sort((a, b) => keyOf(b) - keyOf(a) || a.at - b.at || a.userKey.localeCompare(b.userKey));
   const myIndex = ranked.findIndex((r) => r.userKey === userKey);
-  // Percentile: share of this quiz's first-attempt players (zero scores
-  // included) the learner outscored. Sole player = 100th percentile.
+  // Percentile: share of this quiz's players (zero scores included)
+  // the learner outscored — first attempt for live kinds, latest
+  // attempt otherwise. Sole player = 100th percentile.
   const allFirst = [...firstByKey.values()];
   const myFirst = firstByKey.get(userKey);
   let percentile = null;
@@ -1031,7 +1010,7 @@ const actions = {
     if (!quiz) throw new HttpError(404, 'That live quiz does not exist.');
     const attempts = await store.listAttempts({ kind: 'live', refKey: String(id) });
     const profiles = await profileMap(store);
-    const board = firstAttemptBoard(attempts, profiles, userKey, 20, false, 'live');
+    const board = quizBoard(attempts, profiles, userKey, 20, false, 'live');
     return { title: quiz.title, total: quiz.questions.length,
       entries: board.entries, myStanding: board.myStanding };
   },
@@ -1045,12 +1024,13 @@ const actions = {
     const stored = quiz ? quiz.questions.length : 0;
     const total = stored || attempts.reduce((m, a) => Math.max(m, a.total), 0);
     const profiles = await profileMap(store);
-    const board = firstAttemptBoard(attempts, profiles, userKey, 10, false, 'daily');
+    const board = quizBoard(attempts, profiles, userKey, 10, false, 'daily');
     return { total, entries: board.entries, myStanding: board.myStanding };
   },
 
   // Top 10 + rank + percentile for any quiz (daily/topic/pyq/live),
-  // first attempt per learner — shown on every result screen.
+  // first attempt per learner for live kinds, latest attempt per
+  // learner for all other kinds — shown on every result screen.
   async getQuizBoard(ctx, args) {
     if (!['daily', 'topic', 'pyq', 'live', 'daily-pyq'].includes(args.kind)) bad('Invalid kind.');
     if (args.kind === 'daily-pyq') await requireDailyPyqPublished(ctx);
@@ -1062,10 +1042,10 @@ const actions = {
     if (args.kind === 'daily-pyq') attempts = dailyPyqLiveAttempts(attempts, refKey);
     const total = attempts.reduce((m, a) => Math.max(m, a.total), 0);
     const profiles = await profileMap(store);
-    const board = firstAttemptBoard(attempts, profiles, userKey, 10, false, args.kind);
+    const board = quizBoard(attempts, profiles, userKey, 10, false, args.kind);
     // Full list of everyone who attempted (zero scorers included), so the
     // result page can show all names below the Top 10.
-    const full = firstAttemptBoard(attempts, profiles, userKey, 500, true, args.kind);
+    const full = quizBoard(attempts, profiles, userKey, 500, true, args.kind);
     return { total, entries: board.entries, allEntries: full.entries, myStanding: board.myStanding };
   },
 
@@ -1082,7 +1062,7 @@ const actions = {
     let attempts = await store.listAttempts({ kind: attempt.kind, refKey: attempt.refKey });
     if (attempt.kind === 'daily-pyq') attempts = dailyPyqLiveAttempts(attempts, attempt.refKey);
     const profiles = await profileMap(store);
-    const board = firstAttemptBoard(attempts, profiles, userKey, 10, false, attempt.kind);
+    const board = quizBoard(attempts, profiles, userKey, 10, false, attempt.kind);
     return {
       id: attempt.id,
       kind: attempt.kind,
@@ -1190,4 +1170,4 @@ const actions = {
 
 function safeParse(s) { try { return JSON.parse(s); } catch (_) { return null; } }
 
-module.exports = { actions, seedInitialContent, HttpError, pollOptions, istDate, firstAttemptBoard, dailyPyqLiveAttempts };
+module.exports = { actions, seedInitialContent, HttpError, pollOptions, istDate, quizBoard, firstAttemptBoard: quizBoard, dailyPyqLiveAttempts };
