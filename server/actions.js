@@ -359,7 +359,7 @@ function attemptCounts(a) {
   };
 }
 
-function firstAttemptBoard(attempts, profileByKey, userKey, limit) {
+function firstAttemptBoard(attempts, profileByKey, userKey, limit, includeZero = false) {
   const firstByKey = new Map();
   const chronological = [...attempts].sort(
     (a, b) => (new Date(a.createdAt) - new Date(b.createdAt)) || (a.id - b.id));
@@ -373,7 +373,7 @@ function firstAttemptBoard(attempts, profileByKey, userKey, limit) {
   const ranked = [...firstByKey.entries()]
     .map(([k, v]) => ({ userKey: k, points: v.points, at: v.at,
       attempted: v.attempted, wrong: v.wrong }))
-    .filter((r) => r.points > 0)
+    .filter((r) => includeZero || r.points > 0)
     .sort((a, b) => b.points - a.points || a.at - b.at || a.userKey.localeCompare(b.userKey));
   const myIndex = ranked.findIndex((r) => r.userKey === userKey);
   // Percentile: share of this quiz's first-attempt players (zero scores
@@ -969,7 +969,10 @@ const actions = {
     const total = attempts.reduce((m, a) => Math.max(m, a.total), 0);
     const profiles = await profileMap(store);
     const board = firstAttemptBoard(attempts, profiles, userKey, 10);
-    return { total, entries: board.entries, myStanding: board.myStanding };
+    // Full list of everyone who attempted (zero scorers included), so the
+    // result page can show all names below the Top 10.
+    const full = firstAttemptBoard(attempts, profiles, userKey, 500, true);
+    return { total, entries: board.entries, allEntries: full.entries, myStanding: board.myStanding };
   },
 
   // One past attempt in full (Recent Practice tap): score, stored
@@ -1092,4 +1095,4 @@ const actions = {
 
 function safeParse(s) { try { return JSON.parse(s); } catch (_) { return null; } }
 
-module.exports = { actions, seedInitialContent, HttpError, pollOptions, istDate };
+module.exports = { actions, seedInitialContent, HttpError, pollOptions, istDate, firstAttemptBoard };
