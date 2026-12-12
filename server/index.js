@@ -54,6 +54,78 @@ app.get('/healthz', (req, res) => res.json({
   ok: true, db: dbReady, time: new Date().toISOString(),
 }));
 
+// --- Telegram bot /start greeting (webhook) ---
+// On /start in a private chat: kitten sticker, then welcome message with
+// an "Open Computer Prep Today" Mini App button. Webhook is registered
+// with a secret token (Railway variable WEBHOOK_SECRET); requests without
+// the matching header are ignored.
+const APP_URL = 'https://cptminiapp-production.up.railway.app/';
+const WELCOME_TEXT = [
+  'Welcome to Computer Prep Today! 🖱️',
+  '',
+  'Practice computer awareness for banking exams — topic-wise practice, previous-year questions and your daily quiz archive, all in one app.',
+  '',
+  '📅 The daily quizzes posted on the channel today will be available here tomorrow. Practice them anytime, with full explanations for every option.',
+  '',
+  'Tap the button below to start 👇',
+].join('\n');
+let stickerFileId = null;
+
+async function botApi(method, payload) {
+  const token = process.env.BOT_TOKEN;
+  if (!token) throw new Error('BOT_TOKEN not set');
+  const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!data.ok) throw new Error(`${method} failed: ${data.description || res.status}`);
+  return data.result;
+}
+
+async function sendKittenSticker(chatId) {
+  if (stickerFileId) {
+    await botApi('sendSticker', { chat_id: chatId, sticker: stickerFileId });
+    return;
+  }
+  const token = process.env.BOT_TOKEN;
+  const fs = require('fs');
+  const filePath = path.join(__dirname, '..', 'public', 'assets', 'kitten-sticker.webp');
+  const form = new FormData();
+  form.append('chat_id', String(chatId));
+  form.append('sticker', new Blob([fs.readFileSync(filePath)], { type: 'image/webp' }), 'kitten-sticker.webp');
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendSticker`, { method: 'POST', body: form });
+  const data = await res.json().catch(() => ({}));
+  if (!data.ok) throw new Error(`sendSticker failed: ${data.description || res.status}`);
+  if (data.result && data.result.sticker && data.result.sticker.file_id) {
+    stickerFileId = data.result.sticker.file_id;
+  }
+}
+
+app.post('/bot-webhook', async (req, res) => {
+  res.json({ ok: true }); // ack immediately; Telegram retries otherwise
+  try {
+    const secret = process.env.WEBHOOK_SECRET;
+    if (secret && req.get('x-telegram-bot-api-secret-token') !== secret) return;
+    const msg = req.body && req.body.message;
+    if (!msg || !msg.chat || msg.chat.type !== 'private') return;
+    const text = typeof msg.text === 'string' ? msg.text.trim() : '';
+    if (!/^\/start(@\w+)?(\s|$)/.test(text)) return;
+    const chatId = msg.chat.id;
+    try { await sendKittenSticker(chatId); } catch (e) { console.error('[bot] sticker:', e.message); }
+    await botApi('sendMessage', {
+      chat_id: chatId,
+      text: WELCOME_TEXT,
+      reply_markup: {
+        inline_keyboard: [[{ text: 'Open Computer Prep Today', web_app: { url: APP_URL } }]],
+      },
+    });
+  } catch (err) {
+    console.error('[bot] webhook:', err && err.message ? err.message : err);
+  }
+});
+
 // Actions that do not need an identity (original schemas have no identity).
 const NO_IDENTITY = new Set(['getDailyQuiz', 'getPyqSet', 'getLiveQuiz', 'refreshDailyArchive']);
 
