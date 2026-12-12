@@ -116,6 +116,10 @@ class MemoryStore {
   async deleteSaved(id) { this.saved = this.saved.filter((x) => x.id !== id); }
   async deleteSavedOwned(id, userKey) { this.saved = this.saved.filter((x) => !(x.id === id && x.userKey === userKey)); }
   async countSaved(userKey) { return this.saved.filter((x) => x.userKey === userKey).length; }
+  async countSavedAll() {
+    const users = new Set(this.saved.map((x) => x.userKey));
+    return { total: this.saved.length, users: users.size };
+  }
   async listSaved(userKey) {
     return this.saved.filter((x) => x.userKey === userKey).sort((a, b) => b.id - a.id)
       .map((r) => ({ ...r, question: clone(r.question) }));
@@ -420,6 +424,10 @@ class PgStore {
   async countSaved(userKey) {
     const r = await this.pool.query('SELECT count(*)::int AS n FROM cpt_saved_questions WHERE user_key = $1', [userKey]);
     return r.rows[0].n;
+  }
+  async countSavedAll() {
+    const r = await this.pool.query('SELECT count(*)::int AS total, count(DISTINCT user_key)::int AS users FROM cpt_saved_questions');
+    return { total: r.rows[0].total, users: r.rows[0].users };
   }
   async listSaved(userKey) {
     const r = await this.pool.query(

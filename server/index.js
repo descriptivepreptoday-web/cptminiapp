@@ -130,7 +130,10 @@ app.get('/stats', async (req, res) => {
     const playedToday = new Set(attempts
       .filter((a) => a.kind !== 'live' && istDate(a.createdAt) === today)
       .map((a) => a.userKey)).size;
-    res.json({ signups: signedUp, totalUsers: users.length, attempts: attempts.length, playedToday });
+    // Aggregate saved-question usage only (totals, no per-user data).
+    let saved = { total: 0, users: 0 };
+    try { saved = await mainStore.countSavedAll(); } catch (_) { /* keep zeros */ }
+    res.json({ signups: signedUp, totalUsers: users.length, attempts: attempts.length, playedToday, savedTotal: saved.total, savedUsers: saved.users });
   } catch (err) {
     console.error('[stats]', err.message);
     res.status(500).json({ error: 'failed' });
