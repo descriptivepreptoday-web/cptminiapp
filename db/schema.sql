@@ -84,3 +84,17 @@ CREATE TABLE IF NOT EXISTS cpt_likes (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (liker_key, target_key)
 );
+
+CREATE TABLE IF NOT EXISTS cpt_lobby_joins (
+  lobby_key TEXT NOT NULL,
+  user_key TEXT NOT NULL,
+  joined_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (lobby_key, user_key)
+);
+
+-- Key/value settings (e.g. 'dailyPyqPublished' -> 'true'/'false').
+-- Absent key means the default: Daily PYQ Live Quiz is a draft.
+CREATE TABLE IF NOT EXISTS cpt_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
