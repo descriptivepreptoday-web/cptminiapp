@@ -341,6 +341,33 @@ async function seedInitialContent(store) {
   for (const [date, qs] of Object.entries(ARCHIVE.days)) {
     await store.upsertDaily(date, qs);
   }
+  // ONE-OFF demo quiz (12 Dec 2026 only, for the owner to test the
+  // submit → result flow after the blank-screen fix): 5 questions,
+  // opens 22:00 IST. Date-gated so it never re-seeds on later boots;
+  // delete it from the admin panel when the test is done.
+  try {
+    const demoDate = '2026-12-12';
+    const demoTitle = 'Demo Quiz — result test';
+    const live = await store.listLive();
+    const exists = live.some((r) => r.title === demoTitle
+      && new Date(r.startsAt).toISOString().slice(0, 10) === demoDate);
+    if (!exists) {
+      await store.insertLive({
+        title: demoTitle,
+        startsAt: new Date('2026-12-12T22:00:00+05:30'),
+        questions: [
+          { stem: 'What does CPU stand for?', options: ['Central Processing Unit', 'Computer Personal Unit', 'Central Program Unit', 'Control Processing Unit'], answerIndex: 0, explanation: '' },
+          { stem: 'Which of the following is an input device?', options: ['Monitor', 'Printer', 'Keyboard', 'Speaker'], answerIndex: 2, explanation: '' },
+          { stem: '1 KB is equal to how many bytes?', options: ['1000 bytes', '512 bytes', '1024 bytes', '2048 bytes'], answerIndex: 2, explanation: '' },
+          { stem: 'What does WWW stand for?', options: ['World Wide Web', 'World Web Window', 'Wide World Web', 'Web World Wide'], answerIndex: 0, explanation: '' },
+          { stem: 'Which part is known as the brain of the computer?', options: ['Monitor', 'Keyboard', 'Mouse', 'CPU'], answerIndex: 3, explanation: '' },
+        ],
+      });
+      console.log('[seed] demo quiz inserted for 12 Dec 22:00 IST');
+    }
+  } catch (e) {
+    console.error('[seed] demo quiz skipped:', e.message);
+  }
   return {
     seeded: inserted > 0 || !pyqSeeded,
     questions: await store.countQuestions(),
