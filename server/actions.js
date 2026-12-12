@@ -877,6 +877,18 @@ const actions = {
     return { published: args.published };
   },
 
+  // Daily PYQ lobby reset (owner only): remove everyone from today's
+  // joiners list (accounts themselves are untouched — they can join again
+  // from 20:30). Used to clear early joins made before the Next button
+  // was time-gated.
+  async clearDailyPyqLobby(ctx, args) {
+    requireAdmin(ctx.userKey);
+    const date = reqString(args.date, { pattern: /^\d{4}-\d{2}-\d{2}$/, name: 'date' });
+    const before = await ctx.store.listLobbyJoins(`daily-pyq:${date}`);
+    await ctx.store.clearLobbyJoins(`daily-pyq:${date}`);
+    return { cleared: before.length, date };
+  },
+
   // Admin user moderation (owner only): list IDs, reset an offensive
   // username (scores kept, user must set up again), or delete an ID
   // completely (scores, progress and saved questions go too).

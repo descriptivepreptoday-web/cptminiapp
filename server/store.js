@@ -67,6 +67,11 @@ class MemoryStore {
       this.lobbyJoins.set(key, { lobbyKey, userKey, joinedAt: new Date() });
     }
   }
+  async clearLobbyJoins(lobbyKey) {
+    for (const k of [...this.lobbyJoins.keys()]) {
+      if (k.startsWith(`${lobbyKey}|`)) this.lobbyJoins.delete(k);
+    }
+  }
   async listLobbyJoins(lobbyKey) {
     return [...this.lobbyJoins.values()]
       .filter((r) => r.lobbyKey === lobbyKey)
@@ -167,6 +172,7 @@ class GuestStore {
   toggleLike(a, b) { return this.main.toggleLike(a, b); }
   joinLobby(...a) { return this.main.joinLobby(...a); }
   listLobbyJoins(...a) { return this.main.listLobbyJoins(...a); }
+  clearLobbyJoins(...a) { return this.main.clearLobbyJoins(...a); }
   getSetting(k) { return this.main.getSetting(k); }
   setSetting(...a) { return this.main.setSetting(...a); }
 }
@@ -317,6 +323,9 @@ class PgStore {
       `INSERT INTO cpt_lobby_joins (lobby_key, user_key) VALUES ($1, $2)
        ON CONFLICT (lobby_key, user_key) DO NOTHING`,
       [lobbyKey, userKey]);
+  }
+  async clearLobbyJoins(lobbyKey) {
+    await this.pool.query('DELETE FROM cpt_lobby_joins WHERE lobby_key = $1', [lobbyKey]);
   }
   async listLobbyJoins(lobbyKey) {
     const r = await this.pool.query(
