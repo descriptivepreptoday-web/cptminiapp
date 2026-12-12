@@ -117,6 +117,12 @@ class MemoryStore {
       if (k.startsWith(`${userKey}|`)) this.progress.delete(k);
     }
     this.saved = this.saved.filter((x) => x.userKey !== userKey);
+    for (const k of [...this.lobbyJoins.keys()]) {
+      if (k.endsWith(`|${userKey}`)) this.lobbyJoins.delete(k);
+    }
+    for (const k of [...this.likes]) {
+      if (k.startsWith(`${userKey}|`) || k.endsWith(`|${userKey}`)) this.likes.delete(k);
+    }
   }
 }
 
@@ -406,6 +412,8 @@ class PgStore {
     await this.pool.query('DELETE FROM cpt_attempts WHERE user_key = $1', [userKey]);
     await this.pool.query('DELETE FROM cpt_question_progress WHERE user_key = $1', [userKey]);
     await this.pool.query('DELETE FROM cpt_saved_questions WHERE user_key = $1', [userKey]);
+    await this.pool.query('DELETE FROM cpt_lobby_joins WHERE user_key = $1', [userKey]);
+    await this.pool.query('DELETE FROM cpt_likes WHERE liker_key = $1 OR target_key = $1', [userKey]);
     await this.pool.query('DELETE FROM cpt_users WHERE user_key = $1', [userKey]);
   }
 }

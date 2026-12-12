@@ -122,10 +122,13 @@ async function lobbyPayload(store, lobbyKey, userKey) {
   const rows = await store.listLobbyJoins(lobbyKey);
   const profiles = await profileMap(store);
   const ranks = await allTimeRanks(store);
+  // A deleted account's lobby row must not linger: only joiners who still
+  // have a profile are shown (and counted).
+  const live = rows.filter((r) => profiles.has(r.userKey));
   return {
-    joined: userKey ? rows.some((r) => r.userKey === userKey) : false,
-    count: rows.length,
-    joiners: rows.map((r) => ({
+    joined: userKey ? live.some((r) => r.userKey === userKey) : false,
+    count: live.length,
+    joiners: live.map((r) => ({
       name: (profiles.get(r.userKey) || {}).name || 'Learner',
       avatar: (profiles.get(r.userKey) || {}).avatar ?? null,
       joinedAt: new Date(r.joinedAt).toISOString(),
