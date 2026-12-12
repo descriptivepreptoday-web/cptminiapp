@@ -348,6 +348,19 @@ async function seedInitialContent(store) {
   // on every server boot used to bring it back after each deploy, even
   // after he deleted it from the admin panel. No demo seed lives here
   // anymore — do not re-add one without his explicit word.
+  // One-time cleanup: a row seeded by an earlier boot may still sit in
+  // the production database, so delete it (and its attempts) on boot.
+  // Harmless once gone — the lookup simply finds nothing.
+  try {
+    const live = await store.listLive();
+    for (const r of live.filter((x) => x.title === 'Demo Quiz — result test')) {
+      await store.deleteLive(r.id);
+      await store.deleteAttempts('live', String(r.id));
+      console.log('[seed] demo quiz row deleted:', r.id);
+    }
+  } catch (e) {
+    console.error('[seed] demo quiz cleanup skipped:', e.message);
+  }
   return {
     seeded: inserted > 0 || !pyqSeeded,
     questions: await store.countQuestions(),
