@@ -77,3 +77,10 @@ CREATE TABLE IF NOT EXISTS cpt_saved_questions (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS cpt_saved_user_idx ON cpt_saved_questions (user_key, id DESC);
+
+CREATE TABLE IF NOT EXISTS cpt_likes (
+  liker_key TEXT NOT NULL,
+  target_key TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (liker_key, target_key)
+);
