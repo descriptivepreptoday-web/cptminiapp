@@ -252,6 +252,8 @@ async function liveQuizSummaries(store, userKey, sinceMs) {
     out.push({
       id: row.id, title: row.title, startsAt: new Date(row.startsAt).toISOString(),
       questionCount: row.questions.length,
+      // Timed live quiz (null = no timer, the original untimed behaviour).
+      durationMinutes: row.durationMinutes ?? null,
       state: new Date(row.startsAt).getTime() > now ? 'upcoming' : 'open',
       myBest: myScores.length > 0 ? Math.max(...myScores) : null,
       players: new Set(mine.map((a) => a.userKey)).size,
@@ -349,12 +351,15 @@ async function seedInitialContent(store) {
     const demoDate = '2026-12-12';
     const demoTitle = 'Demo Quiz — result test';
     const live = await store.listLive();
-    const exists = live.some((r) => r.title === demoTitle
+    const existingDemo = live.find((r) => r.title === demoTitle
       && new Date(r.startsAt).toISOString().slice(0, 10) === demoDate);
-    if (!exists) {
+    if (!existingDemo) {
       await store.insertLive({
         title: demoTitle,
         startsAt: new Date('2026-12-12T22:00:00+05:30'),
+        // 5-minute timer: the demo runs on the shared deadline
+        // (startsAt + duration), like the Daily PYQ live quiz.
+        durationMinutes: 5,
         questions: [
           { stem: 'What does CPU stand for?', options: ['Central Processing Unit', 'Computer Personal Unit', 'Central Program Unit', 'Control Processing Unit'], answerIndex: 0, explanation: '' },
           { stem: 'Which of the following is an input device?', options: ['Monitor', 'Printer', 'Keyboard', 'Speaker'], answerIndex: 2, explanation: '' },
@@ -364,6 +369,11 @@ async function seedInitialContent(store) {
         ],
       });
       console.log('[seed] demo quiz inserted for 12 Dec 22:00 IST');
+    } else if ((existingDemo.durationMinutes ?? null) !== 5) {
+      // The row was seeded before the timer existed: give the existing
+      // demo its 5-minute timer (its one attempt stays untouched).
+      await store.updateLiveDuration(existingDemo.id, 5);
+      console.log('[seed] demo quiz timer set to 5 minutes');
     }
   } catch (e) {
     console.error('[seed] demo quiz skipped:', e.message);
@@ -723,6 +733,7 @@ const actions = {
     return {
       id, title: quiz.title,
       startsAt: new Date(quiz.startsAt).toISOString(),
+      durationMinutes: quiz.durationMinutes ?? null,
       state: new Date(quiz.startsAt).getTime() > Date.now() ? 'upcoming' : 'open',
       ...lobby,
     };
@@ -890,9 +901,15 @@ const actions = {
     for (const q of questions) {
       if (q.answerIndex >= q.options.length) bad('Every question needs its correct answer marked.');
     }
+    // Optional countdown in minutes (null = no timer, the original
+    // untimed behaviour). The client turns it into a shared deadline
+    // (startsAt + duration) for the quiz timer and auto-submit.
+    const durationMinutes = args.durationMinutes === undefined || args.durationMinutes === null
+      ? null
+      : reqInt(args.durationMinutes, { min: 1, max: 180, name: 'durationMinutes' });
     await ensureUser(ctx.store, ctx.userKey, ctx.displayName);
-    const id = await ctx.store.insertLive({ title, startsAt, questions });
-    return { id, title, startsAt: startsAt.toISOString() };
+    const id = await ctx.store.insertLive({ title, startsAt, questions, durationMinutes });
+    return { id, title, startsAt: startsAt.toISOString(), durationMinutes };
   },
 
   async listAdminLiveQuizzes(ctx) {
@@ -908,6 +925,7 @@ const actions = {
         return {
           id: row.id, title: row.title, startsAt: new Date(row.startsAt).toISOString(),
           questionCount: row.questions.length,
+          durationMinutes: row.durationMinutes ?? null,
           state: new Date(row.startsAt).getTime() > now ? 'upcoming' : 'open',
           myBest: myScores.length > 0 ? Math.max(...myScores) : null,
           players: new Set(mine.map((a) => a.userKey)).size,
@@ -997,6 +1015,7 @@ const actions = {
     }
     return {
       id: row.id, title: row.title, startsAt: new Date(row.startsAt).toISOString(),
+      durationMinutes: row.durationMinutes ?? null,
       questions: row.questions.map((q) => ({
         id: null, stem: q.stem, options: q.options, answerIndex: q.answerIndex,
         explanation: q.explanation, optionExplanations: [], topic: 'Live Quiz', tag: null,
