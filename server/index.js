@@ -147,11 +147,13 @@ app.get('/stats', async (req, res) => {
 // the matching header are ignored.
 const APP_URL = 'https://cptminiapp-production.up.railway.app/';
 const WELCOME_TEXT = [
-  'Welcome to Computer Prep Today! 🖱️',
+  '<b>Welcome to Computer Prep Today! 🖱️</b>',
   '',
   'Practice computer awareness for banking exams — topic-wise practice, previous-year questions and your daily quiz archive, all in one app.',
   '',
-  '📅 The daily quizzes posted on the channel today will be available here tomorrow. Practice them anytime, with full explanations for every option.',
+  '<blockquote>📅 The daily quizzes posted on the channel today will be available here tomorrow. Practice them anytime, with full explanations for every option.</blockquote>',
+  '',
+  'Join our channel for daily quizzes: <b>@ComputerPrepToday</b>',
   '',
   'Tap the button below to start 👇',
 ].join('\n');
@@ -203,6 +205,7 @@ app.post('/bot-webhook', async (req, res) => {
     await botApi('sendMessage', {
       chat_id: chatId,
       text: WELCOME_TEXT,
+      parse_mode: 'HTML',
       reply_markup: {
         inline_keyboard: [[{ text: 'Open Computer Prep Today', web_app: { url: APP_URL } }]],
       },
