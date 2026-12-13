@@ -596,7 +596,7 @@
       {
         "stem": "Which technology allows a phone to be used as a wireless modem for other devices?",
         "options": [
-          "Bluetooth Computer Awareness for RRB PO Clerk Set 1",
+          "Bluetooth",
           "Tethering",
           "NFC",
           "GPS",
@@ -642,7 +642,7 @@
           "OMR",
           "MICR",
           "Barcode Reader",
-          "None of these Computer Awareness for RRB PO Clerk Set 7"
+          "None of these"
         ],
         "answerIndex": 2,
         "explanation": "MICR (Magnetic Ink Character Recognition) is used specifically for processing cheques because it is highly secure and accurate.",
@@ -2164,7 +2164,7 @@
         "options": [
           ".txt",
           ".pdf",
-          ".docx Computer Awareness for RRB PO Clerk Set 4",
+          ".docx",
           ".gif",
           ".mp 3"
         ],
@@ -2228,7 +2228,7 @@
           "VGA",
           "HDMI",
           "USB",
-          "Ethernet Computer Awareness for RRB PO Clerk Set 4",
+          "Ethernet",
           "PS/2"
         ],
         "answerIndex": 2,
@@ -2566,7 +2566,7 @@
         "stem": "In programming, the set of rules that defines the combinations of symbols that are considered to be a correctly structured document or fragment in that language is called ________.",
         "options": [
           "Semantics",
-          "Syntax Computer Awareness for RRB PO Clerk Set 4",
+          "Syntax",
           "Algorithm",
           "Flowchart",
           "Pseudocode"
