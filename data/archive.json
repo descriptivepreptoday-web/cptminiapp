@@ -3972,6 +3972,274 @@
         "topic": "internet",
         "time": "21:00"
       }
+    ],
+    "2026-12-13": [
+      {
+        "stem": "Which of the following is the standard file extension used for a template file in Microsoft Word 2019?",
+        "options": [
+          ".docx",
+          ".dotx",
+          ".docm",
+          ".txt"
+        ],
+        "answerIndex": 1,
+        "explanation": ".dotx is the extension for Word templates, while .docx is for standard documents. A .dotx file opens as a new document, leaving the template unchanged.",
+        "optionExplanations": [
+          "The extension for a standard Word document. Opening it opens that same file for editing.",
+          ".dotx is the standard extension for a Microsoft Word template. Opening a .dotx file creates a new document from it, so the template itself stays unchanged.",
+          "A Word document that can contain macros (small programs). It is a document, not a template.",
+          "A plain text file with no formatting at all. It is not a Word file."
+        ],
+        "topic": "ms-office",
+        "time": "08:00"
+      },
+      {
+        "stem": "What is the full form of MODEM in computers?",
+        "options": [
+          "Modulator Demodulator",
+          "Modern Demodulator",
+          "Modulator Demodulation",
+          "Multiplexer Demultiplexer"
+        ],
+        "answerIndex": 0,
+        "explanation": "MODEM = Modulator-Demodulator. It converts digital signals from a computer into analog signals for phone lines, and analog signals back into digital.",
+        "optionExplanations": [
+          "MODEM comes from MOdulator-DEModulator. It changes digital signals into analog signals and back again.",
+          "\"Modern\" is not part of the full form. A modem is named after its two jobs, not its age.",
+          "The second word is Demodulator, a device. Demodulation is the process, not the device.",
+          "A multiplexer joins many signals into one. That is a different device, not a modem."
+        ],
+        "topic": "abbreviations",
+        "time": "09:00"
+      },
+      {
+        "stem": "Which of the following is the correct full form of USB?",
+        "options": [
+          "Unified System Bus",
+          "Universal Serial Bus",
+          "Universal Storage Bus",
+          "Uniform Serial Bridge"
+        ],
+        "answerIndex": 1,
+        "explanation": "USB = Universal Serial Bus. It is the standard plug-and-play interface for connecting keyboards, mice, printers, pen drives and phones to a computer.",
+        "optionExplanations": [
+          "A made-up expansion — there is no standard called by this name.",
+          "USB is the standard plug-and-play interface for connecting keyboards, mice, printers, pen drives and phones to a computer.",
+          "Sounds close, but \"Storage\" is wrong — USB connects all kinds of devices, not only storage.",
+          "\"Uniform\" and \"Bridge\" are both wrong — the correct words are \"Universal\" and \"Bus\"."
+        ],
+        "topic": "abbreviations",
+        "time": "10:00"
+      },
+      {
+        "stem": "What is the decimal equivalent of the binary number 1011?",
+        "options": [
+          "11",
+          "13",
+          "9",
+          "15"
+        ],
+        "answerIndex": 0,
+        "explanation": "Binary is base 2. (1011)₂ = 1×8 + 0×4 + 1×2 + 1×1 = 8 + 0 + 2 + 1 = 11.",
+        "optionExplanations": [
+          "Binary is base 2. (1011)₂ = 1×8 + 0×4 + 1×2 + 1×1 = 8 + 0 + 2 + 1 = 11.",
+          "13 in binary is 1101, not 1011. The third digit from the left is 0, so no 4 is added.",
+          "9 in binary is 1001. Here the second digit from the left is 1, which adds 2, not 0.",
+          "15 in binary is 1111. All four digits are 1, but 1011 has a 0 in the fours place."
+        ],
+        "topic": "numbers",
+        "time": "11:00"
+      },
+      {
+        "stem": "Regarding Artificial Intelligence (AI), which of the following statements is/are correct? A. Machine Learning is a subset of AI. B. Supervised learning uses training data without labelled input. C. In reinforcement learning, machines learn through trial and error with rewards.",
+        "options": [
+          "Only A and C",
+          "Only A",
+          "Only B and C",
+          "All of the above"
+        ],
+        "answerIndex": 0,
+        "explanation": "ML is a subset of AI, so A is right. Supervised learning needs labelled data, so B is wrong. Reinforcement learning uses trial and error with rewards — so A and C are correct.",
+        "optionExplanations": [
+          "A is right: Machine Learning (ML) is a subset of AI. C is also right: reinforcement learning learns by trial and error, with rewards for good moves.",
+          "Not correct. C is also true, so \"only A\" leaves out a right statement.",
+          "Not correct. B is wrong: supervised learning trains on labelled data, not unlabelled data.",
+          "Not correct. Since statement B is wrong, all three cannot be right together."
+        ],
+        "topic": "emerging",
+        "time": "12:00"
+      },
+      {
+        "stem": "In a queue, the operation used to insert data is called ________ and the operation used to remove data is called ________",
+        "options": [
+          "Enqueue, Dequeue",
+          "Dequeue, Enqueue",
+          "Peek, Isempty",
+          "Isempty, Peek"
+        ],
+        "answerIndex": 0,
+        "explanation": "A queue follows FIFO (First In, First Out). Enqueue inserts data at the rear, and dequeue removes data from the front.",
+        "optionExplanations": [
+          "Enqueue inserts data at the rear of the queue, and dequeue removes data from the front. The first data in is the first out — FIFO (First In, First Out).",
+          "Not correct. Dequeue removes data; it does not insert it. The order is the wrong way round.",
+          "Not correct. Peek only looks at the front data without removing it, and IsEmpty only checks if the queue is empty.",
+          "Not correct. Neither of these inserts or removes data — they only check or look at the queue."
+        ],
+        "topic": "programming",
+        "time": "13:00"
+      },
+      {
+        "stem": "What is the minimum amount that can be transferred through RTGS (Real Time Gross Settlement)?",
+        "options": [
+          "₹50,000",
+          "₹1,00,000",
+          "₹2,00,000",
+          "₹5,00,000"
+        ],
+        "answerIndex": 2,
+        "explanation": "RTGS is meant for large-value transfers. RBI fixes the minimum at ₹2,00,000, with no upper limit. Smaller amounts go through NEFT or UPI.",
+        "optionExplanations": [
+          "Too small for RTGS. Such small amounts go through NEFT or UPI instead.",
+          "Still below the RTGS minimum of ₹2 lakh. Use NEFT for this amount.",
+          "RTGS (Real Time Gross Settlement) is meant for large-value transfers. RBI fixes ₹2,00,000 as the minimum, with no upper limit.",
+          "This amount can go through RTGS, but it is not the minimum — ₹2 lakh is."
+        ],
+        "topic": "banking-tech",
+        "time": "14:00"
+      },
+      {
+        "stem": "Which of the following is NOT a characteristic of a computer?",
+        "options": [
+          "Speed",
+          "Accuracy",
+          "Intelligence",
+          "Versatility"
+        ],
+        "answerIndex": 2,
+        "explanation": "A computer is fast, accurate and versatile, but it has no intelligence of its own — it only follows the instructions given by humans.",
+        "optionExplanations": [
+          "A computer works very fast — it can do millions of calculations in a second. Speed is a real characteristic.",
+          "A computer gives correct results if the input and program are correct. Accuracy is a real characteristic.",
+          "A computer has no intelligence of its own. It cannot think or decide by itself — it only follows the instructions given by humans.",
+          "One computer can do many different jobs — typing, banking, gaming and more. Versatility is a real characteristic."
+        ],
+        "topic": "fundamentals",
+        "time": "15:00"
+      },
+      {
+        "stem": "Which technology refers to the network of physical objects embedded with sensors and software to exchange data over the Internet?",
+        "options": [
+          "Cloud Computing",
+          "Internet of Things (IoT)",
+          "Block Computing",
+          "Artificial Intelligence"
+        ],
+        "answerIndex": 1,
+        "explanation": "IoT (Internet of Things) is the network of physical objects with sensors and software that exchange data over the Internet.",
+        "optionExplanations": [
+          "Cloud computing means using computer resources like storage and processing power over the Internet, on demand. It is not about physical objects with sensors.",
+          "IoT is the network of everyday physical objects — like smart bulbs and thermostats — fitted with sensors and software, so they can exchange data over the Internet.",
+          "There is no standard technology called \"Block Computing\". Do not confuse it with Blockchain, which is a digital ledger for recording transactions.",
+          "Artificial Intelligence (AI) means making computers think and learn like humans. It is about smart software, not a network of sensor-fitted physical objects."
+        ],
+        "topic": "emerging",
+        "time": "16:00"
+      },
+      {
+        "stem": "A light-sensitive device that converts drawing, printed text or other images into digital form is ______.",
+        "options": [
+          "Plotter",
+          "Scanner",
+          "Keyboard",
+          "Mouse"
+        ],
+        "answerIndex": 1,
+        "explanation": "A scanner is a light-sensitive input device that converts drawings, printed text or photos into digital form. A plotter prints; keyboard and mouse only give input.",
+        "optionExplanations": [
+          "A plotter is an output device. It prints large drawings and graphs on paper — it does not read anything into the computer.",
+          "A scanner is a light-sensitive input device. It reads drawings, printed text or photos and turns them into digital form the computer can store and edit.",
+          "A keyboard is an input device for typing letters, numbers and commands. It cannot read printed images.",
+          "A mouse is a pointing device. It moves the cursor and clicks — it cannot convert printed text or drawings into digital form."
+        ],
+        "topic": "hardware",
+        "time": "17:00"
+      },
+      {
+        "stem": "Which of the following is a widely-used programming language for working with relational databases?",
+        "options": [
+          "Assembly Language",
+          "Structured Query Language",
+          "Data-Oriented Language",
+          "Wolfram Language"
+        ],
+        "answerIndex": 1,
+        "explanation": "SQL (Structured Query Language) is the standard language used to create, query and manage data in relational databases.",
+        "optionExplanations": [
+          "Assembly is a low-level language that uses short codes (mnemonics) for machine instructions. It is used for hardware-level work, not for working with databases.",
+          "SQL (Structured Query Language) is the standard language for relational databases. It is used to create tables and to add, read, update and delete data in them.",
+          "There is no standard database language by this name. It is not used to work with relational databases.",
+          "Wolfram Language is the language of Wolfram Mathematica, used for maths and computation. It is not a language for relational databases."
+        ],
+        "topic": "database",
+        "time": "18:00"
+      },
+      {
+        "stem": "The standard method for establishing connections between devices in a wired LAN (Local Area Network) or WAN (Wide Area Network) is ________.",
+        "options": [
+          "Ethernet",
+          "Token Ring",
+          "Wi-Fi",
+          "Bluetooth"
+        ],
+        "answerIndex": 0,
+        "explanation": "Ethernet is the IEEE 802.3 standard for wired networks. It connects devices in a LAN or WAN through cables and switches.",
+        "optionExplanations": [
+          "The IEEE 802.3 standard for wired networks. It links devices in a LAN or WAN with cables and switches.",
+          "An old wired LAN method where a token passes from device to device. Ethernet replaced it long ago.",
+          "A wireless way to connect devices using radio waves. It needs no cable, so it is not the wired standard.",
+          "A short-range wireless link for phones, earphones and laptops. It is not used to wire a LAN or WAN."
+        ],
+        "topic": "networking",
+        "time": "19:00"
+      },
+      {
+        "stem": "Which of the following is a specialized program that helps users locate information on the web?",
+        "options": [
+          "Search Engine",
+          "Browser",
+          "Resource Locator",
+          "Antivirus"
+        ],
+        "answerIndex": 0,
+        "explanation": "A search engine is a software system that searches the web for information. A browser only displays web pages — it does not search for them.",
+        "optionExplanations": [
+          "A search engine is a program that searches the web and finds information for you. Examples: Google, Bing.",
+          "A browser only opens and displays web pages. It does not search the web for you.",
+          "A resource locator (URL) is just the address of a web page. It is not a program that searches.",
+          "Antivirus software protects your computer from viruses and malware. It does not search the web."
+        ],
+        "topic": "internet",
+        "time": "20:00"
+      },
+      {
+        "stem": "The difference between memory and storage is that memory is _____ and storage is _______.",
+        "options": [
+          "Temporary, permanent",
+          "Permanent, temporary",
+          "Slow, Fast",
+          "Large, Small"
+        ],
+        "answerIndex": 0,
+        "explanation": "Memory (RAM) holds data only while the computer is on — it is temporary. Storage (hard disk/SSD) keeps data even after switch-off — it is permanent.",
+        "optionExplanations": [
+          "Memory (RAM) holds data only while the computer is on, so it is temporary. Storage (hard disk/SSD) keeps data even after switch-off, so it is permanent.",
+          "This is the wrong order. Memory loses its data when power goes off; storage keeps it.",
+          "Memory (RAM) is actually faster than storage. Speed is not the main difference here.",
+          "Storage is usually larger than memory, but size is not what defines memory vs storage."
+        ],
+        "topic": "memory",
+        "time": "21:00"
+      }
     ]
   }
 }
