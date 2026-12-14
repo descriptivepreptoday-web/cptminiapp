@@ -309,11 +309,18 @@ async function seedInitialContent(store) {
   const storedByStem = new Map(existingGuidely.map((r) => [normStem(r.stem), r]));
   const bankByStem = new Map(BANK.questions.map((q) => [normStem(q.stem), q]));
   const toInsert = [];
-  if (!pyqSeeded) {
-    for (const q of PYQ.questions) {
-      toInsert.push({ source: 'pyq', topic: q.topic, stem: q.stem, options: q.options,
-        answerIndex: q.answerIndex, explanation: q.explanation, year: q.year, tag: q.tag, setRef: null });
-    }
+  // Insert any PYQ file question whose stem is missing from the database,
+  // on EVERY boot (not only the first seed). The old code inserted PYQ
+  // rows only when the table was empty, so after the 14 Dec 2026 rewords
+  // the purge deleted 12 reworded rows and nothing put the new versions
+  // back — the live bank fell to 492 instead of 504. Mirrors the bank
+  // loop below: first seed still inserts all 504, later boots only the
+  // missing ones.
+  const storedPyqStems = new Set((pyqSeeded ? await store.listQuestions({ source: 'pyq' }) : []).map((r) => normStem(r.stem)));
+  for (const q of PYQ.questions) {
+    if (storedPyqStems.has(normStem(q.stem))) continue;
+    toInsert.push({ source: 'pyq', topic: q.topic, stem: q.stem, options: q.options,
+      answerIndex: q.answerIndex, explanation: q.explanation, year: q.year, tag: q.tag, setRef: null });
   }
   let inserted = 0;
   for (const q of BANK.questions) {
@@ -348,14 +355,21 @@ async function seedInitialContent(store) {
   // (e.g. Computer Fundamentals showed 279 questions instead of 277).
   // The clean versions were inserted by the loop above, so nothing is
   // lost by deleting the orphans. Runs on every boot; harmless once gone.
+  // Matching is PER SOURCE: a PYQ row must match a PYQ file question and
+  // a guidely row must match a bank file question. Cross-source matching
+  // kept the old Q197 PYQ row alive (its stem also exists as a Guidely
+  // bank question) while its reworded version was never inserted.
   let purged = 0;
   try {
-    const fileStems = new Set([...BANK.questions, ...PYQ.questions].map((q) => normStem(q.stem)));
-    for (const row of [...existingGuidely, ...existingPyq]) {
-      if (!fileStems.has(normStem(row.stem))) {
-        await store.deleteQuestion(row.id);
-        purged++;
-        console.log('[seed] orphan bank row deleted:', row.id, '|', row.topic, '|', String(row.stem).slice(0, 60));
+    const pyqFileStems = new Set(PYQ.questions.map((q) => normStem(q.stem)));
+    const bankFileStems = new Set(BANK.questions.map((q) => normStem(q.stem)));
+    for (const [rows, fileStems, label] of [[existingGuidely, bankFileStems, 'bank'], [existingPyq, pyqFileStems, 'PYQ']]) {
+      for (const row of rows) {
+        if (!fileStems.has(normStem(row.stem))) {
+          await store.deleteQuestion(row.id);
+          purged++;
+          console.log(`[seed] orphan ${label} row deleted:`, row.id, '|', row.topic, '|', String(row.stem).slice(0, 60));
+        }
       }
     }
   } catch (e) {
