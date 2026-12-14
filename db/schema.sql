@@ -104,3 +104,26 @@ CREATE TABLE IF NOT EXISTS cpt_settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
+
+-- Flagged questions (14 Dec 2026): a learner flags a question they think
+-- is wrong, with one of three reasons. One row per (user, source, stem):
+-- re-flagging the same question only updates the reason, never a second
+-- row. The question is stored as a full snapshot (stem, options, answer)
+-- so the admin list stays readable even if the bank later changes.
+-- status: 'open' until the owner marks the group resolved/dismissed.
+CREATE TABLE IF NOT EXISTS cpt_question_reports (
+  id SERIAL PRIMARY KEY,
+  user_key TEXT NOT NULL,
+  source TEXT NOT NULL,
+  question_id INT,
+  stem TEXT NOT NULL,
+  options TEXT NOT NULL,
+  answer_index INT NOT NULL,
+  topic TEXT NOT NULL DEFAULT '',
+  reason TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'open',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_key, source, stem)
+);
+CREATE INDEX IF NOT EXISTS cpt_reports_created_idx ON cpt_question_reports (created_at DESC);
