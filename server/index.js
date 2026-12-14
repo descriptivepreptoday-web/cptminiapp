@@ -47,7 +47,7 @@ async function initStore() {
     console.log('[db] no DATABASE_URL — in-memory store (data will reset on restart)');
   }
   const seed = await seedInitialContent(mainStore);
-  console.log(`[seed] questions=${seed.questions} archiveDays=${seed.archiveDays} seeded=${seed.seeded}`);
+  console.log(`[seed] questions=${seed.questions} archiveDays=${seed.archiveDays} seeded=${seed.seeded} purged=${seed.purged}`);
 }
 
 app.get('/healthz', (req, res) => res.json({
