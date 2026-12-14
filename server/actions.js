@@ -299,6 +299,66 @@ function quizQuestionInput(q) {
   };
 }
 
+// Flagged questions (14 Dec 2026): the three reasons the report popup
+// offers, and the quiz kinds a report can come from (the client's
+// screen.kind, which is also the question's source label).
+const REPORT_REASONS = new Set(['incorrect_question', 'incorrect_answer', 'formatting']);
+const REPORT_SOURCES = new Set(['daily', 'topic', 'pyq', 'live', 'daily-pyq']);
+const REPORT_REASON_LABELS = {
+  incorrect_question: 'Incorrect question',
+  incorrect_answer: 'Incorrect answer or explanation',
+  formatting: 'Formatting or other issue',
+};
+
+// One flagged-question group is (source, stem): the same stem in the PYQ
+// bank and the Guidely bank are different questions, so the source is
+// part of the key. Stems are matched case-insensitively, whitespace
+// collapsed, so a reworded duplicate still groups with its original.
+function reportGroupKey(args) {
+  const source = reqString(args.source, { name: 'source' });
+  if (!REPORT_SOURCES.has(source)) bad('Invalid source.');
+  const stem = reqString(args.stem, { trim: true, min: 1, max: 10000, name: 'question' });
+  return { source, stem };
+}
+function groupQuestionReports(rows) {
+  const normStem = (s) => s.replace(/^\s*\d+[\.\)]\s*/, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const byKey = new Map();
+  for (const r of rows) {
+    const key = `${r.source}\n${normStem(r.stem)}`;
+    let g = byKey.get(key);
+    if (!g) {
+      // Rows arrive newest first, so the first row's status is the
+      // group's latest verdict; it only changes below if an older
+      // report is still open (re-flagged after resolve/dismiss).
+      g = { source: r.source, topic: r.topic || '', stem: r.stem, options: r.options,
+        answerIndex: r.answerIndex, totalFlags: 0, reporters: new Set(),
+        reasonCounts: { incorrect_question: 0, incorrect_answer: 0, formatting: 0 },
+        latestAt: null, status: r.status || 'open', hasOpen: r.status === 'open', reports: [] };
+      byKey.set(key, g);
+    }
+    g.totalFlags++;
+    g.reporters.add(r.userKey);
+    // Per-report date (newest first — rows arrive newest first) for the
+    // on-demand /api/admin/flagged dump.
+    g.reports.push({ createdAt: new Date(r.createdAt).toISOString(), reason: r.reason });
+    if (g.reasonCounts[r.reason] !== undefined) g.reasonCounts[r.reason]++;
+    const at = new Date(r.createdAt).getTime();
+    if (!g.latestAt || at > new Date(g.latestAt).getTime()) g.latestAt = new Date(r.createdAt).toISOString();
+    if (r.status === 'open') g.hasOpen = true;
+  }
+  // A group reads open while ANY of its reports is still open — a
+  // re-flag after resolve puts it back on the owner's to-do list.
+  const out = [...byKey.values()].map((g) => ({
+    source: g.source, topic: g.topic, stem: g.stem, options: g.options,
+    answerIndex: g.answerIndex, totalFlags: g.totalFlags, reporters: g.reporters.size,
+    reasonCounts: g.reasonCounts, latestAt: g.latestAt,
+    status: g.hasOpen ? 'open' : g.status, reports: g.reports,
+  }));
+  out.sort((a, b) => (a.status === 'open' ? 0 : 1) - (b.status === 'open' ? 0 : 1)
+    || new Date(b.latestAt) - new Date(a.latestAt));
+  return out;
+}
+
 // ---- seed (original seedInitialContent logic) ----
 async function seedInitialContent(store) {
   const existingGuidely = await store.listQuestions({ source: 'guidely' });
@@ -1187,6 +1247,65 @@ const actions = {
     return { removed: true };
   },
 
+  // Flagged questions (14 Dec 2026): a learner flags a question they
+  // think is wrong, with one of three reasons. One report per (user,
+  // source, stem) — re-flagging the same question only updates the
+  // reason, never a second row. The question is stored as a full
+  // snapshot (stem, options, answer) so the admin list stays readable
+  // even if the bank later changes.
+  async reportQuestion(ctx, args) {
+    const reason = reqString(args.reason, { name: 'reason' });
+    if (!REPORT_REASONS.has(reason)) bad('Invalid reason.');
+    const source = reqString(args.source, { name: 'source' });
+    if (!REPORT_SOURCES.has(source)) bad('Invalid source.');
+    if (!args.question || typeof args.question !== 'object') bad('Invalid question.');
+    const q = quizQuestionInput(args.question);
+    const questionId = args.questionId === undefined || args.questionId === null
+      ? null : reqInt(args.questionId, { min: 1, name: 'question id' });
+    const { store, userKey } = ctx;
+    await ensureUser(store, userKey, ctx.displayName);
+    await store.upsertReport({
+      userKey, source, questionId, stem: q.stem, options: q.options,
+      answerIndex: q.answerIndex, topic: q.topic, reason,
+    });
+    return { reported: true, reason };
+  },
+
+  // The stems the caller has flagged (for the Reported state on the
+  // flag button). Reasons included so the sheet can pre-select theirs.
+  async listMyReports(ctx) {
+    const rows = await ctx.store.listMyReports(ctx.userKey);
+    return {
+      reported: rows.map((r) => ({ stem: r.stem, source: r.source, reason: r.reason })),
+    };
+  },
+
+  // Admin only: every flagged question, grouped by (source, stem), open
+  // groups first, newest flag first. The group carries the question
+  // snapshot (options + marked answer) and per-reason counts.
+  async listReports(ctx) {
+    requireAdmin(ctx.userKey);
+    const rows = await ctx.store.listReports();
+    return { groups: groupQuestionReports(rows) };
+  },
+
+  // Admin only: mark every open report on one flagged question resolved
+  // (fixed) or dismissed (no correction needed). Returns how many rows
+  // changed; already-settled groups change none.
+  async resolveReport(ctx, args) {
+    requireAdmin(ctx.userKey);
+    const { source, stem } = reportGroupKey(args);
+    const updated = await ctx.store.setReportStatus(source, stem, 'resolved');
+    return { updated, status: 'resolved' };
+  },
+
+  async dismissReport(ctx, args) {
+    requireAdmin(ctx.userKey);
+    const { source, stem } = reportGroupKey(args);
+    const updated = await ctx.store.setReportStatus(source, stem, 'dismissed');
+    return { updated, status: 'dismissed' };
+  },
+
   async saveDailyArchive(ctx, args) {
     requireAdmin(ctx.userKey);
     const date = reqString(args.date, { pattern: /^\d{4}-\d{2}-\d{2}$/, name: 'date' });
@@ -1227,4 +1346,4 @@ const actions = {
 
 function safeParse(s) { try { return JSON.parse(s); } catch (_) { return null; } }
 
-module.exports = { actions, seedInitialContent, HttpError, pollOptions, istDate, quizBoard, firstAttemptBoard: quizBoard, dailyPyqLiveAttempts };
+module.exports = { actions, seedInitialContent, HttpError, pollOptions, istDate, quizBoard, firstAttemptBoard: quizBoard, dailyPyqLiveAttempts, groupQuestionReports, REPORT_REASON_LABELS };

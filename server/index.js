@@ -11,7 +11,7 @@ const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
 const { MemoryStore, GuestStore, PgStore } = require('./store');
-const { actions, seedInitialContent, HttpError, istDate, firstAttemptBoard, dailyPyqLiveAttempts } = require('./actions');
+const { actions, seedInitialContent, HttpError, istDate, firstAttemptBoard, dailyPyqLiveAttempts, groupQuestionReports } = require('./actions');
 const { validateInitData } = require('./telegram');
 
 const app = express();
@@ -137,6 +137,29 @@ app.get('/stats', async (req, res) => {
   } catch (err) {
     console.error('[stats]', err.message);
     res.status(500).json({ error: 'failed' });
+  }
+});
+
+// Admin-only flagged-questions dump (on-demand, 14 Dec 2026) — this
+// REPLACES the 21:00 IST daily digest, dropped the same day at the
+// owner's word (he will ask Muse when he wants to know; Muse fetches
+// this endpoint then). No timer, no automatic message. Protected by
+// ?key=<WEBHOOK_SECRET> — the same secret already in the server env
+// as the Telegram webhook secret; no new env var, nothing hardcoded.
+// No key, a wrong key, or an unset WEBHOOK_SECRET all get 403. Same
+// grouping as the listReports action (per question: stem, source/topic,
+// options + marked answer, total flags, per-reason counts, latest flag
+// date), plus each individual report's date in group.reports.
+app.get('/api/admin/flagged', async (req, res) => {
+  try {
+    const secret = process.env.WEBHOOK_SECRET;
+    if (!secret || req.query.key !== secret) return res.status(403).json({ error: 'forbidden' });
+    if (!mainStore) return res.status(503).json({ error: 'starting' });
+    const rows = await mainStore.listReports();
+    return res.json({ groups: groupQuestionReports(rows) });
+  } catch (err) {
+    console.error('[admin/flagged]', err.message);
+    return res.status(500).json({ error: 'failed' });
   }
 });
 
@@ -292,9 +315,12 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3000;
+
 if (require.main === module) {
   initStore()
-    .then(() => app.listen(PORT, () => console.log(`[server] cptminiapp (ditto port) listening on :${PORT} (db=${dbReady})`)))
+    .then(() => {
+      app.listen(PORT, () => console.log(`[server] cptminiapp (ditto port) listening on :${PORT} (db=${dbReady})`));
+    })
     .catch((err) => {
       console.error('[server] startup failed:', err);
       process.exit(1);

@@ -15,7 +15,8 @@ class MemoryStore {
     this.attempts = []; this.progress = new Map(); this.live = []; this.saved = []; this.likes = new Set();
     this.lobbyJoins = new Map();
     this.settings = new Map();
-    this.nextId = { questions: 1, daily: 1, users: 1, attempts: 1, progress: 1, live: 1, saved: 1 };
+    this.reports = [];
+    this.nextId = { questions: 1, daily: 1, users: 1, attempts: 1, progress: 1, live: 1, saved: 1, reports: 1 };
   }
   async listQuestions({ source, topic } = {}) {
     return this.questions.filter((q) => (!source || q.source === source) && (!topic || q.topic === topic)).map(clone);
@@ -127,12 +128,55 @@ class MemoryStore {
     return this.saved.filter((x) => x.userKey === userKey).sort((a, b) => b.id - a.id)
       .map((r) => ({ ...r, question: clone(r.question) }));
   }
+  // Flagged questions (14 Dec 2026): one report per (user, source, stem).
+  // Re-flagging the same question only updates the reason — the count
+  // never inflates. Reports keep a full question snapshot (stem, options,
+  // answer) so the admin list stays readable if the bank later changes.
+  async findReport(userKey, source, stem) {
+    const r = this.reports.find((x) => x.userKey === userKey && x.source === source && x.stem === stem);
+    return r ? { ...r, options: clone(r.options) } : null;
+  }
+  async upsertReport(row) {
+    const existing = this.reports.find((x) => x.userKey === row.userKey && x.source === row.source && x.stem === row.stem);
+    if (existing) {
+      existing.reason = row.reason;
+      existing.options = clone(row.options);
+      existing.answerIndex = row.answerIndex;
+      existing.topic = row.topic;
+      existing.questionId = row.questionId ?? null;
+      // A re-flag reopens a settled report: the owner has to look again.
+      existing.status = 'open';
+      existing.updatedAt = new Date();
+      return existing.id;
+    }
+    const r = { id: this.nextId.reports++, status: 'open', ...clone(row), createdAt: new Date(), updatedAt: new Date() };
+    this.reports.push(r);
+    return r.id;
+  }
+  async listReports() {
+    return [...this.reports].sort((a, b) => b.id - a.id)
+      .map((r) => ({ ...r, options: clone(r.options) }));
+  }
+  async listMyReports(userKey) {
+    return this.reports.filter((x) => x.userKey === userKey).sort((a, b) => b.id - a.id)
+      .map((r) => ({ ...r, options: clone(r.options) }));
+  }
+  async setReportStatus(source, stem, status) {
+    let n = 0;
+    for (const r of this.reports) {
+      if (r.source === source && r.stem === stem && r.status === 'open') {
+        r.status = status; r.updatedAt = new Date(); n++;
+      }
+    }
+    return n;
+  }
   async deleteUserData(userKey) {
     this.users.delete(userKey);
     this.attempts = this.attempts.filter((a) => a.userKey !== userKey);
     for (const k of [...this.progress.keys()]) {
       if (k.startsWith(`${userKey}|`)) this.progress.delete(k);
     }
+    this.reports = this.reports.filter((x) => x.userKey !== userKey);
     this.saved = this.saved.filter((x) => x.userKey !== userKey);
     for (const k of [...this.lobbyJoins.keys()]) {
       if (k.endsWith(`|${userKey}`)) this.lobbyJoins.delete(k);
@@ -177,6 +221,13 @@ class GuestStore {
   findSaved(...a) { return this.mem.findSaved(...a); }
   insertSaved(r) { return this.mem.insertSaved(r); }
   deleteSaved(id) { return this.mem.deleteSaved(id); }
+  // Reports from guests live only in memory (same v1 rule as their saved
+  // questions and attempts) — they never reach the shared admin list.
+  findReport(...a) { return this.mem.findReport(...a); }
+  upsertReport(r) { return this.mem.upsertReport(r); }
+  listReports() { return this.mem.listReports(); }
+  listMyReports(k) { return this.mem.listMyReports(k); }
+  setReportStatus(...a) { return this.mem.setReportStatus(...a); }
   deleteSavedOwned(...a) { return this.mem.deleteSavedOwned(...a); }
   countSaved(k) { return this.mem.countSaved(k); }
   listSaved(k) { return this.mem.listSaved(k); }
@@ -200,6 +251,13 @@ function mapUser(r) {
     avatar: r.avatar, theme: r.theme,
     usernameChangedAt: r.username_changed_at ? asDate(r.username_changed_at) : null,
     mascot: r.mascot, createdAt: asDate(r.created_at) };
+}
+function mapReport(r) {
+  return { id: r.id, userKey: r.user_key, source: r.source,
+    questionId: r.question_id, stem: r.stem,
+    options: typeof r.options === 'string' ? JSON.parse(r.options) : r.options,
+    answerIndex: r.answer_index, topic: r.topic, reason: r.reason, status: r.status,
+    createdAt: asDate(r.created_at), updatedAt: asDate(r.updated_at) };
 }
 // A payload that fails to parse must never take a whole board/list
 // fetch down: one bad row used to make listAttempts throw, so every
@@ -452,9 +510,46 @@ class PgStore {
       question: typeof x.question === 'string' ? JSON.parse(x.question) : x.question,
       sourceLabel: x.source_label, createdAt: asDate(x.created_at) }));
   }
+  async findReport(userKey, source, stem) {
+    const r = await this.pool.query(
+      'SELECT * FROM cpt_question_reports WHERE user_key = $1 AND source = $2 AND stem = $3 LIMIT 1',
+      [userKey, source, stem]);
+    return r.rows[0] ? mapReport(r.rows[0]) : null;
+  }
+  async upsertReport(row) {
+    const r = await this.pool.query(
+      `INSERT INTO cpt_question_reports
+         (user_key, source, question_id, stem, options, answer_index, topic, reason, status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'open')
+       ON CONFLICT (user_key, source, stem) DO UPDATE SET
+         reason = EXCLUDED.reason, options = EXCLUDED.options,
+         answer_index = EXCLUDED.answer_index, topic = EXCLUDED.topic,
+         question_id = EXCLUDED.question_id, status = 'open', updated_at = now()
+       RETURNING id`,
+      [row.userKey, row.source, row.questionId ?? null, row.stem, JSON.stringify(row.options),
+        row.answerIndex, row.topic || '', row.reason]);
+    return r.rows[0].id;
+  }
+  async listReports() {
+    const r = await this.pool.query('SELECT * FROM cpt_question_reports ORDER BY created_at DESC, id DESC');
+    return r.rows.map(mapReport);
+  }
+  async listMyReports(userKey) {
+    const r = await this.pool.query(
+      'SELECT * FROM cpt_question_reports WHERE user_key = $1 ORDER BY created_at DESC, id DESC', [userKey]);
+    return r.rows.map(mapReport);
+  }
+  async setReportStatus(source, stem, status) {
+    const r = await this.pool.query(
+      `UPDATE cpt_question_reports SET status = $3, updated_at = now()
+       WHERE source = $1 AND stem = $2 AND status = 'open'`,
+      [source, stem, status]);
+    return r.rowCount;
+  }
   async deleteUserData(userKey) {
     await this.pool.query('DELETE FROM cpt_attempts WHERE user_key = $1', [userKey]);
     await this.pool.query('DELETE FROM cpt_question_progress WHERE user_key = $1', [userKey]);
+    await this.pool.query('DELETE FROM cpt_question_reports WHERE user_key = $1', [userKey]);
     await this.pool.query('DELETE FROM cpt_saved_questions WHERE user_key = $1', [userKey]);
     await this.pool.query('DELETE FROM cpt_lobby_joins WHERE user_key = $1', [userKey]);
     await this.pool.query('DELETE FROM cpt_likes WHERE liker_key = $1 OR target_key = $1', [userKey]);
