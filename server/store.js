@@ -28,6 +28,9 @@ class MemoryStore {
     const q = this.questions.find((x) => x.id === id);
     if (q) { q.options = clone(options); q.answerIndex = answerIndex; if (stem) q.stem = stem; }
   }
+  async deleteQuestion(id) {
+    this.questions = this.questions.filter((x) => x.id !== id);
+  }
   // Key/value settings (e.g. 'dailyPyqPublished' -> 'true'/'false').
   // Absent key reads as null; callers treat null as the default (draft).
   async getSetting(key) { const v = this.settings.get(key); return v === undefined ? null : v; }
@@ -260,6 +263,9 @@ class PgStore {
       await this.pool.query('UPDATE cpt_questions SET options = $1, answer_index = $2 WHERE id = $3',
         [JSON.stringify(options), answerIndex, id]);
     }
+  }
+  async deleteQuestion(id) {
+    await this.pool.query('DELETE FROM cpt_questions WHERE id = $1', [id]);
   }
   async getSetting(key) {
     const r = await this.pool.query('SELECT value FROM cpt_settings WHERE key = $1 LIMIT 1', [key]);
