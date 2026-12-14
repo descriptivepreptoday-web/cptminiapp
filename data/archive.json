@@ -4240,6 +4240,274 @@
         "topic": "memory",
         "time": "21:00"
       }
+    ],
+    "2026-12-14": [
+      {
+        "stem": "Which program transforms basic computer instructions into a pattern of bits that the computer's processor can use to carry out its basic operations?",
+        "options": [
+          "Assembler",
+          "Compiler",
+          "Interpreter",
+          "Language Translator"
+        ],
+        "answerIndex": 0,
+        "explanation": "An assembler converts assembly language into machine code (bits) for the processor. A compiler translates a whole high-level program, an interpreter translates it line by line.",
+        "optionExplanations": [
+          "Converts assembly language (short codes like ADD, MOV) into machine code — the 0s and 1s the processor can run.",
+          "Translates a whole high-level language program (like C or Java) into machine code in one go.",
+          "Translates and runs a high-level program one line at a time, instead of the whole program at once.",
+          "A general name for any program that converts one language into another — not the specific program in this question."
+        ],
+        "topic": "programming",
+        "time": "08:00"
+      },
+      {
+        "stem": "What is a feature of a Database Management System (DBMS)?",
+        "options": [
+          "Stores data in one central location",
+          "Allows data to be shared by many users",
+          "Controls who can access and edit the data",
+          "All of the above"
+        ],
+        "answerIndex": 3,
+        "explanation": "A DBMS stores data in one central place, lets many users share it, and controls who can access and edit it — so all of the above are DBMS features.",
+        "optionExplanations": [
+          "A DBMS keeps all data in one place, so there is no need to keep many separate files.",
+          "Many users and programs can use the same data at the same time, safely.",
+          "The DBMS gives each user only the rights they need, so data stays safe and correct.",
+          "All three are true features of a DBMS — central storage, sharing, and access control."
+        ],
+        "topic": "database",
+        "time": "09:00"
+      },
+      {
+        "stem": "Which among the following options is the application that combines text, sound, graphics, motion video, and/or animation?",
+        "options": [
+          "Multimedia",
+          "Minimedias",
+          "Videoscapes",
+          "Motionware"
+        ],
+        "answerIndex": 0,
+        "explanation": "Multimedia combines text, sound, graphics, video and animation into one application. It is used in presentations, websites, games and e-learning.",
+        "optionExplanations": [
+          "Combines text, sound, graphics, video and animation into one application — used in presentations, websites, games and e-learning.",
+          "Not a standard term — there is no such application type in computer awareness.",
+          "Not a standard term — no such application combines text, sound, graphics and video.",
+          "Not a standard term — motion alone does not mean text, sound, graphics and video together."
+        ],
+        "topic": "fundamentals",
+        "time": "10:00"
+      },
+      {
+        "stem": "Ctrl, Shift, and Alt are known as ______ keys?",
+        "options": [
+          "Function keys",
+          "Modifier keys",
+          "Alphanumeric keys",
+          "Adjustment keys"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ctrl, Shift and Alt are modifier keys — they change what another key does when pressed together, e.g. Ctrl+C to copy.",
+        "optionExplanations": [
+          "The F1–F12 keys at the top of the keyboard, used for shortcuts like F1 for help — not Ctrl, Shift or Alt.",
+          "Pressed together with another key, they change what that key does — e.g. Ctrl+C copies, Alt+F4 closes a window.",
+          "The letter and number keys (A–Z, 0–9) used to type text — not the Ctrl, Shift or Alt keys.",
+          "Not a standard keyboard key group — there is no such category on a computer keyboard."
+        ],
+        "topic": "fundamentals",
+        "time": "11:00"
+      },
+      {
+        "stem": "During the installation of which of the following are files copied to the hard disk from a CD-ROM or other medium?",
+        "options": [
+          "Programming software",
+          "System hardware",
+          "Application hardware",
+          "Application software"
+        ],
+        "answerIndex": 3,
+        "explanation": "Application software is installed to run specific tasks like MS Word or Tally. It runs on system software, and its files are copied to the hard disk during installation.",
+        "optionExplanations": [
+          "Tools used to write programs, like compilers — not the software installed from a CD for daily tasks.",
+          "Physical parts of the computer, like the hard disk itself — files are copied to the hard disk, not to \"system hardware\".",
+          "Not a standard term — hardware means the machine's physical parts, not a program to install.",
+          "Programs like MS Word or Tally, installed by copying their files from a CD-ROM or other medium to the hard disk."
+        ],
+        "topic": "fundamentals",
+        "time": "12:00"
+      },
+      {
+        "stem": "The software which uses a pattern-matching technique to understand and find out harmful elements in all the files in the disk is known as __________.",
+        "options": [
+          "Anti-virus software",
+          "Assisted software",
+          "Software maxis",
+          "Software diagram"
+        ],
+        "answerIndex": 0,
+        "explanation": "Anti-virus software scans files for known virus patterns (signatures) and removes harmful programs. It protects the computer from viruses, worms and other malware.",
+        "optionExplanations": [
+          "It scans files for known virus patterns and removes harmful programs.",
+          "This is not a standard software type — only a made-up option here.",
+          "This is not a standard software type — only a made-up option here.",
+          "A diagram only shows how software works. It cannot scan files or remove viruses."
+        ],
+        "topic": "security",
+        "time": "13:00"
+      },
+      {
+        "stem": "Which protocol forms the foundation of data communication for the World Wide Web?",
+        "options": [
+          "SMTP",
+          "HTTP",
+          "FTP",
+          "IMAP"
+        ],
+        "answerIndex": 1,
+        "explanation": "HTTP (HyperText Transfer Protocol) is the standard protocol for data communication on the World Wide Web — browsers use it to fetch web pages from servers.",
+        "optionExplanations": [
+          "Simple Mail Transfer Protocol — used to send emails, not to run the World Wide Web.",
+          "HyperText Transfer Protocol — the standard protocol for data communication on the World Wide Web; browsers use it to fetch web pages.",
+          "File Transfer Protocol — used to transfer files between computers, not to load web pages.",
+          "Internet Message Access Protocol — used to read and manage emails on a mail server, not for web browsing."
+        ],
+        "topic": "internet",
+        "time": "14:00"
+      },
+      {
+        "stem": "The __________ was the first general-purpose electronic digital computer designed for business applications and produced in the United States.",
+        "options": [
+          "UNIVAC",
+          "ENIAC",
+          "EDSAC",
+          "EDVAC"
+        ],
+        "answerIndex": 0,
+        "explanation": "UNIVAC — Universal Automatic Computer I — was the first general-purpose electronic digital computer designed for business applications and produced in the United States.",
+        "optionExplanations": [
+          "UNIVAC I was the first general-purpose electronic digital computer built for business use in the United States (1951), designed by Eckert and Mauchly.",
+          "ENIAC was the first large-scale general-purpose electronic computer, but it was built for scientific and military calculations, not business use.",
+          "EDSAC was the first stored-program computer, built at Cambridge in the UK — not a business computer from the United States.",
+          "EDVAC was an early stored-program computer design, but it was not the first business computer produced in the United States."
+        ],
+        "topic": "history",
+        "time": "15:00"
+      },
+      {
+        "stem": "Modern flat-panel monitors have largely replaced the bulky cathode-ray tube (CRT) screens. What does the acronym 'LCD' stand for?",
+        "options": [
+          "Liquid Crystal Display",
+          "Lithium Crystal Device",
+          "Liquid Chrome Diode",
+          "Light Crystal Display"
+        ],
+        "answerIndex": 0,
+        "explanation": "LCD = Liquid Crystal Display. LCD screens use liquid crystals between two polarising sheets to control light — thin, flat panels that replaced bulky CRT screens.",
+        "optionExplanations": [
+          "LCD is a flat-panel display. Liquid crystals between two polarising sheets control light to form images.",
+          "There is no such display technology. Lithium is a metal used in batteries, not in display panels.",
+          "A diode is an electronic component that lets current flow in one direction. It is not a display screen.",
+          "This sounds close to the right answer, but the correct word is Liquid — LCD uses liquid crystals, not light crystals."
+        ],
+        "topic": "hardware",
+        "time": "16:00"
+      },
+      {
+        "stem": "Which type of computer is an integral component of most embedded systems — a combination of hardware and software designed to perform a highly specific function?",
+        "options": [
+          "Micro Computer",
+          "Mini Computer",
+          "Mainframe Computer",
+          "Embedded Computer"
+        ],
+        "answerIndex": 3,
+        "explanation": "An embedded computer is a hardware + software combination built into a device to do one specific job, e.g. inside a washing machine or a car.",
+        "optionExplanations": [
+          "A micro computer is a small general-purpose computer, like a desktop PC. It can run many different programs, not one fixed job.",
+          "A mini computer is a mid-sized general-purpose computer used by many users at once. It is not built into another device.",
+          "A mainframe is a very large, powerful computer that serves hundreds of users. It is the opposite of a small computer hidden inside a device.",
+          "It is a small computer built inside a device to do one specific job, like the controller in a washing machine or a car."
+        ],
+        "topic": "hardware",
+        "time": "17:00"
+      },
+      {
+        "stem": "HTTPS is the protocol used for browsing websites securely. What is the default port number for HTTPS?",
+        "options": [
+          "21",
+          "25",
+          "80",
+          "443"
+        ],
+        "answerIndex": 3,
+        "explanation": "HTTPS (HyperText Transfer Protocol Secure) uses port 443 by default; plain HTTP uses port 80.",
+        "optionExplanations": [
+          "Port 21 is the default port for FTP (File Transfer Protocol), used to transfer files — not for secure web browsing.",
+          "Port 25 is the default port for SMTP (Simple Mail Transfer Protocol), used to send emails — not for websites.",
+          "Port 80 is the default port for plain HTTP (HyperText Transfer Protocol) — unencrypted web browsing. HTTPS moves the same traffic to port 443 with encryption.",
+          "Port 443 is the default port for HTTPS. When a web address starts with https:// and names no port, the browser connects to port 443."
+        ],
+        "topic": "internet",
+        "time": "18:00"
+      },
+      {
+        "stem": "What is the full form of IMPS in the banking system?",
+        "options": [
+          "Immediate Payment Solution",
+          "Immediate Paid Service",
+          "Instant Payment Service",
+          "Immediate Payment Service"
+        ],
+        "answerIndex": 3,
+        "explanation": "IMPS (Immediate Payment Service) is NPCI's (National Payments Corporation of India) instant, 24x7 interbank fund transfer system.",
+        "optionExplanations": [
+          "\"Solution\" is not part of the name. The correct word is \"Service\" — IMPS is a payment service run by NPCI (National Payments Corporation of India).",
+          "\"Paid\" is wrong here. The correct word is \"Payment\" — the service moves payments between bank accounts instantly.",
+          "IMPS does work instantly, but its official name uses \"Immediate\", not \"Instant\". Small word changes like this are a favourite exam trap.",
+          "IMPS stands for Immediate Payment Service. It is NPCI's instant, 24×7 interbank fund transfer system, launched in November 2010."
+        ],
+        "topic": "banking-tech",
+        "time": "19:00"
+      },
+      {
+        "stem": "In Unix/Linux, the command-line interface that interprets user commands and passes them to the Operating System (OS) kernel is called a:",
+        "options": [
+          "Desktop",
+          "Shell",
+          "Core",
+          "Root"
+        ],
+        "answerIndex": 1,
+        "explanation": "The shell (e.g. Bash) is the command-line interpreter in Unix/Linux. It reads your commands and passes them to the kernel.",
+        "optionExplanations": [
+          "The desktop is the graphical screen with icons and the taskbar. You click things there — it does not take typed commands to the kernel.",
+          "The shell (e.g. Bash) is the command-line interpreter in Unix/Linux. You type a command, the shell reads it and passes it to the kernel, which runs it.",
+          "The core is the innermost part of the kernel itself. It manages the hardware directly — it is not the program you type commands into.",
+          "Root is the superuser account in Unix/Linux, with full admin rights. It is a user account, not a command interpreter."
+        ],
+        "topic": "os",
+        "time": "20:00"
+      },
+      {
+        "stem": "Which of the following is a piece of software code designed to fix a problem or update a computer program?",
+        "options": [
+          "Bug",
+          "Patch",
+          "Virus",
+          "Trojan"
+        ],
+        "answerIndex": 1,
+        "explanation": "A patch is code added to a program to fix a bug or update it. A bug is the error itself; a virus and a Trojan are malware, not fixes.",
+        "optionExplanations": [
+          "A bug is an error or flaw inside a program. It is the problem itself — not the fix.",
+          "A patch is a small piece of code added to a program to fix a bug, close a security hole, or update it.",
+          "A virus is harmful code that copies itself and damages files. It is malware, not a fix.",
+          "A Trojan is malware that hides inside a genuine-looking program to harm your computer."
+        ],
+        "topic": "fundamentals",
+        "time": "21:00"
+      }
     ]
   }
 }
