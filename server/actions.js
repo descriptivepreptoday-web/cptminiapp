@@ -340,6 +340,27 @@ async function seedInitialContent(store) {
       if (!same) await store.updateQuestion(row.id, fixed.options, fixed.answerIndex, fixed.stem);
     }
   }
+  // Orphan purge (owner's word, 14 Dec 2026): delete stored bank rows
+  // whose stem matches NO data-file question. These are leftovers of bad
+  // extractions whose stems were later fixed in the files — the stem-based
+  // sync above cannot match them, so they stay wrong in the database
+  // forever while their clean versions sit beside them as duplicates
+  // (e.g. Computer Fundamentals showed 279 questions instead of 277).
+  // The clean versions were inserted by the loop above, so nothing is
+  // lost by deleting the orphans. Runs on every boot; harmless once gone.
+  let purged = 0;
+  try {
+    const fileStems = new Set([...BANK.questions, ...PYQ.questions].map((q) => normStem(q.stem)));
+    for (const row of [...existingGuidely, ...existingPyq]) {
+      if (!fileStems.has(normStem(row.stem))) {
+        await store.deleteQuestion(row.id);
+        purged++;
+        console.log('[seed] orphan bank row deleted:', row.id, '|', row.topic, '|', String(row.stem).slice(0, 60));
+      }
+    }
+  } catch (e) {
+    console.error('[seed] orphan purge skipped:', e.message);
+  }
   for (const [date, qs] of Object.entries(ARCHIVE.days)) {
     await store.upsertDaily(date, qs);
   }
@@ -365,6 +386,7 @@ async function seedInitialContent(store) {
     seeded: inserted > 0 || !pyqSeeded,
     questions: await store.countQuestions(),
     archiveDays: await store.countDaily(),
+    purged,
   };
 }
 
