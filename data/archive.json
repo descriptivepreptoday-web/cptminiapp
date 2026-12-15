@@ -4508,6 +4508,262 @@
         "topic": "fundamentals",
         "time": "21:00"
       }
+    ],
+    "2026-12-15": [
+      {
+        "stem": "In computer programming and databases, which data type is used to represent values that can only be either True or False?",
+        "options": [
+          "Integer",
+          "Floating Point",
+          "Boolean",
+          "String"
+        ],
+        "answerIndex": 2,
+        "explanation": "Boolean is a data type with only two values — True (1) and False (0). It stores yes/no answers and drives if/while decisions in programs and databases.",
+        "optionExplanations": [
+          "An integer stores whole numbers like 5, −20 or 1000. It can hold any whole number, not just True or False.",
+          "A floating-point number stores decimal values like 3.14 or 0.5. It is used for numbers with a fractional part, not for yes/no values.",
+          "Boolean is a data type with only two values — True (1) and False (0). It stores yes/no answers and drives if/while decisions in programs and databases.",
+          "A string stores text, like \"Hello\" or \"True\". It is a sequence of characters, not a true/false value itself."
+        ],
+        "topic": "programming",
+        "time": "08:00"
+      },
+      {
+        "stem": "Which of the following features of Microsoft PowerPoint (MS PowerPoint) allows you to copy the animation from one object and apply it to another object?",
+        "options": [
+          "Format Painter",
+          "Painter",
+          "Copy & Paste",
+          "Animation Painter"
+        ],
+        "answerIndex": 3,
+        "explanation": "Animation Painter copies an animation from one object and applies it to another in MS PowerPoint. Format Painter copies only text formatting.",
+        "optionExplanations": [
+          "Format Painter copies only text and paragraph formatting, like font and colour. It does not copy animations.",
+          "There is no tool called \"Painter\" in MS PowerPoint. It is only a part of the names of the two real painter tools.",
+          "Copy & Paste copies the whole object itself to a new place. It does not copy only the animation onto another object.",
+          "Animation Painter copies the animation effects, timing and triggers from one object and applies them to another in MS PowerPoint. Find it on the Animations tab."
+        ],
+        "topic": "ms-office",
+        "time": "09:00"
+      },
+      {
+        "stem": "COBOL stands for ________________________.",
+        "options": [
+          "Common Business Oriented Language",
+          "Central Business Oriented Language",
+          "Common Binary Oriented Language",
+          "Central Binary Oriented Language"
+        ],
+        "answerIndex": 0,
+        "explanation": "",
+        "topic": "abbreviations",
+        "time": "10:00"
+      },
+      {
+        "stem": "Which of the following methods increases the main memory's storage capacity beyond its physical size?",
+        "options": [
+          "Virtual storage",
+          "Multitasking",
+          "Multiprocessing",
+          "Multiprogramming"
+        ],
+        "answerIndex": 0,
+        "explanation": "",
+        "topic": "memory",
+        "time": "11:00"
+      },
+      {
+        "stem": "What does the ALU (Arithmetic Logic Unit) use to store intermediate results?",
+        "options": [
+          "Registers",
+          "Heap memory",
+          "Stack memory",
+          "Accumulator"
+        ],
+        "answerIndex": 3,
+        "explanation": "The accumulator is a special CPU (Central Processing Unit) register where the ALU (Arithmetic Logic Unit) stores intermediate results of arithmetic and logic operations.",
+        "optionExplanations": [
+          "Registers are fast storage inside the CPU, but only the accumulator is the one the ALU uses to hold its intermediate results.",
+          "Heap memory is an area for data created while a program runs. It is not where the ALU stores its working results.",
+          "Stack memory holds function calls and local variables. The ALU does not store its intermediate results there.",
+          "The accumulator is a special register in the CPU (Central Processing Unit) where the ALU (Arithmetic Logic Unit) stores intermediate results of arithmetic and logic operations."
+        ],
+        "topic": "hardware",
+        "time": "12:00"
+      },
+      {
+        "stem": "Which among the following is a broad category that encompasses the myriad IT resources provided over the internet?",
+        "options": [
+          "Ground Services",
+          "Cloud Services",
+          "Mainframe Services",
+          "Bandwidth Services"
+        ],
+        "answerIndex": 1,
+        "explanation": "Cloud services is a broad category of IT resources — storage, servers and software — delivered over the internet by providers like AWS, Microsoft Azure and Google Cloud.",
+        "optionExplanations": [
+          "There is no such term in cloud computing. \"Ground services\" is not a category of IT resources.",
+          "Cloud services means IT resources like storage, servers and software that you use over the internet, without owning the hardware. Examples: AWS, Microsoft Azure and Google Cloud.",
+          "A mainframe is a large, powerful computer used by big organisations. It is a type of computer, not a category of internet IT resources.",
+          "Bandwidth is the amount of data that can travel over a network in a given time. It is a measure of speed, not a category of IT resources."
+        ],
+        "topic": "emerging",
+        "time": "13:00"
+      },
+      {
+        "stem": "A program which helps create written documents and lets you go back and make necessary corrections is _________.",
+        "options": [
+          "Spreadsheet",
+          "Personal writer",
+          "Word printer",
+          "Word processor"
+        ],
+        "answerIndex": 3,
+        "explanation": "A word processor (e.g. MS Word) creates, edits and corrects written documents. A spreadsheet works with numbers and tables, not text documents.",
+        "optionExplanations": [
+          "A spreadsheet works with numbers, tables and formulas. Example: MS Excel. It is made for calculations, not for writing documents.",
+          "There is no such program called \"personal writer\". It is only a made-up option here.",
+          "A printer prints documents on paper. It is a hardware device, not a program that creates or edits documents.",
+          "A word processor is a program to create, edit and correct written documents. Example: Microsoft Word (MS Word)."
+        ],
+        "topic": "ms-office",
+        "time": "14:00"
+      },
+      {
+        "stem": "Which category of printers creates images without the print mechanism physically striking the paper?",
+        "options": [
+          "Impact Printer",
+          "Non-Impact Printer",
+          "Daisy Wheel",
+          "Dot Matrix"
+        ],
+        "answerIndex": 1,
+        "explanation": "Non-impact printers (laser, inkjet) print without striking the paper. Impact printers like dot matrix and daisy wheel strike an inked ribbon.",
+        "optionExplanations": [
+          "An impact printer strikes an inked ribbon against the paper, like a typewriter. It is noisy and is used for carbon copies and bank passbooks.",
+          "A non-impact printer prints without striking the paper. It uses ink spray, laser or heat to form images. Examples: inkjet, laser and thermal printers.",
+          "A daisy wheel printer is an impact printer. A hammer strikes one petal of a spinning wheel to print a full character.",
+          "A dot matrix printer is an impact printer. Its pins strike an inked ribbon to form characters out of dots."
+        ],
+        "topic": "hardware",
+        "time": "15:00"
+      },
+      {
+        "stem": "What is the full form of ASCII?",
+        "options": [
+          "Advanced Research Projects Agency",
+          "American Standard Code for Information Interchange",
+          "Advanced Research Projects Agency Network",
+          "Average Access Time Network"
+        ],
+        "answerIndex": 1,
+        "explanation": "ASCII (American Standard Code for Information Interchange) is a character-encoding standard that represents text using 7-bit codes for 128 characters.",
+        "optionExplanations": [
+          "This is ARPA, the US agency that funded early computer research. It is not what ASCII stands for.",
+          "ASCII is a character-encoding standard. It gives every letter, digit and symbol a 7-bit code (0–127), so computers can store and share text.",
+          "This is ARPANET, the early network that led to the Internet. It is a network, not a code for text.",
+          "This is not a standard term in computing. It is only a made-up option."
+        ],
+        "topic": "abbreviations",
+        "time": "16:00"
+      },
+      {
+        "stem": "Which of the following is the correct full form of SWIFT in the banking system?",
+        "options": [
+          "Society for Worldwide Interbank Financial Telecommunication",
+          "Society for Wireless International Financial Transactions",
+          "Society for Worldwide International Financial Telecommunication",
+          "Society for Worldwide International Financial Transactions"
+        ],
+        "answerIndex": 0,
+        "explanation": "SWIFT = Society for Worldwide Interbank Financial Telecommunication. It is a secure global messaging network banks use for cross-border payment instructions.",
+        "optionExplanations": [
+          "SWIFT is a secure global messaging network for banks. It carries cross-border payment instructions between banks. Founded in 1973, it is based in Belgium.",
+          "Wrong. SWIFT has nothing to do with wireless technology. It is a messaging network for banks.",
+          "Wrong. The key word is Interbank, not International. SWIFT links banks with each other.",
+          "Wrong on two counts. It is Interbank, not International, and Telecommunication, not Transactions. SWIFT moves messages, not money."
+        ],
+        "topic": "banking-tech",
+        "time": "17:00"
+      },
+      {
+        "stem": "What is the full form of FORTRAN?",
+        "options": [
+          "Forward Transition",
+          "Formula Transition",
+          "Formula Translation",
+          "Format Transformation"
+        ],
+        "answerIndex": 2,
+        "explanation": "FORTRAN = FORmula TRANslation, the first high-level programming language, developed by John Backus at IBM in 1957.",
+        "optionExplanations": [
+          "Wrong. There is no \"forward\" in the name — FORTRAN comes from FORmula TRANslation.",
+          "Wrong. \"Transition\" means a change from one thing to another. The name uses \"Translation\" — turning formulas into machine code.",
+          "FORTRAN = FORmula TRANslation. It is the first high-level programming language, made by John Backus at IBM in 1957 for maths and science work.",
+          "Wrong. \"Format\" is about the layout of data, not the name of the language."
+        ],
+        "topic": "abbreviations",
+        "time": "18:00"
+      },
+      {
+        "stem": "Which of the following is NOT a valid specific version of the Android Operating System?",
+        "options": [
+          "KitKat",
+          "Lollipop",
+          "Marshmallow",
+          "Red Velvet Cake"
+        ],
+        "answerIndex": 3,
+        "explanation": "Red Velvet Cake was only Android 11's internal codename. Google stopped public dessert names after Pie (Android 9). KitKat, Lollipop and Marshmallow are real public versions.",
+        "optionExplanations": [
+          "A real public version — Android 4.4, released in 2013.",
+          "A real public version — Android 5.0, released in 2014.",
+          "A real public version — Android 6.0, released in 2015.",
+          "Red Velvet Cake was only Android 11's internal codename. Google stopped public dessert names after Pie (Android 9) — the public name is just \"Android 11\"."
+        ],
+        "topic": "os",
+        "time": "19:00"
+      },
+      {
+        "stem": "What type of web technology allows its community members to continuously change the contents of a website?",
+        "options": [
+          "Intelligent bots",
+          "Wiki",
+          "Social network",
+          "Blogs"
+        ],
+        "answerIndex": 1,
+        "explanation": "A wiki is a website that any user can edit — members add, change or delete its pages. Wikipedia is the best-known example.",
+        "optionExplanations": [
+          "Software programs that do tasks on their own, like chatbots. They do not let a community edit a website's pages.",
+          "A website that any user can edit. Its members add, change or delete its pages. Wikipedia is the best-known wiki.",
+          "A site to connect with friends and share posts, like Facebook. Members cannot edit each other's pages.",
+          "A website where one author writes posts. Readers can comment, but they cannot change the posts."
+        ],
+        "topic": "internet",
+        "time": "20:00"
+      },
+      {
+        "stem": "A technique used by codecs to convert an analog signal into a digital bit stream is known as __________.",
+        "options": [
+          "Pulse code modulation",
+          "Pulse stretcher",
+          "Query processing",
+          "Queue management"
+        ],
+        "answerIndex": 0,
+        "explanation": "Pulse Code Modulation (PCM) samples an analog signal at regular intervals and converts each sample into a digital bit stream.",
+        "optionExplanations": [
+          "PCM converts an analog signal into a digital bit stream. It samples the signal at regular intervals and turns each sample into a binary number.",
+          "An electronic circuit that makes a short pulse last longer. It does not convert an analog signal into digital form.",
+          "The steps a database takes to answer a query and return results. It has nothing to do with converting analog signals.",
+          "Managing a waiting line of jobs or processes, like in an operating system. It does not convert signals into a bit stream."
+        ],
+        "topic": "networking",
+        "time": "21:00"
+      }
     ]
   }
 }
