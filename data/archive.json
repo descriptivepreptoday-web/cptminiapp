@@ -4764,6 +4764,256 @@
         "topic": "networking",
         "time": "21:00"
       }
+    ],
+    "2026-12-16": [
+      {
+        "stem": "A device driver is designed to enable interaction with hardware devices. Which among the following are examples of a device driver?",
+        "options": [
+          "Printers",
+          "Disk Drives",
+          "Displays",
+          "All of the above"
+        ],
+        "answerIndex": 3,
+        "explanation": "A device driver is software that lets the operating system control a hardware device. Printers, disk drives and displays all need drivers, so all of the above is correct.",
+        "optionExplanations": [
+          "A printer needs a driver to turn a print job into commands the printer understands. It is one example, not the whole answer.",
+          "A disk drive needs a driver so the operating system can read and write data on it. It is one example, not the whole answer.",
+          "A display (video adapter) needs a driver to control resolution and output on screen. It is one example, not the whole answer.",
+          "A device driver is software that lets the operating system control a hardware device. Printers, disk drives and displays all need drivers."
+        ],
+        "topic": "fundamentals",
+        "time": "08:00"
+      },
+      {
+        "stem": "_______ is a Windows utility program that locates and eliminates unnecessary fragments and rearranges files and unused disk space to optimize operations.",
+        "options": [
+          "Backup",
+          "Disk cleanup",
+          "Disk defragmenter",
+          "Restore"
+        ],
+        "answerIndex": 2,
+        "explanation": "",
+        "topic": "os",
+        "time": "09:00"
+      },
+      {
+        "stem": "Which battery-backed chip on the motherboard keeps the date, time and system setup settings when the computer is switched off?",
+        "options": [
+          "Cache",
+          "CMOS (Complementary Metal-Oxide-Semiconductor)",
+          "Cascade",
+          "Channel"
+        ],
+        "answerIndex": 1,
+        "explanation": "CMOS (Complementary Metal-Oxide-Semiconductor) memory, powered by a small battery, keeps date, time and setup settings when the computer is off.",
+        "optionExplanations": [
+          "Very fast memory near the CPU (Central Processing Unit) that stores frequently used data. It does not keep date and time when power is off.",
+          "Its small battery keeps date, time and system setup settings saved while the computer is off.",
+          "Means arranging windows one over another on the screen. It is not a motherboard chip.",
+          "A path or medium through which data travels. It does not store setup settings."
+        ],
+        "topic": "hardware",
+        "time": "10:00"
+      },
+      {
+        "stem": "The communication technique that allows data to be transmitted in both directions but only one at a time is ____________________.",
+        "options": [
+          "Simplex",
+          "Four-wire circuit",
+          "Half-duplex",
+          "Full duplex"
+        ],
+        "answerIndex": 2,
+        "explanation": "",
+        "topic": "networking",
+        "time": "11:00"
+      },
+      {
+        "stem": "Which of the following is an abstract model that describes how data are organized and represented in a database?",
+        "options": [
+          "Database",
+          "Schema",
+          "DBMS (Database Management System)",
+          "Data Model"
+        ],
+        "answerIndex": 3,
+        "explanation": "A data model is an abstract model that describes how data are organized, represented and related in a database.",
+        "optionExplanations": [
+          "An organized collection of stored data itself, not the abstract model describing its structure.",
+          "The overall design or structure of one particular database, made using a data model.",
+          "Software used to create, store, manage and retrieve data in a database.",
+          "It is the abstract model that describes how data are organized, represented and related."
+        ],
+        "topic": "database",
+        "time": "12:00"
+      },
+      {
+        "stem": "In a network, all peripheral nodes are connected to a central node that rebroadcasts transmissions to all nodes. This topology is known as ______.",
+        "options": [
+          "Bus",
+          "Star",
+          "Mesh",
+          "Ring"
+        ],
+        "answerIndex": 1,
+        "explanation": "",
+        "topic": "networking",
+        "time": "13:00"
+      },
+      {
+        "stem": "In Microsoft Word (MS Word), if a typed word is not in the dictionary, a wavy underline appears below it. What is the colour of this underline?",
+        "options": [
+          "Blue",
+          "Red",
+          "Green",
+          "Black"
+        ],
+        "answerIndex": 1,
+        "explanation": "A red wavy underline in MS Word shows a possible spelling error or a word Word does not recognise, such as a proper name.",
+        "optionExplanations": [
+          "A blue wavy underline usually points to a grammar error or a misused word, not a spelling error.",
+          "A red wavy underline shows a possible spelling error, or a word MS Word does not recognise, such as a proper name.",
+          "In older versions of MS Word, a green wavy underline was used for grammar errors.",
+          "Black is the normal text colour. It is not used for spelling or grammar warnings."
+        ],
+        "topic": "ms-office",
+        "time": "14:00"
+      },
+      {
+        "stem": "Which of the following buses transfers data to and from the processor (Central Processing Unit, CPU)?",
+        "options": [
+          "Address Bus",
+          "Memory Bus",
+          "Data Bus",
+          "Access Bus"
+        ],
+        "answerIndex": 2,
+        "explanation": "The data bus is bidirectional: it carries data and instructions into the CPU on a read and out of the CPU on a write.",
+        "optionExplanations": [
+          "Carries the address of the memory location the CPU wants to access. It is unidirectional, flowing only out of the CPU.",
+          "Not one of the three standard system buses (address, data and control), so it is not the exam answer here.",
+          "It is bidirectional. It carries actual data and instructions into the CPU on a read, and out of the CPU on a write.",
+          "Not a standard system-bus name in computer architecture. The three standard buses are address, data and control."
+        ],
+        "topic": "hardware",
+        "time": "15:00"
+      },
+      {
+        "stem": "What is the full form of ARPANET?",
+        "options": [
+          "Advanced Research Projects Agency",
+          "American Standard Code for Information Interchange",
+          "Advanced Research Projects Agency Network",
+          "Average Access Time Network"
+        ],
+        "answerIndex": 2,
+        "explanation": "ARPANET = Advanced Research Projects Agency Network. It was the experimental network that became the forerunner of the Internet.",
+        "optionExplanations": [
+          "This is ARPA, the agency that funded the network. The word Network is missing, so it is incomplete.",
+          "This is the full form of ASCII, a character-encoding standard — not ARPANET.",
+          "This is the full form of ARPANET, the experimental network that was the forerunner of the Internet.",
+          "These words do not match the letters of ARPANET, so this is not its full form."
+        ],
+        "topic": "abbreviations",
+        "time": "16:00"
+      },
+      {
+        "stem": "________ is a brief period of time given to a process for execution on the CPU (Central Processing Unit).",
+        "options": [
+          "Access Time",
+          "Clock Speed",
+          "Down Time",
+          "Time Slice"
+        ],
+        "answerIndex": 3,
+        "explanation": "A time slice, also called a quantum, is the short CPU time given to one process before the scheduler switches to the next process.",
+        "optionExplanations": [
+          "Access time is the time taken to find data or instructions and make them available to the CPU. It is not the CPU time allotted to a process.",
+          "Clock speed is how fast the CPU runs its cycles, measured in hertz. It shows processor speed, not a process's allotted time.",
+          "Down time is the period when a system is not working or not available. It is not a scheduling period for a process.",
+          "A time slice, also called a quantum, is the short CPU time given to one process. When it ends, the scheduler may switch to the next process."
+        ],
+        "topic": "os",
+        "time": "17:00"
+      },
+      {
+        "stem": "Which of the following describes a program that can run independently, travel from system to system, and disrupt computer communication?",
+        "options": [
+          "Trojans",
+          "Viruses",
+          "Worm",
+          "Droppers"
+        ],
+        "answerIndex": 2,
+        "explanation": "A worm is standalone malware that copies itself and spreads from system to system over a network, without needing a host file.",
+        "optionExplanations": [
+          "A trojan looks like useful or harmless software, but it harms the system after the user installs it. It does not copy itself to other systems.",
+          "A virus attaches itself to a host file or program. It spreads when that infected file is run or shared.",
+          "A worm is standalone malware. It copies itself and spreads from system to system over a network, without needing a host file.",
+          "A dropper is malware that secretly installs other malware on a device. Its main job is delivery, not independent travel between systems."
+        ],
+        "topic": "security",
+        "time": "18:00"
+      },
+      {
+        "stem": "_______ is a computer program that enables a person to communicate with a computer through symbols, visual metaphors and a pointing device.",
+        "options": [
+          "User Interface",
+          "Graphical User Interface (GUI)",
+          "Character User Interface (CUI)",
+          "MS-DOS"
+        ],
+        "answerIndex": 1,
+        "explanation": "A Graphical User Interface (GUI) lets users work through icons, windows and menus using a pointing device like a mouse.",
+        "optionExplanations": [
+          "This is the general way a user interacts with a computer; GUI is one type of it.",
+          "A GUI lets you use icons, windows and menus with a pointing device like a mouse.",
+          "A CUI works through typed text commands, without icons or a mouse pointer.",
+          "Microsoft Disk Operating System (MS-DOS) is a command-line operating system, so it uses a character interface."
+        ],
+        "topic": "fundamentals",
+        "time": "19:00"
+      },
+      {
+        "stem": "An API lets two software programs communicate with each other. What does the letter 'A' stand for in API?",
+        "options": [
+          "Automatic",
+          "Advanced",
+          "Application",
+          "Address"
+        ],
+        "answerIndex": 2,
+        "explanation": "API stands for Application Programming Interface. It lets two software programs communicate and share data with each other.",
+        "optionExplanations": [
+          "Automatic means working by itself without human control. It is not part of the full form of API.",
+          "Advanced means highly developed or modern. It is not part of the full form of API.",
+          "API stands for Application Programming Interface. It lets two software programs communicate with each other.",
+          "An address identifies a location, such as a web address or memory address. It is not part of the full form of API."
+        ],
+        "topic": "programming",
+        "time": "20:00"
+      },
+      {
+        "stem": "________ is the technique of making a physical storage device appear as if it is larger or multiple devices.",
+        "options": [
+          "Simulation",
+          "Emulation",
+          "Virtualization",
+          "Cloud Computing"
+        ],
+        "answerIndex": 2,
+        "explanation": "Virtualization creates a logical view of physical storage, so devices can appear larger, pooled, or as multiple virtual devices.",
+        "optionExplanations": [
+          "Simulation imitates the behaviour of a system or process, usually for testing, training, or study. It does not present physical storage as virtual devices.",
+          "Emulation makes one system behave like another system or device, so software meant for the original can run on it.",
+          "Virtualization creates a logical view of physical storage. The storage can appear larger, pooled together, or as multiple virtual devices.",
+          "Cloud computing delivers computing services such as storage and processing over the Internet. It may use virtualization, but it is not the technique named here."
+        ],
+        "topic": "emerging",
+        "time": "21:00"
+      }
     ]
   }
 }
