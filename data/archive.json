@@ -5014,6 +5014,244 @@
         "topic": "emerging",
         "time": "21:00"
       }
+    ],
+    "2026-12-17": [
+      {
+        "stem": "Which of the following is a characteristic of Proprietary Software?",
+        "options": [
+          "Source code is available to the public",
+          "It is always free of cost",
+          "Source code is kept secret and belongs to the developer",
+          "Users can modify the code freely"
+        ],
+        "answerIndex": 2,
+        "explanation": "",
+        "topic": "fundamentals",
+        "time": "08:00"
+      },
+      {
+        "stem": "Internet service is provided by transmitting data over the wires of the telephone network. Which technology is used?",
+        "options": [
+          "Anodes",
+          "Digital Subscriber Line (DSL)",
+          "Digital Anodes",
+          "Wireless Diodes"
+        ],
+        "answerIndex": 1,
+        "explanation": "",
+        "topic": "internet",
+        "time": "09:00"
+      },
+      {
+        "stem": "What does the letter 'E' stand for in DES?",
+        "options": [
+          "Embedded",
+          "Encryption",
+          "Express",
+          "End user"
+        ],
+        "answerIndex": 1,
+        "explanation": "",
+        "topic": "security",
+        "time": "10:00"
+      },
+      {
+        "stem": "Which utility process reduces the size of a file or a group of files to save disk space and make transmission faster?",
+        "options": [
+          "Defragmentation",
+          "Encryption",
+          "Compression",
+          "Formatting"
+        ],
+        "answerIndex": 2,
+        "explanation": "",
+        "topic": "fundamentals",
+        "time": "11:00"
+      },
+      {
+        "stem": "A simple automated program that scans the web for specific data and inserts it into a designated database is ________.",
+        "options": [
+          "Web mining",
+          "Web database integration",
+          "Web crawler",
+          "Web scanning"
+        ],
+        "answerIndex": 2,
+        "explanation": "A web crawler (spider) automatically browses web pages, follows links and collects data for indexing in a database.",
+        "optionExplanations": [
+          "Finding useful patterns and knowledge from web data. It analyses data, it does not scan pages.",
+          "Connecting a website with a database so data can be stored and retrieved. It is not a scanning program.",
+          "An automated program (spider) that browses web pages, follows links and collects data for a database or search index.",
+          "Checking websites, usually for security weaknesses. It does not build a search database."
+        ],
+        "topic": "internet",
+        "time": "12:00"
+      },
+      {
+        "stem": "Which of the following is the lowest in the computer memory hierarchy?",
+        "options": [
+          "Cache",
+          "RAM (Random Access Memory)",
+          "Secondary memory",
+          "CPU (Central Processing Unit) registers"
+        ],
+        "answerIndex": 2,
+        "explanation": "",
+        "topic": "memory",
+        "time": "13:00"
+      },
+      {
+        "stem": "In Microsoft Word (MS Word), ______ is a predefined decorative text that you can add to a document.",
+        "options": [
+          "ClipArt",
+          "SmartArt",
+          "Charts",
+          "WordArt"
+        ],
+        "answerIndex": 3,
+        "explanation": "WordArt is predefined decorative text in Microsoft Word. SmartArt makes diagrams, ClipArt is ready-made pictures, and Charts show data visually.",
+        "optionExplanations": [
+          "Ready-made pictures or illustrations that can be inserted into a document. It is not decorative text.",
+          "Ready-made diagrams used to show lists, processes, cycles and relationships visually.",
+          "Visual displays of data, such as bar, line and pie charts. They present numbers, not decorative text.",
+          "Predefined decorative text styles with effects like colour, shadow and 3-D shapes, used to make titles stand out."
+        ],
+        "topic": "ms-office",
+        "time": "14:00"
+      },
+      {
+        "stem": "Which of the following are examples of interpreted languages?",
+        "options": [
+          "Ruby",
+          "Python",
+          "JavaScript",
+          "All of the above"
+        ],
+        "answerIndex": 3,
+        "explanation": "Ruby, Python and JavaScript are interpreted languages: an interpreter executes their code directly, without a separate compilation step first.",
+        "optionExplanations": [
+          "An interpreted, object-oriented language, popular for web development with Ruby on Rails.",
+          "An interpreted language known for simple, readable code; used in web, data science and AI (Artificial Intelligence).",
+          "An interpreted language that runs in web browsers and makes web pages interactive.",
+          "Ruby, Python and JavaScript are all executed by an interpreter, without a separate compilation step first."
+        ],
+        "topic": "programming",
+        "time": "15:00"
+      },
+      {
+        "stem": "______ ensures that the sender of a message cannot later deny having sent it.",
+        "options": [
+          "Authentication",
+          "Integrity",
+          "Access control",
+          "Non-Repudiation"
+        ],
+        "answerIndex": 3,
+        "explanation": "Non-repudiation proves who sent a message, so the sender cannot later deny sending it. Digital signatures provide this proof.",
+        "optionExplanations": [
+          "Verifying the identity of a user or system, such as through a password or One-Time Password (OTP).",
+          "Ensuring that data has not been changed or tampered with during storage or transmission.",
+          "Deciding who is allowed to access a system or data, and what they are allowed to do.",
+          "It proves who sent a message, so the sender cannot later deny sending it. Digital signatures give this proof."
+        ],
+        "topic": "security",
+        "time": "16:00"
+      },
+      {
+        "stem": "In Windows, which tool should you check to read system messages and warnings?",
+        "options": [
+          "System Manager",
+          "Event Viewer",
+          "Control Panel",
+          "System Message"
+        ],
+        "answerIndex": 1,
+        "explanation": "Event Viewer shows Windows logs of system messages, warnings and errors, which help in troubleshooting problems.",
+        "optionExplanations": [
+          "There is no standard Windows tool by this name for reading system messages and warnings.",
+          "It shows Windows logs of system messages, warnings and errors. It helps in troubleshooting problems.",
+          "It is used to change Windows settings, such as user accounts, devices and programs.",
+          "This is not a Windows tool; it only refers to a message shown by the system."
+        ],
+        "topic": "os",
+        "time": "17:00"
+      },
+      {
+        "stem": "A huge collection of information or data accumulated from several different sources is known as _________________.",
+        "options": [
+          "Data Mining",
+          "Data Management",
+          "Data Warehousing",
+          "Data Manipulation"
+        ],
+        "answerIndex": 2,
+        "explanation": "Data warehousing collects data from many sources into one central store, mainly for reporting and analysis.",
+        "optionExplanations": [
+          "Data mining searches large data sets for patterns and useful information. It analyses data; it is not the collection itself.",
+          "Data management is the overall practice of collecting, storing, organising and protecting data.",
+          "Data warehousing collects data from many different sources into one central store, mainly for reporting and analysis.",
+          "Data manipulation means inserting, updating or deleting data in a database."
+        ],
+        "topic": "database",
+        "time": "18:00"
+      },
+      {
+        "stem": "Which of the following refers to a terminal attached to a minicomputer or mainframe and used to monitor the status of the system?",
+        "options": [
+          "Monitor",
+          "Mouse",
+          "Console",
+          "Controller"
+        ],
+        "answerIndex": 2,
+        "explanation": "A console is the terminal (keyboard + display) attached to a minicomputer or mainframe, used to monitor and control the system's status.",
+        "optionExplanations": [
+          "A monitor is only the display screen. It shows output, but by itself it is not the terminal used to control the system.",
+          "A mouse is a pointing input device used to move the cursor and select items on the screen.",
+          "A console is the terminal (keyboard and display) attached to a minicomputer or mainframe, used to monitor the system's status and control it.",
+          "A controller is hardware that manages communication between the computer and a peripheral device, such as a disk or terminal."
+        ],
+        "topic": "hardware",
+        "time": "19:00"
+      },
+      {
+        "stem": "______ is the software that creates a mirror image of the entire hard disk, including the operating system, applications, files and data.",
+        "options": [
+          "Operating system",
+          "Backup software",
+          "Drive imaging",
+          "Utility software"
+        ],
+        "answerIndex": 2,
+        "explanation": "Drive imaging creates a mirror image of the whole hard disk, including the operating system, applications, files and data, for backup and recovery.",
+        "optionExplanations": [
+          "An operating system manages the computer's hardware and software resources. It does not create a mirror image of the disk.",
+          "Backup software copies selected files and data for safety. A full mirror image of the whole disk is specifically drive imaging.",
+          "Drive imaging creates a mirror image of the entire hard disk, including the operating system, applications, files and data, so the full system can be restored.",
+          "Utility software is a general category of tools for maintenance tasks like cleanup and antivirus. It is not the specific name for disk mirroring."
+        ],
+        "topic": "fundamentals",
+        "time": "20:00"
+      },
+      {
+        "stem": "Which layer of the OSI (Open Systems Interconnection) model is responsible for reliable, end-to-end message delivery, error recovery, and flow control?",
+        "options": [
+          "Physical Layer",
+          "Data Link Layer",
+          "Transport Layer",
+          "Session Layer"
+        ],
+        "answerIndex": 2,
+        "explanation": "Transport Layer (Layer 4) gives reliable end-to-end delivery with error recovery and flow control, as in TCP (Transmission Control Protocol).",
+        "optionExplanations": [
+          "Layer 1. It transmits raw bits over the physical medium, such as cables or radio signals.",
+          "Layer 2. It moves frames between directly connected nodes and uses MAC (Media Access Control) addresses.",
+          "Layer 4 of the OSI (Open Systems Interconnection) model. It ensures reliable end-to-end message delivery with error recovery and flow control, as in TCP (Transmission Control Protocol).",
+          "Layer 5. It establishes, manages and ends communication sessions between applications."
+        ],
+        "topic": "networking",
+        "time": "21:00"
+      }
     ]
   }
 }
