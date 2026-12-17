@@ -61,6 +61,15 @@ const DAILY_PYQ_SWAPS = new Map([
   [287, 400], // marked "All of these" — Mozilla is the org, Firefox the browser.
   [269, 53], // marked "Motherboard" — correct is "Control unit" (Testbook).
   [190, 392], // marked "750 MB" — no 750 MB CD-ROM exists; standard is 700 MB.
+  [491, 371], // owner 17 Dec: one OSI/TCP-IP question every remaining day —
+              // Day 7 (18 Dec) gets Q371 Bridge = Data Link layer (OSI),
+              // which fell outside the 320-question series; Day 8 already
+              // has Q460 TCP/UDP = Transport layer.
+  [374, 385], // owner 17 Dec: 1-2 questions from thin topics, PYQ trend
+              // kept — Day 7 had no Database question; Q385 Primary key
+              // replaces a weak shortcut question.
+  [236, 103], // Day 8 had no Security question; Q103 Worm replaces
+              // "Excel formula starts with", a repeat of Day 7's Q158.
 ]);
 
 // RRB PO Live Quiz: one fixed start time every day (IST). Change this one
