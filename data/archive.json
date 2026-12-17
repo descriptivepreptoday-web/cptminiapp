@@ -4767,7 +4767,7 @@
     ],
     "2026-12-16": [
       {
-        "stem": "A device driver is designed to enable interaction with hardware devices. Which among the following are examples of a device driver?",
+        "stem": "A device driver is designed to enable interaction with hardware devices. Which among the following hardware devices require a device driver?",
         "options": [
           "Printers",
           "Disk Drives",
