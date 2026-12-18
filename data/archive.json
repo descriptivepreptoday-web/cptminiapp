@@ -4557,9 +4557,15 @@
           "Central Binary Oriented Language"
         ],
         "answerIndex": 0,
-        "explanation": "",
+        "explanation": "COBOL stands for Common Business Oriented Language, an old language made for business applications.",
         "topic": "abbreviations",
-        "time": "10:00"
+        "time": "10:00",
+        "optionExplanations": [
+          "Correct — COBOL = Common Business Oriented Language.",
+          "Central is wrong; the first word is Common.",
+          "Binary is wrong; the third word is Oriented, and the second is Business.",
+          "Both Central and Binary are wrong."
+        ]
       },
       {
         "stem": "Which of the following methods increases the main memory's storage capacity beyond its physical size?",
@@ -4570,9 +4576,15 @@
           "Multiprogramming"
         ],
         "answerIndex": 0,
-        "explanation": "",
+        "explanation": "Virtual storage uses disk space to increase the main memory's capacity beyond its physical size.",
         "topic": "memory",
-        "time": "11:00"
+        "time": "11:00",
+        "optionExplanations": [
+          "Correct — virtual storage makes memory look larger than the physical RAM.",
+          "Multitasking means running several tasks at the same time.",
+          "Multiprocessing means using more than one processor.",
+          "Multiprogramming keeps several programs in memory at once; it does not increase memory size."
+        ]
       },
       {
         "stem": "What does the ALU (Arithmetic Logic Unit) use to store intermediate results?",
@@ -4794,9 +4806,15 @@
           "Restore"
         ],
         "answerIndex": 2,
-        "explanation": "",
+        "explanation": "Disk defragmenter removes unnecessary fragments and rearranges files and free space to optimize disk operations.",
         "topic": "os",
-        "time": "09:00"
+        "time": "09:00",
+        "optionExplanations": [
+          "Backup makes a copy of data for safety.",
+          "Disk cleanup deletes temporary and unnecessary files.",
+          "Correct — disk defragmenter rearranges fragmented files so they are stored together.",
+          "Restore brings the system or files back to an earlier state."
+        ]
       },
       {
         "stem": "Which battery-backed chip on the motherboard keeps the date, time and system setup settings when the computer is switched off?",
@@ -4826,9 +4844,15 @@
           "Full duplex"
         ],
         "answerIndex": 2,
-        "explanation": "",
+        "explanation": "Half-duplex allows data transmission in both directions, but only one direction at a time.",
         "topic": "networking",
-        "time": "11:00"
+        "time": "11:00",
+        "optionExplanations": [
+          "Simplex allows data in one direction only, like a keyboard.",
+          "Four-wire circuit is a wiring type, not this communication mode.",
+          "Correct — half-duplex is two-way but one at a time, like a walkie-talkie.",
+          "Full duplex allows both directions at the same time, like a phone call."
+        ]
       },
       {
         "stem": "Which of the following is an abstract model that describes how data are organized and represented in a database?",
@@ -4858,9 +4882,15 @@
           "Ring"
         ],
         "answerIndex": 1,
-        "explanation": "",
+        "explanation": "In star topology all peripheral nodes connect to a central node that rebroadcasts transmissions to all nodes.",
         "topic": "networking",
-        "time": "13:00"
+        "time": "13:00",
+        "optionExplanations": [
+          "In bus topology all nodes share one main cable.",
+          "Correct — star topology has a central hub or switch connecting all nodes.",
+          "In mesh topology nodes connect to many other nodes directly.",
+          "In ring topology each node connects to two neighbours in a circle."
+        ]
       },
       {
         "stem": "In Microsoft Word (MS Word), if a typed word is not in the dictionary, a wavy underline appears below it. What is the colour of this underline?",
@@ -5025,9 +5055,15 @@
           "Users can modify the code freely"
         ],
         "answerIndex": 2,
-        "explanation": "",
+        "explanation": "In proprietary software the source code is kept secret and belongs to the developer or company; users only get the right to use it.",
         "topic": "fundamentals",
-        "time": "08:00"
+        "time": "08:00",
+        "optionExplanations": [
+          "That is open-source software, where the source code is public.",
+          "Proprietary software is usually paid; free of cost is not its characteristic.",
+          "Correct — the source code is secret and owned by the developer; users cannot see or change it.",
+          "Users cannot modify proprietary code; only the owner can change it."
+        ]
       },
       {
         "stem": "Internet service is provided by transmitting data over the wires of the telephone network. Which technology is used?",
@@ -5038,9 +5074,15 @@
           "Wireless Diodes"
         ],
         "answerIndex": 1,
-        "explanation": "",
+        "explanation": "DSL (Digital Subscriber Line) provides internet by transmitting data over the existing telephone network wires.",
         "topic": "internet",
-        "time": "09:00"
+        "time": "09:00",
+        "optionExplanations": [
+          "Anodes are electrodes, not an internet technology.",
+          "Correct — DSL sends data over telephone wires, so internet and calls can run together.",
+          "There is no such internet technology as Digital Anodes.",
+          "Wireless Diodes is not a real technology; DSL uses wired telephone lines."
+        ]
       },
       {
         "stem": "What does the letter 'E' stand for in DES?",
@@ -5051,9 +5093,15 @@
           "End user"
         ],
         "answerIndex": 1,
-        "explanation": "",
+        "explanation": "DES stands for Data Encryption Standard, so the letter E stands for Encryption.",
         "topic": "security",
-        "time": "10:00"
+        "time": "10:00",
+        "optionExplanations": [
+          "Embedded is not part of DES.",
+          "Correct — DES = Data Encryption Standard.",
+          "Express is not part of DES.",
+          "End user is not part of DES."
+        ]
       },
       {
         "stem": "Which utility process reduces the size of a file or a group of files to save disk space and make transmission faster?",
@@ -5064,9 +5112,15 @@
           "Formatting"
         ],
         "answerIndex": 2,
-        "explanation": "",
+        "explanation": "Compression reduces the size of a file or group of files, saving disk space and making transmission faster.",
         "topic": "fundamentals",
-        "time": "11:00"
+        "time": "11:00",
+        "optionExplanations": [
+          "Defragmentation rearranges file fragments on the disk; it does not reduce file size.",
+          "Encryption converts data into a secret code for security; it does not shrink files.",
+          "Correct — compression makes files smaller, like ZIP files.",
+          "Formatting prepares a disk for use and erases its data; it does not compress files."
+        ]
       },
       {
         "stem": "A simple automated program that scans the web for specific data and inserts it into a designated database is ________.",
@@ -5096,9 +5150,15 @@
           "CPU (Central Processing Unit) registers"
         ],
         "answerIndex": 2,
-        "explanation": "",
+        "explanation": "Secondary memory (like HDD and SSD) is the lowest in the memory hierarchy — largest capacity but slowest access.",
         "topic": "memory",
-        "time": "13:00"
+        "time": "13:00",
+        "optionExplanations": [
+          "Cache is near the top — very fast, small capacity.",
+          "RAM is above secondary memory — faster but smaller.",
+          "Correct — secondary memory is at the bottom: biggest size, slowest speed.",
+          "CPU registers are at the very top — fastest of all."
+        ]
       },
       {
         "stem": "In Microsoft Word (MS Word), ______ is a predefined decorative text that you can add to a document.",
