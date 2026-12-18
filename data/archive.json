@@ -5312,6 +5312,274 @@
         "topic": "networking",
         "time": "21:00"
       }
+    ],
+    "2026-12-18": [
+      {
+        "stem": "In Microsoft Excel (MS Excel), the intersecting column letter and row number together form the ______.",
+        "options": [
+          "Cell Location",
+          "Cell Position",
+          "Cell Coordinates",
+          "Cell Address"
+        ],
+        "answerIndex": 3,
+        "explanation": "A cell address combines the column letter and row number, such as B5 for column B, row 5. It uniquely identifies one cell in MS Excel.",
+        "optionExplanations": [
+          "This describes where a cell is in general words. It is not the standard exam term for the letter-and-number combination.",
+          "This also describes placement in general words. Excel names the exact letter-and-number identifier the cell address.",
+          "Coordinates suggest a position system, but in Excel the column letter plus row number is called the cell address.",
+          "It combines the column letter and row number, such as B5 for column B, row 5. It uniquely identifies one cell in Microsoft Excel (MS Excel)."
+        ],
+        "topic": "ms-office",
+        "time": "08:00"
+      },
+      {
+        "stem": "Which of the following devices lets a notebook computer act like a desktop model by connecting it to a monitor and other devices?",
+        "options": [
+          "Bay",
+          "Docking Station",
+          "Port",
+          "Network"
+        ],
+        "answerIndex": 1,
+        "explanation": "A docking station connects a notebook to a monitor, keyboard and other devices, so the notebook works like a desktop computer.",
+        "optionExplanations": [
+          "A bay is a slot inside a computer for adding a drive or device. It does not connect a notebook to a monitor and other desktop devices.",
+          "It connects a notebook to a monitor, keyboard, mouse and other devices through one connection, so the notebook works like a desktop computer.",
+          "A port is a single connection point, such as a USB (Universal Serial Bus) port. One port alone does not give a full desktop setup.",
+          "A network connects computers to share data and resources. It does not turn a notebook into a desktop workstation."
+        ],
+        "topic": "hardware",
+        "time": "09:00"
+      },
+      {
+        "stem": "A set of communication standards for simultaneous digital transmission of voice, video, data and other network services is known as __________.",
+        "options": [
+          "WAN (Wide Area Network)",
+          "HTTP (HyperText Transfer Protocol)",
+          "ISDN (Integrated Services Digital Network)",
+          "LAN (Local Area Network)"
+        ],
+        "answerIndex": 2,
+        "explanation": "ISDN (Integrated Services Digital Network) is a set of standards for sending voice, video and data digitally at the same time over telephone network circuits.",
+        "optionExplanations": [
+          "A WAN connects computers over a large area, such as cities or countries. It is a type of network, not a set of communication standards.",
+          "HTTP is the protocol used to transfer web pages between a browser and a web server. It does not carry voice, video and data together as one standard.",
+          "ISDN is a set of communication standards for sending voice, video and data digitally at the same time over telephone network circuits.",
+          "A LAN connects computers within a small area, such as a building. It is a type of network, not a communication standard."
+        ],
+        "topic": "networking",
+        "time": "10:00"
+      },
+      {
+        "stem": "Which phase of a compiler reads the characters in a program and groups them into tokens with a collective meaning?",
+        "options": [
+          "Lexical analysis",
+          "Syntax analysis",
+          "Semantic analysis",
+          "Intermediate code generation"
+        ],
+        "answerIndex": 0,
+        "explanation": "Lexical analysis is the first compiler phase. It scans the source code character by character and groups characters into meaningful tokens.",
+        "optionExplanations": [
+          "First phase of a compiler. It reads characters and groups them into meaningful tokens.",
+          "Checks whether the tokens follow the grammar rules of the language. It builds a parse tree.",
+          "Checks the meaning of the program, such as type mismatches and undeclared variables.",
+          "Creates an intermediate form of the program before final machine code is generated."
+        ],
+        "topic": "programming",
+        "time": "11:00"
+      },
+      {
+        "stem": "__________ is a security mechanism used to determine user/client privileges or access levels related to system resources, including programs, files, services and data.",
+        "options": [
+          "Authentication",
+          "Encryption",
+          "Decryption",
+          "Authorisation"
+        ],
+        "answerIndex": 3,
+        "explanation": "Authorisation decides what an authenticated user is allowed to access or do. Authentication only verifies who the user is.",
+        "optionExplanations": [
+          "Verifies who the user is, for example with a password or One-Time Password (OTP). It does not decide access levels.",
+          "Converts readable data into a coded form so that only authorised users can read it.",
+          "Converts coded data back into its original readable form.",
+          "Decides what an authenticated user is allowed to access or do, based on privileges and access levels."
+        ],
+        "topic": "security",
+        "time": "12:00"
+      },
+      {
+        "stem": "A signal sent by a device or program that instructs the Operating System (OS) to pause the current task and decide what to do next is called a/an:",
+        "options": [
+          "Break",
+          "Interrupt",
+          "Halt",
+          "Storage"
+        ],
+        "answerIndex": 1,
+        "explanation": "An interrupt is a signal that pauses the current task so the processor can handle an event needing immediate attention, then resume.",
+        "optionExplanations": [
+          "A pause or stop in a program's flow, for example a break statement that exits a loop. It is not a signal sent to the Operating System (OS).",
+          "A signal from a device or program that pauses the current task so the processor can handle an event needing immediate attention, then resume.",
+          "An instruction that stops the Central Processing Unit (CPU) from executing further instructions until an external event occurs.",
+          "Keeping data and programs in memory or on a storage device for later use. It is not a signal."
+        ],
+        "topic": "os",
+        "time": "13:00"
+      },
+      {
+        "stem": "Which of the following are small text files created by a website and stored on the user's computer to remember preferences or login status?",
+        "options": [
+          "Bugs",
+          "Cookies",
+          "Cache",
+          "Applets"
+        ],
+        "answerIndex": 1,
+        "explanation": "Cookies are small text files a website stores in your browser to remember preferences and login status between visits.",
+        "optionExplanations": [
+          "Errors or flaws in a program that cause it to behave incorrectly. They are not files stored by a website.",
+          "Small text files a website stores in your browser to remember preferences and login status between visits.",
+          "Stored copies of web pages, images and files kept to load sites faster. It is not used to remember login status.",
+          "Small programs embedded in web pages to add interactive features, such as calculators or animations."
+        ],
+        "topic": "internet",
+        "time": "14:00"
+      },
+      {
+        "stem": "Which of the following is NOT a Unified Payments Interface (UPI) app?",
+        "options": [
+          "Google Pay",
+          "PhonePe",
+          "Paytm",
+          "Adobe Acrobat"
+        ],
+        "answerIndex": 3,
+        "explanation": "Google Pay, PhonePe and Paytm are UPI payment apps. Adobe Acrobat is used to view and edit PDF (Portable Document Format) files.",
+        "optionExplanations": [
+          "A Unified Payments Interface (UPI) payment app by Google for sending and receiving money from a linked bank account.",
+          "A UPI payment app used for instant bank-to-bank transfers, bill payments and recharges.",
+          "A payment app that supports UPI transfers through a linked bank account.",
+          "Software for viewing, creating and editing PDF (Portable Document Format) files. It is not a UPI payment app."
+        ],
+        "topic": "banking-tech",
+        "time": "15:00"
+      },
+      {
+        "stem": "India's first computer was installed in which city?",
+        "options": [
+          "Mumbai",
+          "Kolkata",
+          "Bengaluru",
+          "Delhi"
+        ],
+        "answerIndex": 1,
+        "explanation": "India's first computer, the HEC-2M, was installed in 1956 at the Indian Statistical Institute (ISI) in Kolkata.",
+        "optionExplanations": [
+          "A major city in Maharashtra, but India's first computer was not installed here.",
+          "India's first computer, the HEC-2M, was installed in 1956 at the Indian Statistical Institute (ISI) in Kolkata.",
+          "Known today as a major Information Technology (IT) hub, but it was not the city of India's first computer.",
+          "The capital of India, but India's first computer was installed in Kolkata, not Delhi."
+        ],
+        "topic": "history",
+        "time": "16:00"
+      },
+      {
+        "stem": "Which of the following concepts means determining at runtime what method to invoke?",
+        "options": [
+          "Data hiding",
+          "Dynamic loading",
+          "Dynamic typing",
+          "Dynamic binding"
+        ],
+        "answerIndex": 3,
+        "explanation": "Dynamic binding, also called late binding, decides at runtime which method implementation to call, based on the actual object.",
+        "optionExplanations": [
+          "Restricting direct access to an object's internal data, usually by making it private.",
+          "Loading a library or program part into memory only when it is needed during execution.",
+          "A variable's type is checked at runtime, not fixed when the program is written.",
+          "Also called late binding — the method to call is decided at runtime, based on the actual object."
+        ],
+        "topic": "programming",
+        "time": "17:00"
+      },
+      {
+        "stem": "A basic sequential logic circuit that stores a single bit of data is called a ______.",
+        "options": [
+          "Register",
+          "Counter",
+          "Flip-flop",
+          "Multiplexer"
+        ],
+        "answerIndex": 2,
+        "explanation": "A flip-flop is a bistable sequential circuit that stores one bit (0 or 1). Registers and counters are built from flip-flops.",
+        "optionExplanations": [
+          "A group of flip-flops that stores several bits together, not just one bit.",
+          "A circuit made of flip-flops that counts clock pulses in a binary sequence.",
+          "A bistable sequential circuit that stores one bit — 0 or 1 — until its inputs change it.",
+          "A combinational circuit that selects one input line and sends it to the output; it stores no data."
+        ],
+        "topic": "hardware",
+        "time": "18:00"
+      },
+      {
+        "stem": "Which of the following is the search engine developed by Microsoft?",
+        "options": [
+          "Google",
+          "Yahoo",
+          "Bing",
+          "DuckDuckGo"
+        ],
+        "answerIndex": 2,
+        "explanation": "Bing is Microsoft's search engine, launched in 2009. Google, Yahoo and DuckDuckGo are search engines by other companies.",
+        "optionExplanations": [
+          "The world's most used search engine, but it belongs to Google, not Microsoft.",
+          "Yahoo Search is Yahoo's search service. Its web results have used Bing's technology, but Yahoo is a separate company.",
+          "Microsoft's own search engine, launched in 2009. It searches the web, images, videos and maps.",
+          "A privacy-focused search engine that does not track users or build personal search profiles."
+        ],
+        "topic": "internet",
+        "time": "19:00"
+      },
+      {
+        "stem": "What is middleware in computing?",
+        "options": [
+          "A type of database management system",
+          "Software that connects different applications or systems",
+          "A type of operating system",
+          "A programming language"
+        ],
+        "answerIndex": 1,
+        "explanation": "Middleware is software that connects different applications or systems so they can communicate and exchange data.",
+        "optionExplanations": [
+          "A database management system (DBMS) stores and manages data. Middleware can connect to a DBMS, but it is not itself a DBMS.",
+          "Middleware sits between applications and helps them communicate and exchange data.",
+          "An operating system (OS) manages hardware and system resources. Middleware works above the OS, between applications.",
+          "A programming language is used to write software. Middleware is ready software, not a language."
+        ],
+        "topic": "fundamentals",
+        "time": "20:00"
+      },
+      {
+        "stem": "Which of the following correctly defines Augmented Reality (AR)?",
+        "options": [
+          "A technology that creates a completely virtual world",
+          "A technology that overlays digital information onto the real world",
+          "Virtual reality",
+          "A technology that enhances internet speed for virtual games"
+        ],
+        "answerIndex": 1,
+        "explanation": "Augmented Reality (AR) overlays digital information on the real world. You still see your surroundings, with extra digital content added on top.",
+        "optionExplanations": [
+          "That describes Virtual Reality (VR), which replaces your surroundings with a fully digital world.",
+          "Augmented Reality (AR) adds digital content on top of what you already see around you.",
+          "Virtual Reality (VR) is a different technology. It immerses you in a virtual world instead of adding to the real one.",
+          "AR does not change internet speed. It is about showing digital information over the real world."
+        ],
+        "topic": "emerging",
+        "time": "21:00"
+      }
     ]
   }
 }
