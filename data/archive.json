@@ -5580,6 +5580,274 @@
         "topic": "emerging",
         "time": "21:00"
       }
+    ],
+    "2026-12-19": [
+      {
+        "stem": "Which of the following is NOT a part of a standard URL (Uniform Resource Locator)?",
+        "options": [
+          "Protocol",
+          "MAC Address (Media Access Control Address)",
+          "Domain Name",
+          "Path"
+        ],
+        "answerIndex": 1,
+        "explanation": "A URL has a protocol, domain name and path. A MAC (Media Access Control) address identifies a network device and is not part of a URL.",
+        "optionExplanations": [
+          "The protocol, such as https, is the first part of a URL. It tells the browser how to communicate with the server.",
+          "A MAC address identifies a network device on a local network. It is not part of a URL (Uniform Resource Locator).",
+          "The domain name is part of a URL. It identifies the website or server, such as example.com.",
+          "The path is part of a URL. It points to a specific page or file on the server, such as /about."
+        ],
+        "topic": "internet",
+        "time": "08:00"
+      },
+      {
+        "stem": "What is the full form of GIF?",
+        "options": [
+          "Geological Information Format",
+          "Graphics Information Format",
+          "Graphics Interchange Format",
+          "Geography Information Form"
+        ],
+        "answerIndex": 2,
+        "explanation": "GIF = Graphics Interchange Format, a bitmap image format developed by CompuServe and released in 1987.",
+        "optionExplanations": [
+          "This is not a standard image format. GIF has nothing to do with geology.",
+          "Close, but the middle word is wrong. It is Interchange, not Information.",
+          "GIF is a bitmap image format, widely used for simple graphics and short animations.",
+          "This is not the expansion of GIF. Geography is not part of the term."
+        ],
+        "topic": "abbreviations",
+        "time": "09:00"
+      },
+      {
+        "stem": "In Microsoft Excel (MS Excel), ______ locks selected rows or columns so they stay visible while you scroll through the sheet.",
+        "options": [
+          "Headers",
+          "Freeze Panes",
+          "Gridlines",
+          "Active Cell"
+        ],
+        "answerIndex": 1,
+        "explanation": "Freeze Panes (View tab) locks selected rows/columns so they stay visible while scrolling. Headers label rows/columns; gridlines are cell borders.",
+        "optionExplanations": [
+          "Headers are the row numbers and column letters that label a sheet. They do not lock rows or columns.",
+          "Freeze Panes, on the View tab, locks selected rows or columns so they stay visible while you scroll.",
+          "Gridlines are the faint lines that separate cells on a sheet. They only guide the eye.",
+          "The active cell is the currently selected cell, shown with a bold border. It does not stay fixed while scrolling."
+        ],
+        "topic": "ms-office",
+        "time": "10:00"
+      },
+      {
+        "stem": "Which of the following types of computer is the most powerful?",
+        "options": [
+          "Microcomputers",
+          "Supercomputers",
+          "Minicomputers",
+          "Mainframe computers"
+        ],
+        "answerIndex": 1,
+        "explanation": "Supercomputers are the fastest and most powerful computers. Their speed is measured in FLOPS (Floating Point Operations Per Second).",
+        "optionExplanations": [
+          "Microcomputers are small, single-user computers built around a microprocessor. Laptops, desktops and tablets are examples.",
+          "Supercomputers are the fastest and most powerful computers. Their speed is measured in FLOPS (Floating Point Operations Per Second).",
+          "Minicomputers are medium-sized, multi-user computers. They sit between microcomputers and mainframe computers in power.",
+          "Mainframe computers are large and reliable, handling huge numbers of transactions for thousands of users. They are still less powerful than supercomputers."
+        ],
+        "topic": "fundamentals",
+        "time": "11:00"
+      },
+      {
+        "stem": "A _________________ is a small hardware device that allows data transfer to mobile devices within a certain range when used in the context of location-based services.",
+        "options": [
+          "Beacon",
+          "Software",
+          "Protocol",
+          "Topology"
+        ],
+        "answerIndex": 0,
+        "explanation": "A beacon is a small wireless hardware device that broadcasts signals to nearby mobile devices, enabling location-based services within a certain range.",
+        "optionExplanations": [
+          "A beacon is a small wireless hardware device. It broadcasts signals to nearby mobile devices for location-based services.",
+          "Software is a set of programs and instructions. It is not a physical hardware device.",
+          "A protocol is a set of rules for data communication between devices. It is not a hardware device.",
+          "Topology is the arrangement or layout of devices in a network, such as bus, star or ring."
+        ],
+        "topic": "networking",
+        "time": "12:00"
+      },
+      {
+        "stem": "What is Blockchain?",
+        "options": [
+          "A centralized database",
+          "A type of cryptocurrency",
+          "A distributed ledger on a peer-to-peer network",
+          "A software for creating websites"
+        ],
+        "answerIndex": 2,
+        "explanation": "Blockchain is a distributed ledger shared across a peer-to-peer network. Records are stored in linked blocks, so past entries are hard to change.",
+        "optionExplanations": [
+          "A centralized database is controlled from one central place. Blockchain records are shared across many computers instead.",
+          "Cryptocurrencies like Bitcoin use blockchain technology. But blockchain itself is the ledger system, not a currency.",
+          "Blockchain is a shared ledger kept by many computers in a peer-to-peer network. Records sit in linked blocks, so old entries are hard to change.",
+          "Website-building software creates web pages. Blockchain is a record-keeping system, not a website tool."
+        ],
+        "topic": "emerging",
+        "time": "13:00"
+      },
+      {
+        "stem": "Which of the following technologies combines multiple disks and can mirror or stripe data across them for better speed and reliability?",
+        "options": [
+          "Backup",
+          "Cache",
+          "RAID (Redundant Array of Independent Disks)",
+          "Cloud Storage"
+        ],
+        "answerIndex": 2,
+        "explanation": "RAID (Redundant Array of Independent Disks) combines multiple disks using mirroring or striping to improve speed and reliability.",
+        "optionExplanations": [
+          "A backup is a separate copy of data kept for recovery. It does not combine multiple disks into one array.",
+          "Cache is fast temporary memory for frequently used data. It is not a multi-disk storage arrangement.",
+          "RAID combines multiple disks and uses mirroring or striping. This can improve speed, reliability, or both.",
+          "Cloud storage keeps data on remote servers over the Internet. It is not itself a local disk-array technology."
+        ],
+        "topic": "memory",
+        "time": "14:00"
+      },
+      {
+        "stem": "What database key uniquely identifies a record within a table?",
+        "options": [
+          "Foreign key",
+          "Primary key",
+          "Secondary key",
+          "Relational key"
+        ],
+        "answerIndex": 1,
+        "explanation": "A primary key uniquely identifies each record (row) in a table. Its value cannot repeat or be left empty (NULL).",
+        "optionExplanations": [
+          "A foreign key links one table to another by referring to that table's primary key. It does not uniquely identify records in its own table.",
+          "A primary key uniquely identifies each record (row) in a table. Its value cannot repeat or be left empty.",
+          "A secondary key is used to search or group records by a non-unique field. Its values can repeat, so it cannot identify one record.",
+          "This is not a standard database key type. Keys in a relational database include primary, foreign, candidate and composite keys."
+        ],
+        "topic": "database",
+        "time": "15:00"
+      },
+      {
+        "stem": "In banking, MICR is used to read characters printed in magnetic ink on cheques. What does MICR stand for?",
+        "options": [
+          "Magnetic Ink Character Recognition",
+          "Magnetic Intelligence Character Recognition",
+          "Magnetic Information Cable Recognition",
+          "Magnetic Insurance Cases Recognition"
+        ],
+        "answerIndex": 0,
+        "explanation": "MICR stands for Magnetic Ink Character Recognition. Banks use it to read the magnetic-ink characters printed on cheques for fast clearing.",
+        "optionExplanations": [
+          "MICR reads the characters printed in magnetic ink at the bottom of a cheque, so banks can process cheques quickly.",
+          "“Intelligence” is the wrong word here. MICR recognises printed characters; it is not an intelligence-based system.",
+          "“Information Cable” is incorrect. MICR has nothing to do with cables; it works on magnetic ink printed on cheques.",
+          "“Insurance Cases” is incorrect. MICR is a banking technology for cheque clearing, not an insurance term."
+        ],
+        "topic": "banking-tech",
+        "time": "16:00"
+      },
+      {
+        "stem": "Which of the following provides power backup during an electricity outage?",
+        "options": [
+          "Hard Drive",
+          "Surge Protector",
+          "UPS (Uninterruptible Power Supply)",
+          "CPU (Central Processing Unit)"
+        ],
+        "answerIndex": 2,
+        "explanation": "A UPS (Uninterruptible Power Supply) has a battery. It keeps the computer running for a short time during a power cut, so work can be saved safely.",
+        "optionExplanations": [
+          "A hard drive stores data and files. It needs power to work; it does not supply backup power.",
+          "A surge protector only limits sudden voltage spikes. It has no battery, so it gives no power during an outage.",
+          "A UPS has a battery. During a power cut, it keeps the computer running for a short time so you can save your work and shut down safely.",
+          "The CPU processes data and runs instructions. It uses power; it does not provide backup power."
+        ],
+        "topic": "hardware",
+        "time": "17:00"
+      },
+      {
+        "stem": "The ability of an Operating System (OS) to run more than one application at a time is called _________.",
+        "options": [
+          "Multi-tasking",
+          "Object-oriented programming",
+          "Multi-user computing",
+          "Real-Time"
+        ],
+        "answerIndex": 0,
+        "explanation": "Multi-tasking lets an Operating System (OS) run several applications at the same time by rapidly sharing the CPU (Central Processing Unit) between them.",
+        "optionExplanations": [
+          "Multi-tasking is the ability of an Operating System (OS) to run several applications at the same time. The CPU (Central Processing Unit) switches rapidly between them.",
+          "Object-oriented programming is a programming approach based on objects that combine data and methods. It is not about running many applications.",
+          "Multi-user computing lets several users use the same computer system, often at the same time. The question asks about applications, not users.",
+          "A real-time system must respond within a strict time limit, such as in industrial control. It does not simply mean running many applications."
+        ],
+        "topic": "os",
+        "time": "18:00"
+      },
+      {
+        "stem": "How many bits are used in an Internet Protocol version 4 (IPv4) address?",
+        "options": [
+          "16 bits",
+          "32 bits",
+          "64 bits",
+          "128 bits"
+        ],
+        "answerIndex": 1,
+        "explanation": "An Internet Protocol version 4 (IPv4) address is 32 bits, written as four numbers separated by dots, like 192.168.1.1.",
+        "optionExplanations": [
+          "16 bits is only half of an IPv4 address. Each of the four parts of an IPv4 address uses 8 bits.",
+          "An Internet Protocol version 4 (IPv4) address uses 32 bits. It is written as four numbers separated by dots, like 192.168.1.1.",
+          "64 bits is not the size of an IPv4 address. It is commonly the size of the host part in Internet Protocol version 6 (IPv6).",
+          "128 bits is the size of an Internet Protocol version 6 (IPv6) address, not IPv4. IPv6 was made to provide many more addresses."
+        ],
+        "topic": "networking",
+        "time": "19:00"
+      },
+      {
+        "stem": "Which term is NOT related to a font?",
+        "options": [
+          "Font face",
+          "Font size",
+          "Font color",
+          "Font grammar"
+        ],
+        "answerIndex": 3,
+        "explanation": "Font face, font size and font color describe how text looks. Font grammar is not a font term; grammar is about language rules.",
+        "optionExplanations": [
+          "Font face means the typeface or design of the letters, such as Arial or Times New Roman.",
+          "Font size means how big or small the letters are. It is usually measured in points, such as 12 pt.",
+          "Font color means the colour of the text, such as black, blue or red.",
+          "Font grammar is not a font term. Grammar is about the rules of a language, not about how text looks."
+        ],
+        "topic": "fundamentals",
+        "time": "20:00"
+      },
+      {
+        "stem": "Which of the following best describes quantum computing?",
+        "options": [
+          "A system that processes data using classical bits, 0 and 1",
+          "A computing method using only optical fibres",
+          "A computing technology that uses quantum bits (qubits) to perform complex calculations",
+          "A traditional computing design optimized for gaming"
+        ],
+        "answerIndex": 2,
+        "explanation": "Quantum computing uses quantum bits (qubits), not ordinary bits. Qubits can hold a mix of 0 and 1, which helps solve certain complex problems.",
+        "optionExplanations": [
+          "This describes a normal computer. Its bits are always either 0 or 1, never a mix of both.",
+          "Optical fibres carry data as light signals in networks. They are not what makes a computer a quantum computer.",
+          "Quantum computing uses qubits instead of ordinary bits. A qubit can hold a mix of 0 and 1, which helps with certain complex calculations.",
+          "Gaming computers use ordinary bits with powerful processors and graphics cards. They are classical computers, not quantum ones."
+        ],
+        "topic": "emerging",
+        "time": "21:00"
+      }
     ]
   }
 }
