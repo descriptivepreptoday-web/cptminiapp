@@ -72,6 +72,575 @@ const DAILY_PYQ_SWAPS = new Map([
               // "Excel formula starts with", a repeat of Day 7's Q158.
 ]);
 
+
+// Confidence Booster Quiz (19 Dec 2026, morning before RRB PO Mains):
+// the 40 very easy questions Pawan reviewed and approved on 18 Dec night
+// (Q38 = Ada Lovelace), verbatim stems/options/answers, mixed PYQ + Guidely.
+// Explanations/topics are the bank's own for the same questions.
+const CONFIDENCE_BOOSTER_DATE = '2026-12-19';
+const CONFIDENCE_BOOSTER_QUESTIONS = [
+  {
+    "stem": "Who is known as the father of computers?",
+    "options": [
+      "Alan Turing",
+      "Steve Jobs",
+      "Bill Gates",
+      "Charles Babbage",
+      "John von Neumann"
+    ],
+    "answerIndex": 3,
+    "explanation": "Charles Babbage is widely recognized as the \"Father of Computers.\" He designed the concept of a programmable computer and is credited with inventing the Analytical Engine, an early mechanical computer that laid the foundation for modern computing.",
+    "topic": "history",
+    "tag": "RRB PO Mains 2024"
+  },
+  {
+    "stem": "The brain of any computer system is ______________.",
+    "options": [
+      "Motherboard",
+      "Keyboard",
+      "Mouse",
+      "CPU",
+      "Scanner"
+    ],
+    "answerIndex": 3,
+    "explanation": "The Central Processing Unit (CPU), which houses all the circuitry required to process input, store data, and output results, is the brain of a computer.",
+    "topic": "hardware",
+    "tag": null
+  },
+  {
+    "stem": "Which of the following shortcut keys is used to select all the content in a document?",
+    "options": [
+      "Ctrl + C",
+      "Ctrl + X",
+      "Ctrl + A",
+      "Ctrl + S",
+      "Ctrl + V"
+    ],
+    "answerIndex": 2,
+    "explanation": "The shortcut key Ctrl + A is used to select all the content in a document, whether it’s text, images, or other elements.",
+    "topic": "fundamentals",
+    "tag": "RRB PO Mains 2024"
+  },
+  {
+    "stem": "LAN stands for _______________________",
+    "options": [
+      "Lane Area Network",
+      "Local Army Network",
+      "Local Area Network",
+      "Local Area Networking",
+      "None of these"
+    ],
+    "answerIndex": 2,
+    "explanation": "LAN stands for Local Area Network",
+    "topic": "abbreviations",
+    "tag": null
+  },
+  {
+    "stem": "What is the shortcut key to save a document in MS Word?",
+    "options": [
+      "Ctrl + P",
+      "Ctrl + S",
+      "Ctrl + A",
+      "Ctrl + Z",
+      "Ctrl + X"
+    ],
+    "answerIndex": 1,
+    "explanation": "The shortcut key Ctrl + S is used to save a document in MS Word. This command helps you quickly save any changes made to the document, ensuring that your work is not lost.",
+    "topic": "ms-office",
+    "tag": "RRB PO Mains 2024, 2023"
+  },
+  {
+    "stem": "WWW stands for _________________________.",
+    "options": [
+      "World Wide Wizard",
+      "World Wide Web",
+      "Wide World Web",
+      "World Wide Wonder",
+      "Wonder Wide Web"
+    ],
+    "answerIndex": 1,
+    "explanation": "WWW- World Wide web",
+    "topic": "abbreviations",
+    "tag": null
+  },
+  {
+    "stem": "What is the primary function of a firewall in a computer network?",
+    "options": [
+      "Monitor CPU performance",
+      "Block unauthorized access",
+      "Increase internet speed",
+      "Store data",
+      "Manage software updates"
+    ],
+    "answerIndex": 1,
+    "explanation": "A firewall is a network security system designed to block unauthorized access while permitting authorized communications.",
+    "topic": "security",
+    "tag": "RRB PO Mains 2024, 2020"
+  },
+  {
+    "stem": "1 Megabyte = 1024 _______.",
+    "options": [
+      "Bytes",
+      "Kilobytes",
+      "Gigabyte",
+      "Terrabyte",
+      "Petabyte"
+    ],
+    "answerIndex": 1,
+    "explanation": "1 Megabyte = 1024 Kilobytes.",
+    "topic": "numbers",
+    "tag": null
+  },
+  {
+    "stem": "Which of the following is a popular open-source operating system?",
+    "options": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "iOS",
+      "Splunk"
+    ],
+    "answerIndex": 2,
+    "explanation": "Linux is a widely used open-source operating system. It is freely available and can be modified and distributed by anyone.",
+    "topic": "os",
+    "tag": "RRB PO Mains 2024"
+  },
+  {
+    "stem": "The Octal number system uses a base of _______ and includes digits from _______.",
+    "options": [
+      "10, 0-9",
+      "16, 0-9 and A-F",
+      "2, 0-1",
+      "8, 0-7",
+      "8, 1-8"
+    ],
+    "answerIndex": 3,
+    "explanation": "The Octal system is Base-8 and uses digits 0, 1, 2, 3, 4, 5, 6, and 7.",
+    "topic": "numbers",
+    "tag": null
+  },
+  {
+    "stem": "In email communication, what do the terms CC and BCC stand for?",
+    "options": [
+      "Current Copy and Blind Copy",
+      "Carbon Copy and Blind Carbon Copy",
+      "Central Communication and Backup Communication",
+      "Clear Copy and Backup Carbon Copy",
+      "Contact Copy and Blind Contact Copy"
+    ],
+    "answerIndex": 1,
+    "explanation": "CC (Carbon Copy) and BCC (Blind Carbon Copy) are terms used in email communication.",
+    "topic": "internet",
+    "tag": "RRB PO Mains 2024"
+  },
+  {
+    "stem": "Junk E-mail is also called as __________.",
+    "options": [
+      "Spool",
+      "Spoof",
+      "Spam",
+      "Hack",
+      "None of these"
+    ],
+    "answerIndex": 2,
+    "explanation": "Email spam, also known as junk email, refers to unsolicited email messages, usually sent in bulk to a large list of recipients.",
+    "topic": "security",
+    "tag": null
+  },
+  {
+    "stem": "Which of the following is the shortcut key to refresh a web page?",
+    "options": [
+      "Ctrl + F6",
+      "Ctrl + R",
+      "Ctrl + F",
+      "Alt + F4",
+      "Shift + R"
+    ],
+    "answerIndex": 1,
+    "explanation": "The shortcut key Ctrl + R is used to refresh or reload a web page in most web browsers.",
+    "topic": "internet",
+    "tag": "RRB PO Mains 2024"
+  },
+  {
+    "stem": "Which of the following groups consists of only output devices?",
+    "options": [
+      "Scanner, monitor, printer",
+      "Mouse, monitor, printer",
+      "Keyboard, monitor, printer",
+      "Monitor, printer, plotter",
+      "Joystick, Plotter, Printer"
+    ],
+    "answerIndex": 3,
+    "explanation": "The correct answer is Plotter, Printer, Monitor. Plotter, Printer, Monitor are the output devices. A scanner is an input device.",
+    "topic": "hardware",
+    "tag": null
+  },
+  {
+    "stem": "From which of the following tabs in MS PowerPoint can you add a table, chart, or picture?",
+    "options": [
+      "Home",
+      "Insert",
+      "Design",
+      "View",
+      "Review"
+    ],
+    "answerIndex": 1,
+    "explanation": "The Insert tab in MS PowerPoint allows users to add various elements such as tables, charts, pictures, and other media into slides.",
+    "topic": "ms-office",
+    "tag": "RRB PO Mains 2024"
+  },
+  {
+    "stem": "The number of function keys in a keyboard is _____________-.",
+    "options": [
+      "14",
+      "12",
+      "13",
+      "11",
+      "15"
+    ],
+    "answerIndex": 1,
+    "explanation": "PC keyboards have 12 function keys, F1 through F12. Many Apple desktop computer keyboards with a number pad have 19 function keys, F1 through F19.",
+    "topic": "hardware",
+    "tag": null
+  },
+  {
+    "stem": "What is half a byte called?",
+    "options": [
+      "Nibble",
+      "Bit",
+      "Word",
+      "Kilobyte",
+      "Megabyte"
+    ],
+    "answerIndex": 0,
+    "explanation": "A Nibble is half of a byte, consisting of 4 bits. A byte is made up of 8 bits, so half of that is 4 bits, which is referred to as a nibble.",
+    "topic": "numbers",
+    "tag": "RRB PO Mains 2024"
+  },
+  {
+    "stem": "CD, DVD and Blue-ray discs are __________________.",
+    "options": [
+      "Solid state storage devices",
+      "Optical storage devices",
+      "Magnetic storage devices",
+      "Virtual Storage Devices",
+      "None of these"
+    ],
+    "answerIndex": 1,
+    "explanation": "Optical storage devices(such as CDs, DVDs, and Blu-ray discs): Optical devices use a laser to scan the surface of a spinning disc made from metal and plastic. The disc surface is divided into tracks, with each track containing many flat areas and hollows. The flat areas are known as lands and the hollows as pits.",
+    "topic": "fundamentals",
+    "tag": null
+  },
+  {
+    "stem": "What temporary storage area holds data/instructions awaiting CPU processing?",
+    "options": [
+      "Hard Disk Drive",
+      "ROM",
+      "CD-ROM",
+      "RAM (Random Access Memory)",
+      "Pen Drive"
+    ],
+    "answerIndex": 3,
+    "explanation": "RAM holds the data and instructions the CPU is about to use, and loses them when power goes off.",
+    "topic": "memory",
+    "tag": "RRB PO Mains 2025"
+  },
+  {
+    "stem": "C, C++, JAVA, BASIC, and COBOL are examples of ____ languages.",
+    "options": [
+      "Binary Language",
+      "Assembly Language",
+      "Machine Language",
+      "High-level Language",
+      "Low-Level Language"
+    ],
+    "answerIndex": 3,
+    "explanation": "C, BASIC, COBOL, and Java are examples of high-level languages.",
+    "topic": "networking",
+    "tag": null
+  },
+  {
+    "stem": "What is the full form of WAN?",
+    "options": [
+      "Wireless Area Network",
+      "Wide Area Network",
+      "Web Area Network",
+      "Wired Area Network",
+      "World Area Network"
+    ],
+    "answerIndex": 1,
+    "explanation": "WAN stands for Wide Area Network. It is a telecommunications network that extends over a large geographical area for the purpose of computer networking.",
+    "topic": "abbreviations",
+    "tag": "RRB PO Mains 2023"
+  },
+  {
+    "stem": "Which key combination in Google Chrome is used to open a new tab directly?",
+    "options": [
+      "Ctrl + N",
+      "Ctrl + T",
+      "Ctrl + J",
+      "Ctrl + W",
+      "Alt + F 4"
+    ],
+    "answerIndex": 1,
+    "explanation": "Ctrl + T opens a new tab, while Ctrl + N opens a new window.",
+    "topic": "internet",
+    "tag": null
+  },
+  {
+    "stem": "What is the full form of DBMS?",
+    "options": [
+      "Database Maintain System",
+      "Desktop Marketing System",
+      "Database Management System",
+      "Durable Management System",
+      "None of these"
+    ],
+    "answerIndex": 2,
+    "explanation": "A database management system (DBMS) is system software for creating and managing databases.",
+    "topic": "abbreviations",
+    "tag": "RRB PO Mains 2019"
+  },
+  {
+    "stem": "Which of the following Microsoft products is used to send and receive emails?",
+    "options": [
+      "Access",
+      "Power point",
+      "Outlook",
+      "Web font",
+      "Web access"
+    ],
+    "answerIndex": 2,
+    "explanation": "",
+    "topic": "banking-tech",
+    "tag": null
+  },
+  {
+    "stem": "The main webpage of a website is also known as -",
+    "options": [
+      "Contents Page",
+      "Home Page",
+      "Introduction Page",
+      "First Page",
+      "Icebreaker Page"
+    ],
+    "answerIndex": 1,
+    "explanation": "A home page is the main page or the introductory page of a website, typically serving as a table of contents for the site.",
+    "topic": "internet",
+    "tag": "RRB PO Mains 2018"
+  },
+  {
+    "stem": "Which type of malicious software demands payment from the user to restore access to their encrypted data?",
+    "options": [
+      "Spyware",
+      "Ransomware",
+      "Adware",
+      "Rootkit",
+      "Keylogger"
+    ],
+    "answerIndex": 1,
+    "explanation": "Ransomware encrypts a victim's files, with the attacker demanding a ransom to restore access.",
+    "topic": "banking-tech",
+    "tag": null
+  },
+  {
+    "stem": "What database key uniquely identifies a record within a table?",
+    "options": [
+      "Primary key",
+      "Foreign key",
+      "Secondary key",
+      "Relational key",
+      "None of these"
+    ],
+    "answerIndex": 0,
+    "explanation": "Primary key is used to uniquely identify a record within a table.",
+    "topic": "database",
+    "tag": "RRB PO Mains 2020"
+  },
+  {
+    "stem": "The capability of an Operating System to execute multiple programs simultaneously is known as:",
+    "options": [
+      "Multiprocessing",
+      "Multitasking",
+      "Multithreading",
+      "Batch Processing",
+      "Real-time Processing"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multitasking allows a single CPU to switch between tasks rapidly.",
+    "topic": "os",
+    "tag": null
+  },
+  {
+    "stem": "What is the main function of the ALU?",
+    "options": [
+      "Store data and information for future use",
+      "Monitor all computer activities",
+      "Perform arithmetic and logical operations",
+      "Control computer output, such as printing",
+      "None of the above"
+    ],
+    "answerIndex": 2,
+    "explanation": "ALU is an arithmetic-logic unit is the part of a central processing unit that carries out arithmetic and logic operations on the operands in computer instruction words.",
+    "topic": "fundamentals",
+    "tag": "RRB PO Mains 2020"
+  },
+  {
+    "stem": "Microsoft Word, Google Chrome, and Adobe Photoshop are all examples of:",
+    "options": [
+      "System Software",
+      "Utility Software",
+      "Application Software",
+      "Operating Systems",
+      "None of these"
+    ],
+    "answerIndex": 2,
+    "explanation": "Application Software allows the user to perform specific tasks (writing, browsing, editing). System software (like the OS) runs the computer.",
+    "topic": "ms-office",
+    "tag": null
+  },
+  {
+    "stem": "Which of the following software is used to create and edit a document?",
+    "options": [
+      "MS Excel",
+      "MS PowerPoint",
+      "MS Word",
+      "MS Access",
+      "Adobe Photoshop"
+    ],
+    "answerIndex": 2,
+    "explanation": "MS Word is a word processing software developed by Microsoft, primarily used for creating, editing, formatting, and printing documents.",
+    "topic": "programming",
+    "tag": "RRB PO Mains 2024"
+  },
+  {
+    "stem": "Which memory is used to store data that is frequently accessed by the CPU to improve speed?",
+    "options": [
+      "Flash Memory",
+      "Cache Memory",
+      "Secondary Memory",
+      "Auxiliary Memory",
+      "Virtual Memory"
+    ],
+    "answerIndex": 1,
+    "explanation": "Cache is a high-speed memory located between the CPU and RAM to speed up processing.",
+    "topic": "memory",
+    "tag": null
+  },
+  {
+    "stem": "Which of the following is used in first generation computer?",
+    "options": [
+      "Integrated Circuit",
+      "Vacuum Tube",
+      "Transistor",
+      "VLSI circuits",
+      "None of these"
+    ],
+    "answerIndex": 1,
+    "explanation": "First-generation computers used vacuum tubes.",
+    "topic": "history",
+    "tag": "RRB PO Mains 2019"
+  },
+  {
+    "stem": "The shortcut key for pasting selected text/picture in MS Word is ____.",
+    "options": [
+      "Ctrl + C",
+      "Ctrl + V",
+      "Ctrl + X",
+      "Ctrl + P",
+      "Ctrl + S"
+    ],
+    "answerIndex": 1,
+    "explanation": "Place your cursor where you want to paste the copied text and press Ctrl+V.",
+    "topic": "ms-office",
+    "tag": null
+  },
+  {
+    "stem": "Which statement about non-volatile memory is correct?",
+    "options": [
+      "It loses data when the power is turned off",
+      "It requires constant power to retain the information",
+      "It retains data even when the power is turned off",
+      "It is used for temporary data storage",
+      "All of these"
+    ],
+    "answerIndex": 2,
+    "explanation": "Non-volatile storage like hard disks, pen drives and SSDs keeps data with no power, unlike volatile RAM.",
+    "topic": "memory",
+    "tag": "RRB PO Mains 2024"
+  },
+  {
+    "stem": "A ___________ is the software used for viewing pages on the web.",
+    "options": [
+      "Boot Disk",
+      "Browser",
+      "Blue Ray",
+      "Bridge",
+      "Buﬀer"
+    ],
+    "answerIndex": 1,
+    "explanation": "A browser is software used for viewing pages on the web.",
+    "topic": "programming",
+    "tag": null
+  },
+  {
+    "stem": "What type of telecommunications hardware allows you to access the web?",
+    "options": [
+      "Browser",
+      "Modem",
+      "FTP protocol",
+      "IRC",
+      "None of the above"
+    ],
+    "answerIndex": 1,
+    "explanation": "A modem is a device or program that enables a computer to transmit data over, for example, telephone or cable lines.",
+    "topic": "hardware",
+    "tag": "RRB PO Mains 2022"
+  },
+  {
+    "stem": "Who is considered the \"first computer programmer\" for creating the first algorithm?",
+    "options": [
+      "Charles Babbage",
+      "Alan Turing",
+      "Ada Lovelace",
+      "Grace Hopper",
+      "John von Neumann"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ada Lovelace wrote the first algorithm intended for Babbage's Analytical Engine in the 1840s.",
+    "topic": "history",
+    "tag": null
+  },
+  {
+    "stem": "What is the meaning of MICR?",
+    "options": [
+      "Magnetic Ink Character Recognition",
+      "Magnetic Intelligence Character Recognition",
+      "Magnetic Information Cable Recognition",
+      "Magnetic Insurance Cases Recognition",
+      "None of the above"
+    ],
+    "answerIndex": 0,
+    "explanation": "The MICR (Magnetic Ink Character Recognition) is a device that can recognize human readable characters printed on documents such as cheques using a special magnetic ink.",
+    "topic": "banking-tech",
+    "tag": "RRB PO Mains 2021"
+  },
+  {
+    "stem": "Token ring, token bus, and Ethernet are examples of __________.",
+    "options": [
+      "LAN",
+      "WAN",
+      "MAN",
+      "Internet",
+      "Networking"
+    ],
+    "answerIndex": 0,
+    "explanation": "LAN types include Ethernet and token rings (Local Area Network). LANs are created using the computer networking technology known as Token Ring. IBM first made it available in 1984.",
+    "topic": "networking",
+    "tag": null
+  }
+];
+
 // RRB PO Live Quiz: one fixed start time every day (IST). Change this one
 // constant to move the live quiz. The quiz runs 15 minutes from the start.
 // Announced join time (20:30 IST): at this moment the agreement warning
@@ -86,8 +655,11 @@ const DAILY_PYQ_DURATION_MINUTES = 15;
 // 'live' between start and end, 'ended' after the end. Every player
 // shares the same end — the quiz ends for everyone at once.
 function dailyPyqWindow(date) {
-  const joinAt = new Date(`${date}T${DAILY_PYQ_JOIN_IST}:00+05:30`);
-  const startAt = new Date(`${date}T${DAILY_PYQ_START_IST}:00+05:30`);
+  // 19 Dec 2026 Confidence Booster: poll winner 11:00 AM IST is the start;
+  // the usual 2-minute warning/join phase runs 10:58-11:00.
+  const booster = date === CONFIDENCE_BOOSTER_DATE;
+  const joinAt = new Date(`${date}T${booster ? '10:58' : DAILY_PYQ_JOIN_IST}:00+05:30`);
+  const startAt = new Date(`${date}T${booster ? '11:00' : DAILY_PYQ_START_IST}:00+05:30`);
   const endAt = new Date(startAt.getTime() + DAILY_PYQ_DURATION_MINUTES * 60 * 1000);
   const now = Date.now();
   return {
@@ -238,8 +810,12 @@ function requireAdmin(userKey) {
 // Admins always pass; everyone else is blocked from the quiz until the
 // owner publishes it from the admin panel.
 async function dailyPyqPublished(store) {
+  // 19 Dec Confidence Booster starts as a fresh DRAFT: only Pawan pressing
+  // Publish in the admin panel (which sets this key) makes it live.
+  if (istDate(new Date()) === CONFIDENCE_BOOSTER_DATE) {
+    return (await store.getSetting('confidenceBoosterPublished2026-12-19')) === 'true';
+  }
   // Published unless an admin explicitly unpublished (setting 'false').
-  // Pawan scheduled today's live quiz for 20:30 IST on 12 Dec 2026.
   return (await store.getSetting('dailyPyqPublished')) !== 'false';
 }
 async function requireDailyPyqPublished(ctx) {
@@ -769,12 +1345,15 @@ const actions = {
     }
     const ordered = seededShuffle(
       [...PYQ.questions].sort((a, b) => a.id - b.id), 20261212);
-    const slice = ordered.slice(day * 40, day * 40 + 40).map((q) => {
-      const spareId = DAILY_PYQ_SWAPS.get(q.id);
-      return spareId === undefined ? q : (PYQ.questions.find((s) => s.id === spareId) || q);
-    });
+    const slice = date === CONFIDENCE_BOOSTER_DATE
+      ? CONFIDENCE_BOOSTER_QUESTIONS
+      : ordered.slice(day * 40, day * 40 + 40).map((q) => {
+        const spareId = DAILY_PYQ_SWAPS.get(q.id);
+        return spareId === undefined ? q : (PYQ.questions.find((s) => s.id === spareId) || q);
+      });
     return {
       date, day: day + 1,
+      title: date === CONFIDENCE_BOOSTER_DATE ? 'Confidence Booster Quiz' : 'RRB PO Computer Awareness',
       joinAt: window.joinAt.toISOString(),
       startAt: window.startAt.toISOString(),
       endAt: window.endAt.toISOString(),
@@ -1055,6 +1634,7 @@ const actions = {
     requireAdmin(ctx.userKey);
     if (typeof args.published !== 'boolean') bad('Invalid published.');
     await ctx.store.setSetting('dailyPyqPublished', args.published ? 'true' : 'false');
+    await ctx.store.setSetting('confidenceBoosterPublished2026-12-19', args.published ? 'true' : 'false');
     return { published: args.published };
   },
 
