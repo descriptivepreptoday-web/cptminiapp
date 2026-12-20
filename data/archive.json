@@ -5848,6 +5848,274 @@
         "topic": "emerging",
         "time": "21:00"
       }
+    ],
+    "2026-12-20": [
+      {
+        "stem": "Which HyperText Markup Language (HTML) tags provide information about a webpage to search engines and help them index the page?",
+        "options": [
+          "Meta Tags",
+          "Body Tags",
+          "Anchor Tags",
+          "Div Tags"
+        ],
+        "answerIndex": 0,
+        "explanation": "Meta tags sit in the head section and give search engines information about the page, such as its description and indexing instructions.",
+        "optionExplanations": [
+          "Placed in the head section, they give search engines information about the page, like its description and indexing instructions.",
+          "The body tag holds the visible content of the webpage, such as text, images and links.",
+          "Anchor tags create hyperlinks that take the user from one page or section to another.",
+          "Div tags divide a webpage into sections or containers so the layout can be styled and arranged."
+        ],
+        "topic": "internet",
+        "time": "08:00"
+      },
+      {
+        "stem": "What are the concentric circles on a hard disk called?",
+        "options": [
+          "Sectors",
+          "Clusters",
+          "Blocks",
+          "Tracks"
+        ],
+        "answerIndex": 3,
+        "explanation": "The concentric circles on a hard disk platter are tracks. Each track is divided into sectors, and groups of sectors form clusters.",
+        "optionExplanations": [
+          "A sector is a small section of a track. It is the smallest physical storage unit on a hard disk.",
+          "A cluster is a group of one or more sectors. The file system allocates space to files in clusters.",
+          "A block is a fixed-size chunk of data read or written at one time. It is not the name of the circles.",
+          "Tracks are the thin concentric circles on a hard disk platter where data is stored."
+        ],
+        "topic": "memory",
+        "time": "09:00"
+      },
+      {
+        "stem": "_____________ are communication processors that link various networks by translating one set of protocols into another.",
+        "options": [
+          "Router",
+          "Bridge",
+          "Gateway",
+          "Network"
+        ],
+        "answerIndex": 2,
+        "explanation": "A gateway links networks that use different protocols and translates data between them so they can communicate.",
+        "optionExplanations": [
+          "A router forwards data packets between networks and chooses the best path. It does not mainly translate between different protocol sets.",
+          "A bridge connects two segments of the same network at the data link layer. It forwards frames using MAC (Media Access Control) addresses.",
+          "A gateway links networks that use different protocols. It translates data from one protocol into another so both networks can communicate.",
+          "A network is the connected system of computers and devices itself. It is not the processor that translates protocols between networks."
+        ],
+        "topic": "networking",
+        "time": "10:00"
+      },
+      {
+        "stem": "In an online meeting, which feature keeps the presenter's video in focus for viewers?",
+        "options": [
+          "Mute All",
+          "Spotlight / Pin Video",
+          "Raise Hand",
+          "Screen Share"
+        ],
+        "answerIndex": 1,
+        "explanation": "Spotlight makes the presenter the main speaker for everyone; Pin keeps that video in focus on your own screen.",
+        "optionExplanations": [
+          "Silences everyone's microphone at once. It controls audio, not which video stays in focus.",
+          "Spotlight makes the presenter the main speaker for everyone; Pin keeps that video in focus on your own screen.",
+          "Signals that a participant wants to speak. It does not fix anyone's video on screen.",
+          "Shows your screen, window or slides to others. It shares content, not the presenter's video focus."
+        ],
+        "topic": "internet",
+        "time": "11:00"
+      },
+      {
+        "stem": "Who is known as the father of the Internet?",
+        "options": [
+          "Tim Berners-Lee",
+          "Vint Cerf",
+          "Bill Gates",
+          "Steve Jobs"
+        ],
+        "answerIndex": 1,
+        "explanation": "Vint Cerf co-designed TCP/IP (Transmission Control Protocol/Internet Protocol), the foundation of the Internet, with Bob Kahn.",
+        "optionExplanations": [
+          "Invented the World Wide Web (WWW) in 1989. The Web runs on the Internet, but he is not called its father.",
+          "He co-designed TCP/IP (Transmission Control Protocol/Internet Protocol) with Bob Kahn, the foundation of the Internet.",
+          "Co-founded Microsoft and helped popularise personal computers. He did not create the Internet.",
+          "Co-founded Apple and led products like the iPhone. He did not create the Internet."
+        ],
+        "topic": "history",
+        "time": "12:00"
+      },
+      {
+        "stem": "Personnel who design, program, operate and maintain computer equipment are collectively called ________.",
+        "options": [
+          "Programmer",
+          "System Analyst",
+          "Peopleware",
+          "Console Operator"
+        ],
+        "answerIndex": 2,
+        "explanation": "Peopleware is the human part of a computer system — the people who design, program, operate and maintain it, alongside hardware and software.",
+        "optionExplanations": [
+          "A programmer only writes computer programs. The question asks for all the people together, not one job role.",
+          "A system analyst studies needs and designs systems. Again, this is only one specific role.",
+          "Peopleware is the human part of a computer system: everyone who designs, programs, operates and maintains it, alongside hardware and software.",
+          "A console operator runs and monitors a system from its console. This is also just one specific role."
+        ],
+        "topic": "fundamentals",
+        "time": "13:00"
+      },
+      {
+        "stem": "What is a macro in Microsoft Excel (MS Excel)?",
+        "options": [
+          "A built-in formula to perform calculations",
+          "A shortcut for creating charts",
+          "A feature to automate repetitive tasks",
+          "A formatting tool for adjusting cell size"
+        ],
+        "answerIndex": 2,
+        "explanation": "A macro records a set of steps once and replays them automatically, so repetitive tasks in Excel are done in one click.",
+        "optionExplanations": [
+          "That describes a function like SUM or AVERAGE. A macro is not a single formula.",
+          "Charts are inserted from the Insert tab. A macro is not a chart shortcut.",
+          "A macro records a set of steps once and replays them automatically, so repeated work in Excel is done in one click.",
+          "Cell size is changed with row height and column width options, not with a macro."
+        ],
+        "topic": "ms-office",
+        "time": "14:00"
+      },
+      {
+        "stem": "A firewall in a computer network is mainly used to ______.",
+        "options": [
+          "Monitor Central Processing Unit (CPU) performance",
+          "Block unauthorized access",
+          "Increase internet speed",
+          "Store data"
+        ],
+        "answerIndex": 1,
+        "explanation": "",
+        "optionExplanations": [
+          "This is done by system-monitoring tools, not by a firewall.",
+          "A firewall filters incoming and outgoing traffic using security rules and blocks unauthorized access.",
+          "A firewall protects the network; it does not increase internet speed.",
+          "Data is stored on storage devices such as a hard disk or Solid State Drive (SSD), not by a firewall."
+        ],
+        "topic": "security",
+        "time": "15:00"
+      },
+      {
+        "stem": "A handwritten signature can be converted into an image using which of the following devices?",
+        "options": [
+          "Barcode Scanner",
+          "Graphic Tablet",
+          "Joystick",
+          "Optical Mouse"
+        ],
+        "answerIndex": 1,
+        "explanation": "A graphic tablet (digitizer) captures pen strokes on its surface, so a handwritten signature signed on it becomes a digital image.",
+        "optionExplanations": [
+          "It reads the black-and-white bars of a barcode, mainly on product packaging. It does not capture handwriting.",
+          "Also called a digitizer. It captures pen strokes on its surface, so a signature signed on it becomes a digital image.",
+          "A lever-type pointing device, mostly used in games and flight simulators to control movement on screen.",
+          "It tracks movement using light (LED or laser) to move the cursor. It cannot capture a signature as an image."
+        ],
+        "topic": "hardware",
+        "time": "16:00"
+      },
+      {
+        "stem": "C, C++, Java, BASIC and COBOL are examples of ____ languages.",
+        "options": [
+          "Binary Language",
+          "Assembly Language",
+          "Machine Language",
+          "High-level Language"
+        ],
+        "answerIndex": 3,
+        "explanation": "These are high-level languages: English-like and machine-independent. A compiler or interpreter converts them into machine code.",
+        "optionExplanations": [
+          "It uses only 0s and 1s. Programs are not normally written directly in binary.",
+          "A low-level language using short codes called mnemonics, converted by an assembler.",
+          "The binary instructions the Central Processing Unit (CPU) executes directly; high-level code is converted into it.",
+          "C, C++, Java, BASIC (Beginner's All-purpose Symbolic Instruction Code) and COBOL (Common Business-Oriented Language) are English-like and machine-independent."
+        ],
+        "topic": "programming",
+        "time": "17:00"
+      },
+      {
+        "stem": "Which of the following is a popular open-source Operating System (OS)?",
+        "options": [
+          "Windows",
+          "macOS",
+          "Linux",
+          "iOS"
+        ],
+        "answerIndex": 2,
+        "explanation": "Linux is open-source: its source code is freely available to view, modify and share. Windows, macOS and iOS are proprietary systems.",
+        "optionExplanations": [
+          "Microsoft's proprietary Operating System (OS) for personal computers; its source code is not open.",
+          "Apple's proprietary Operating System (OS) for Mac computers; it is not open-source.",
+          "A popular open-source Operating System (OS). Its source code is freely available to view, modify and share.",
+          "Apple's proprietary mobile Operating System (OS) for iPhones; it is not open-source."
+        ],
+        "topic": "os",
+        "time": "18:00"
+      },
+      {
+        "stem": "What is the difference between IMAP (Internet Message Access Protocol) and POP3 (Post Office Protocol version 3) in email?",
+        "options": [
+          "IMAP deletes emails after downloading, while POP3 keeps them on the server",
+          "IMAP allows syncing across multiple devices, while POP3 downloads emails to one device",
+          "IMAP is used for sending emails, while POP3 is used for receiving emails",
+          "IMAP encrypts emails, while POP3 does not"
+        ],
+        "answerIndex": 1,
+        "explanation": "IMAP keeps mail on the server and syncs it across devices. POP3 downloads mail to one device, usually removing it from the server.",
+        "optionExplanations": [
+          "This is reversed. POP3 normally removes mail from the server after downloading; IMAP keeps it on the server.",
+          "IMAP (Internet Message Access Protocol) keeps mail on the server and syncs it everywhere. POP3 (Post Office Protocol version 3) downloads mail to a single device.",
+          "Both IMAP and POP3 only receive mail. Sending email is done by SMTP (Simple Mail Transfer Protocol).",
+          "IMAP does not encrypt the mail itself. Encryption is a separate security feature, not the IMAP–POP3 difference."
+        ],
+        "topic": "internet",
+        "time": "19:00"
+      },
+      {
+        "stem": "Which of the following is the correct full form of ATX?",
+        "options": [
+          "Advanced Technology eXtended",
+          "Automatic Technology Expansion",
+          "Advanced Transfer Extension",
+          "Accelerated Technology X-factor"
+        ],
+        "answerIndex": 0,
+        "explanation": "ATX stands for Advanced Technology eXtended. It is Intel's motherboard and power supply form factor standard.",
+        "optionExplanations": [
+          "ATX is Intel's motherboard and power supply form factor standard, introduced in 1995.",
+          "Not a real term. ATX starts with Advanced, not Automatic.",
+          "Wrong words. The T stands for Technology, not Transfer.",
+          "Made-up phrase. The X comes from eXtended, not X-factor."
+        ],
+        "topic": "abbreviations",
+        "time": "20:00"
+      },
+      {
+        "stem": "Which of the following number systems does a computer use to store data and perform calculations?",
+        "options": [
+          "Decimal",
+          "Hexadecimal",
+          "Octal",
+          "Binary"
+        ],
+        "answerIndex": 3,
+        "explanation": "Computers store and process data in Binary (base-2), using only 0 and 1, matching the ON/OFF states of electronic circuits.",
+        "optionExplanations": [
+          "Base-10 system (0–9) used by humans in daily counting, not by computer hardware directly.",
+          "Base-16 system (0–9, A–F) used as a short way to write binary values, not for internal storage.",
+          "Base-8 system (0–7), another shorthand for binary, but the computer itself works in binary.",
+          "Base-2 system using only 0 and 1. Computers store and process all data in binary, matching ON/OFF circuit states."
+        ],
+        "topic": "numbers",
+        "time": "21:00"
+      }
     ]
   }
 }
