@@ -6116,6 +6116,274 @@
         "topic": "numbers",
         "time": "21:00"
       }
+    ],
+    "2026-12-21": [
+      {
+        "stem": "Li-Fi (Light Fidelity) is a wireless technology that transmits data using:",
+        "options": [
+          "Radio Waves",
+          "Visible Light Communication (VLC)",
+          "Sound Waves",
+          "Magnetic Fields"
+        ],
+        "answerIndex": 1,
+        "explanation": "Li-Fi (Light Fidelity) uses Visible Light Communication (VLC): data is sent by rapidly varying LED (Light Emitting Diode) light, too fast for the eye to notice.",
+        "optionExplanations": [
+          "Radio waves are used by Wi-Fi and mobile networks to send data. Li-Fi does not use radio waves.",
+          "Li-Fi (Light Fidelity) sends data through visible light. The LED (Light Emitting Diode) light changes very fast, too fast for our eyes to notice.",
+          "Sound waves carry sound through air, like in speakers and sonar. They are not used by Li-Fi to send data.",
+          "Magnetic fields are used in devices like motors and compasses. Li-Fi sends data using light, not magnetic fields."
+        ],
+        "topic": "emerging",
+        "time": "08:00"
+      },
+      {
+        "stem": "An _______________ is a specific procedure for solving a well-defined computational problem.",
+        "options": [
+          "Interpreter",
+          "Assembler",
+          "Algorithm",
+          "Compiler"
+        ],
+        "answerIndex": 2,
+        "explanation": "An algorithm is a finite, step-by-step procedure for solving a problem. A compiler, interpreter and assembler only translate program code.",
+        "optionExplanations": [
+          "An interpreter translates and runs program code line by line. It is a translator, not a problem-solving procedure.",
+          "An assembler converts assembly language code into machine code. It does not define the steps to solve a problem.",
+          "An algorithm is a finite, step-by-step procedure for solving a well-defined problem, like a recipe with clear steps.",
+          "A compiler translates the whole high-level program into machine code at once. It is a translator, not the procedure itself."
+        ],
+        "topic": "programming",
+        "time": "09:00"
+      },
+      {
+        "stem": "Which type of malware is designed to collect information about a user without their knowledge?",
+        "options": [
+          "Virus",
+          "Worm",
+          "Spyware",
+          "Ransomware"
+        ],
+        "answerIndex": 2,
+        "explanation": "Spyware (spying software) secretly collects information about a user, such as browsing activity and passwords, without the user's knowledge.",
+        "optionExplanations": [
+          "A virus attaches itself to a host file or program and spreads when that file is run. Its main job is infection, not spying.",
+          "A worm self-replicates and spreads across networks on its own, without a host program. It focuses on spreading, not collecting data.",
+          "Spyware secretly collects information about a user, like browsing activity and passwords, without the user's knowledge.",
+          "Ransomware encrypts your files or locks your system and demands money (ransom) to unlock them. It extorts, rather than spies."
+        ],
+        "topic": "security",
+        "time": "10:00"
+      },
+      {
+        "stem": "A ____________ is a temporary storage area for data that the user wants to copy from one area or application to another.",
+        "options": [
+          "Channel",
+          "Cache",
+          "Client",
+          "Clipboard"
+        ],
+        "answerIndex": 3,
+        "explanation": "The clipboard is a temporary buffer provided by the operating system (OS) to hold cut or copied data until it is pasted elsewhere.",
+        "optionExplanations": [
+          "A channel is a path or medium through which data travels between devices. It carries data, it does not store copied data.",
+          "Cache is fast memory that stores frequently used data so the processor can access it quickly. It is not for copy-paste.",
+          "A client is a computer or program that requests services from a server. It is a user of services, not a storage area.",
+          "The clipboard is a temporary buffer provided by the operating system (OS). Cut or copied data stays here until you paste it."
+        ],
+        "topic": "os",
+        "time": "11:00"
+      },
+      {
+        "stem": "What is Artificial Intelligence (AI)?",
+        "options": [
+          "A machine that cleans like a human",
+          "Making a machine intelligent",
+          "A software for graphic design",
+          "A tool for data entry"
+        ],
+        "answerIndex": 1,
+        "explanation": "Artificial Intelligence (AI) means making a machine intelligent, so it can learn, reason and solve problems like a human.",
+        "optionExplanations": [
+          "This describes only one possible use of a smart machine. Cleaning is a task, not the meaning of Artificial Intelligence (AI).",
+          "Artificial Intelligence (AI) makes a machine intelligent. It can learn, reason, understand language and solve problems.",
+          "Graphic design software is used to create and edit images. It may use AI features, but it is not AI itself.",
+          "A data entry tool only helps type or record data. AI is much wider — it can learn from data and take decisions."
+        ],
+        "topic": "emerging",
+        "time": "12:00"
+      },
+      {
+        "stem": "Which organisation developed the SAGA-220 (Supercomputer for Aerospace with GPU (Graphics Processing Unit) Architecture-220 TeraFLOPS) supercomputer in 2011?",
+        "options": [
+          "DRDO (Defence Research and Development Organisation)",
+          "NASA (National Aeronautics and Space Administration)",
+          "BARC (Bhabha Atomic Research Centre)",
+          "ISRO (Indian Space Research Organisation)"
+        ],
+        "answerIndex": 3,
+        "explanation": "ISRO built SAGA-220 at the Vikram Sarabhai Space Centre, Thiruvananthapuram. It was unveiled on 2 May 2011 with 220 TeraFLOPS peak performance.",
+        "optionExplanations": [
+          "India's defence research agency. It did not build SAGA-220.",
+          "The space agency of the United States of America. It did not build SAGA-220.",
+          "India's nuclear research centre. It did not build SAGA-220.",
+          "✅ Correct Answer. ISRO built SAGA-220 at the Vikram Sarabhai Space Centre, Thiruvananthapuram, and unveiled it on 2 May 2011."
+        ],
+        "topic": "history",
+        "time": "13:00"
+      },
+      {
+        "stem": "In Structured Query Language (SQL), when we specify more than one value in the WHERE clause, we use the ______ condition.",
+        "options": [
+          "IN",
+          "LIKE",
+          "ISNULL",
+          "BETWEEN ... AND"
+        ],
+        "answerIndex": 0,
+        "explanation": "",
+        "optionExplanations": [
+          "Checks if a value matches any one value in a list, e.g. WHERE city IN ('Delhi', 'Mumbai').",
+          "Matches a text pattern using wildcards such as % and _.",
+          "Checks whether a value is NULL (empty / missing), not a list of values.",
+          "Checks if a value lies within a range, including both end values."
+        ],
+        "topic": "database",
+        "time": "14:00"
+      },
+      {
+        "stem": "Which of the following ports is commonly used to connect an internal hard disk drive (HDD) to a motherboard?",
+        "options": [
+          "USB",
+          "HDMI",
+          "SATA",
+          "Ethernet"
+        ],
+        "answerIndex": 2,
+        "explanation": "SATA (Serial Advanced Technology Attachment) is the standard interface used to connect an internal hard disk drive (HDD) to the motherboard.",
+        "optionExplanations": [
+          "USB connects external devices like pen drives, keyboards and printers. It is not the standard port for an internal hard disk drive.",
+          "HDMI carries audio and video signals to a monitor or TV. It does not connect a hard disk drive to the motherboard.",
+          "SATA is the standard interface for connecting an internal hard disk drive (HDD) or solid-state drive (SSD) to the motherboard.",
+          "Ethernet connects a computer to a wired network for internet and local networking. It is not used to connect an internal drive."
+        ],
+        "topic": "hardware",
+        "time": "15:00"
+      },
+      {
+        "stem": "Which shortcut key is used to add a new slide in Microsoft PowerPoint?",
+        "options": [
+          "Ctrl + N",
+          "Ctrl + M",
+          "Ctrl + S",
+          "Ctrl + P"
+        ],
+        "answerIndex": 1,
+        "explanation": "In Microsoft PowerPoint, Ctrl + M adds a new slide after the selected slide. Ctrl + N creates a new presentation.",
+        "optionExplanations": [
+          "Ctrl + N creates a new, blank PowerPoint presentation. It does not add a slide to the open presentation.",
+          "In Microsoft PowerPoint, Ctrl + M adds a new slide after the currently selected slide.",
+          "Ctrl + S saves the current presentation.",
+          "Ctrl + P opens the Print options for the presentation."
+        ],
+        "topic": "ms-office",
+        "time": "16:00"
+      },
+      {
+        "stem": "The smallest unit in an image on a computer screen is called ______.",
+        "options": [
+          "Unit",
+          "Pixel",
+          "Array",
+          "Resolution"
+        ],
+        "answerIndex": 1,
+        "explanation": "A pixel (picture element) is the smallest unit of an image on a screen. Many pixels together form the complete picture.",
+        "optionExplanations": [
+          "A general word for a single amount or part. It is not the name of the smallest image element.",
+          "✅ Correct Answer. A pixel (picture element) is the smallest unit of an image on a screen. Many pixels together form the complete picture.",
+          "An ordered arrangement of items, such as data in rows and columns. It is not the smallest image unit.",
+          "The sharpness of an image, measured by the number of pixels. It is not itself the smallest unit."
+        ],
+        "topic": "fundamentals",
+        "time": "17:00"
+      },
+      {
+        "stem": "Which feature automatically fills in information on web pages?",
+        "options": [
+          "Autofill",
+          "Cache",
+          "Cookies",
+          "Bookmark"
+        ],
+        "answerIndex": 0,
+        "explanation": "Autofill fills saved details like name, address and passwords into web forms automatically. Cache, cookies and bookmarks do not fill form fields.",
+        "optionExplanations": [
+          "Autofill automatically fills saved details, such as your name, address and passwords, into online forms on web pages.",
+          "Cache stores copies of webpage files, such as images and scripts, so pages load faster on your next visit.",
+          "Cookies are small files a website stores in your browser to remember preferences, login status or cart items.",
+          "A bookmark is a saved shortcut to a webpage, kept for quick access later. It does not fill in any information."
+        ],
+        "topic": "internet",
+        "time": "18:00"
+      },
+      {
+        "stem": "Arrange the following page sizes in ascending order (smallest to largest): A4, A5, Legal.",
+        "options": [
+          "Legal < A4 < A5",
+          "A4 < A5 < Legal",
+          "A5 < Legal < A4",
+          "A5 < A4 < Legal"
+        ],
+        "answerIndex": 3,
+        "explanation": "A5 (148x210 mm) is half of A4 (210x297 mm), and Legal (216x356 mm) is the largest. So the ascending order is A5, then A4, then Legal.",
+        "optionExplanations": [
+          "This is the reverse order. Legal is the largest of the three and A5 is the smallest, so this cannot be ascending order.",
+          "A5 is exactly half the size of an A4 sheet, so A5 must come before A4, not after it.",
+          "A5 is correctly first, but Legal (216 × 356 mm) is larger than A4 (210 × 297 mm), so Legal must come last.",
+          "A5 is 148 × 210 mm, A4 is 210 × 297 mm and Legal is 216 × 356 mm. So the smallest-to-largest order is A5, then A4, then Legal."
+        ],
+        "topic": "fundamentals",
+        "time": "19:00"
+      },
+      {
+        "stem": "What is the full form of SIM?",
+        "options": [
+          "Subscriber Idol Mechanism",
+          "Semi Idol Module",
+          "Substitute Identity Module",
+          "Subscriber Identity Module"
+        ],
+        "answerIndex": 3,
+        "explanation": "SIM stands for Subscriber Identity Module. It is the smart card that stores the subscriber's identity and helps the mobile network authenticate the user.",
+        "optionExplanations": [
+          "Only the first word is right. The 'I' in SIM stands for Identity, not Idol, and the 'M' stands for Module, not Mechanism.",
+          "Only the last word is right. The 'S' stands for Subscriber, not Semi, and the 'I' stands for Identity, not Idol.",
+          "The last two words are right, but the 'S' stands for Subscriber — the person using the mobile connection — not Substitute.",
+          "SIM stands for Subscriber Identity Module. It is the smart card in a phone that stores the subscriber's identity and helps the mobile network authenticate the user."
+        ],
+        "topic": "abbreviations",
+        "time": "20:00"
+      },
+      {
+        "stem": "Which of the following is NOT a type of database?",
+        "options": [
+          "Hierarchical",
+          "Network",
+          "Relational",
+          "Private"
+        ],
+        "answerIndex": 3,
+        "explanation": "Hierarchical, Network and Relational are standard database types. Private is not a standard type of database.",
+        "optionExplanations": [
+          "A real database type. Data is stored in a tree-like parent-child structure.",
+          "A real database type. Records are linked in a web-like structure, so a child can have many parents.",
+          "A real database type. Data is stored in tables of rows and columns linked by keys.",
+          "Private is not a standard type of database. It only describes restricted access, not how data is organised."
+        ],
+        "topic": "database",
+        "time": "21:00"
+      }
     ]
   }
 }
