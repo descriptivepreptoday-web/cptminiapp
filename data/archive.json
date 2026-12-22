@@ -6384,6 +6384,274 @@
         "topic": "database",
         "time": "21:00"
       }
+    ],
+    "2026-12-22": [
+      {
+        "stem": "Which among the following contains temporary data such as function parameters, return address and local variables?",
+        "options": [
+          "Heap",
+          "Stack",
+          "Data",
+          "Text"
+        ],
+        "answerIndex": 1,
+        "explanation": "The stack holds temporary function data: parameters, return address and local variables. It is removed when the function ends.",
+        "optionExplanations": [
+          "Used for data created dynamically at runtime, which can stay in memory until it is freed.",
+          "The stack stores temporary data for a function call — its parameters, return address and local variables.",
+          "The data segment stores global and static variables of a program, not temporary function data.",
+          "The text segment stores the program's executable instructions (code), not its temporary data."
+        ],
+        "topic": "programming",
+        "time": "08:00"
+      },
+      {
+        "stem": "Which of the following best defines a dynamic website?",
+        "options": [
+          "Shows the same content to every visitor",
+          "Changes content based on user interaction, database, or server-side scripts",
+          "Cannot connect to a database",
+          "Never changes after it is published"
+        ],
+        "answerIndex": 1,
+        "explanation": "A dynamic website builds pages on request. Its content can change with user interaction, database data and server-side scripts, unlike a static website.",
+        "optionExplanations": [
+          "This describes a static website. Its pages are fixed files, so every visitor sees exactly the same content.",
+          "A dynamic website builds its pages when they are requested. So the content can change for each user, like a banking dashboard or a result portal.",
+          "Wrong. A dynamic website usually connects to a database to fetch user data, products, marks or orders.",
+          "This is also a static website. A dynamic website keeps updating as the database or user input changes."
+        ],
+        "topic": "internet",
+        "time": "09:00"
+      },
+      {
+        "stem": "What is the full form of BPS?",
+        "options": [
+          "Binary Purpose System",
+          "Bits Per Second",
+          "Beginners Purpose System",
+          "Bits Per System"
+        ],
+        "answerIndex": 1,
+        "explanation": "BPS means Bits Per Second. It measures data transmission speed — how many bits are sent or received in one second.",
+        "optionExplanations": [
+          "Not a standard term. Binary relates to 0 and 1, but this is not the full form of BPS.",
+          "BPS measures data transmission speed — the number of bits sent or received in one second.",
+          "Not a standard term in computers. It is only a distractor option.",
+          "Wrong expansion. Speed is measured per second, not per system."
+        ],
+        "topic": "abbreviations",
+        "time": "10:00"
+      },
+      {
+        "stem": "Integrated Circuit (IC) chips used in computers are made with ____.",
+        "options": [
+          "Silicon",
+          "Copper",
+          "Aluminium",
+          "Gold"
+        ],
+        "answerIndex": 0,
+        "explanation": "IC (Integrated Circuit) chips are made from silicon, a semiconductor material on which tiny transistors and circuits are fabricated.",
+        "optionExplanations": [
+          "Integrated Circuit (IC) chips are fabricated on silicon, a semiconductor material that can carry tiny transistors and circuits.",
+          "Copper is a good conductor used in wires and chip interconnects, but the chip itself is not made of copper.",
+          "Aluminium is a light metal used in casings and some wiring, not as the base material of IC chips.",
+          "Gold is used in small amounts for connectors and bonding wires because it resists corrosion, but it is not the chip material."
+        ],
+        "topic": "hardware",
+        "time": "11:00"
+      },
+      {
+        "stem": "Which of the following is the oldest packet-switching protocol for Wide Area Network (WAN) use, optimized for dial-up connections over noisy telephone lines?",
+        "options": [
+          "Cat-5",
+          "Cat-6",
+          "X.25",
+          "Ethernet"
+        ],
+        "answerIndex": 2,
+        "explanation": "X.25 is the oldest packet-switching protocol for WAN (Wide Area Network) use, built with strong error correction for noisy telephone lines.",
+        "optionExplanations": [
+          "Cat-5 (Category 5) is a twisted-pair cable type used for Ethernet wiring. It is a cable, not a packet-switching protocol.",
+          "Cat-6 (Category 6) is a faster twisted-pair cable for Ethernet networks. Like Cat-5, it is a cable standard, not a WAN protocol.",
+          "X.25 is the oldest packet-switching protocol for Wide Area Network (WAN) use, designed with heavy error correction for noisy telephone lines.",
+          "Ethernet is a Local Area Network (LAN) technology for wired connections within a building. It is not the old WAN packet-switching protocol."
+        ],
+        "topic": "networking",
+        "time": "12:00"
+      },
+      {
+        "stem": "IBM 7090 was developed in the _____________ generation of computers.",
+        "options": [
+          "First",
+          "Second",
+          "Third",
+          "Fourth"
+        ],
+        "answerIndex": 1,
+        "explanation": "IBM 7090 was a second-generation, transistorized mainframe (1959), replacing the vacuum-tube IBM 709.",
+        "optionExplanations": [
+          "First-generation computers used vacuum tubes, like ENIAC and the IBM 709. The IBM 7090 came after this era.",
+          "IBM 7090 (1959) was a second-generation mainframe built with transistors, replacing the vacuum-tube IBM 709.",
+          "Third-generation computers used Integrated Circuits (ICs), like the IBM System/360 series. IBM 7090 used transistors, not ICs.",
+          "Fourth-generation computers used microprocessors, like the Intel 4004 (1971). This came much later than the IBM 7090."
+        ],
+        "topic": "history",
+        "time": "13:00"
+      },
+      {
+        "stem": "Which of the following is not an antivirus software?",
+        "options": [
+          "McAfee",
+          "Norton",
+          "CodeRed",
+          "Kaspersky"
+        ],
+        "answerIndex": 2,
+        "explanation": "CodeRed is not antivirus software. It was a computer worm that attacked Microsoft Internet Information Services (IIS) web servers in 2001.",
+        "optionExplanations": [
+          "McAfee is antivirus and security software. It protects computers from viruses and other malware.",
+          "Norton is antivirus and security software. It detects and removes viruses, malware and other threats.",
+          "CodeRed is not antivirus software. It was a computer worm that attacked Microsoft Internet Information Services (IIS) web servers in 2001.",
+          "Kaspersky is antivirus and security software. It protects systems from viruses, worms and other malware."
+        ],
+        "topic": "security",
+        "time": "14:00"
+      },
+      {
+        "stem": "In Microsoft Excel (MS Excel), what does the MOD function return?",
+        "options": [
+          "Returns the remainder",
+          "Returns the quotient",
+          "Returns the square root",
+          "Returns the absolute value"
+        ],
+        "answerIndex": 0,
+        "explanation": "MOD(number, divisor) returns the remainder left after division. Example: =MOD(10,3) gives 1, because 3 goes into 10 three times with 1 left over.",
+        "optionExplanations": [
+          "The MOD function in Microsoft Excel (MS Excel) gives the remainder left after division. Example: =MOD(10,3) gives 1.",
+          "That is the work of the QUOTIENT function, which gives only the whole-number part of a division.",
+          "That is the work of the SQRT function. Example: =SQRT(25) gives 5.",
+          "That is the work of the ABS function, which removes the negative sign. Example: =ABS(-7) gives 7."
+        ],
+        "topic": "ms-office",
+        "time": "15:00"
+      },
+      {
+        "stem": "In MS-DOS (Microsoft Disk Operating System), the command ______ displays a directory along with all its subdirectories.",
+        "options": [
+          "DIR/All",
+          "DIR/AN",
+          "DIR/DS",
+          "DIR/S"
+        ],
+        "answerIndex": 3,
+        "explanation": "DIR lists files and subdirectories. The /S switch makes it list the specified directory and all its subdirectories too.",
+        "optionExplanations": [
+          "“All” is not the MS-DOS switch used to include subdirectories in a DIR listing.",
+          "This is not the switch combination that makes DIR search through all subdirectories.",
+          "This is not the standard form asked here; the subdirectory switch is written as /S.",
+          "DIR lists files and subdirectories. Adding the /S switch also lists every subdirectory inside it."
+        ],
+        "topic": "os",
+        "time": "16:00"
+      },
+      {
+        "stem": "The unit of the timer watch fitted into the microprocessor is measured in?",
+        "options": [
+          "Volts",
+          "Amperes",
+          "Hertz",
+          "Ohms"
+        ],
+        "answerIndex": 2,
+        "explanation": "Hertz (Hz) measures clock frequency, that is, cycles per second. A microprocessor's internal clock speed is given in megahertz (MHz) or gigahertz (GHz).",
+        "optionExplanations": [
+          "Volt is the unit of electric potential (voltage), not of clock frequency.",
+          "Ampere is the unit of electric current, not of the microprocessor's timer.",
+          "Hertz (Hz) measures frequency, that is, cycles per second. The microprocessor's internal clock speed is given in megahertz (MHz) or gigahertz (GHz).",
+          "Ohm is the unit of electrical resistance, not of clock speed."
+        ],
+        "topic": "hardware",
+        "time": "17:00"
+      },
+      {
+        "stem": "Which of the following is a simple protocol that can be used to communicate between web forms and your program?",
+        "options": [
+          "GUI",
+          "CGI",
+          "Telnet",
+          "Instant messaging"
+        ],
+        "answerIndex": 1,
+        "explanation": "CGI (Common Gateway Interface) lets a web server run an external program or script to process web-form data and return the result to the browser.",
+        "optionExplanations": [
+          "GUI (Graphical User Interface) is the visual interface of windows, icons and buttons through which a user interacts with a computer.",
+          "CGI (Common Gateway Interface) is a standard protocol that lets a web server run an external program or script. It is commonly used to process data submitted through web forms.",
+          "Telnet is a network protocol used to log in to and operate a remote computer through a text-based terminal session.",
+          "Instant messaging is real-time text communication between people over the Internet, such as chat messages. It does not process web-form data."
+        ],
+        "topic": "internet",
+        "time": "18:00"
+      },
+      {
+        "stem": "Convert the binary number (101010)₂ to its decimal equivalent.",
+        "options": [
+          "32",
+          "22",
+          "42",
+          "24"
+        ],
+        "answerIndex": 2,
+        "explanation": "Binary place values are 32, 16, 8, 4, 2, 1. In 101010, the 1s sit on 32, 8 and 2, so 32 + 8 + 2 = 42.",
+        "optionExplanations": [
+          "This counts only the leftmost 1 (worth 32) and misses the other two 1s, worth 8 and 2.",
+          "22 in binary is 10110 (16 + 4 + 2). It is not 101010, so it is too small.",
+          "Binary place values are 32, 16, 8, 4, 2, 1. In 101010, the 1s sit on 32, 8 and 2, so 32 + 8 + 2 = 42.",
+          "24 in binary is 11000 (16 + 8). The given number 101010 has its 1s on 32, 8 and 2, giving 42."
+        ],
+        "topic": "numbers",
+        "time": "19:00"
+      },
+      {
+        "stem": "Which of the following is NOT a type of printer?",
+        "options": [
+          "Word Matrix",
+          "Dot Matrix",
+          "Laser",
+          "Inkjet"
+        ],
+        "answerIndex": 0,
+        "explanation": "Dot Matrix, Laser and Inkjet are printer types. Word Matrix is not a printer type.",
+        "optionExplanations": [
+          "There is no printer type called Word Matrix. It is a made-up name, similar to Dot Matrix.",
+          "An impact printer. Tiny pins strike an inked ribbon to form characters from dots.",
+          "A non-impact printer. A laser writes on a drum and toner powder is fused onto the paper.",
+          "A non-impact printer. It sprays tiny drops of liquid ink onto the paper."
+        ],
+        "topic": "hardware",
+        "time": "20:00"
+      },
+      {
+        "stem": "What is the full form of EDI in computers?",
+        "options": [
+          "Electronic Data Image",
+          "E-mail Data Interchange",
+          "Electronic Data Interchange",
+          "Electronic Digital Interchange"
+        ],
+        "answerIndex": 2,
+        "explanation": "EDI is Electronic Data Interchange — computer-to-computer exchange of business documents in a standard format.",
+        "optionExplanations": [
+          "Not the full form of EDI. An image is a picture file, not a data-exchange system.",
+          "Not correct. EDI is not e-mail; systems exchange structured data directly, without human reading.",
+          "EDI is the computer-to-computer exchange of business documents, like orders and invoices, in a standard format.",
+          "Close, but wrong. The middle word is Data, not Digital."
+        ],
+        "topic": "banking-tech",
+        "time": "21:00"
+      }
     ]
   }
 }
