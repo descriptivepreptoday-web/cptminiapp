@@ -6652,6 +6652,274 @@
         "topic": "banking-tech",
         "time": "21:00"
       }
+    ],
+    "2026-12-23": [
+      {
+        "stem": "Which of the following are basic logic gates?",
+        "options": [
+          "NAND, NOR, XOR",
+          "AND, OR, NOT",
+          "AND, NOR, XOR",
+          "OR, NAND, NOR"
+        ],
+        "answerIndex": 1,
+        "explanation": "AND, OR and NOT are the basic logic gates. NAND, NOR and XOR are derived gates built from these basic gates.",
+        "optionExplanations": [
+          "These are derived gates, not basic gates. NAND is NOT-AND, NOR is NOT-OR, and XOR gives 1 when inputs differ.",
+          "These are the three basic logic gates. AND needs all inputs 1, OR needs at least one input 1, and NOT reverses its input.",
+          "Only AND is basic here. NOR and XOR are derived gates built using the basic gates.",
+          "Only OR is basic here. NAND and NOR are derived gates, though both are also called universal gates."
+        ],
+        "topic": "fundamentals",
+        "time": "08:00"
+      },
+      {
+        "stem": "Ransomware is a type of:",
+        "options": [
+          "Application Software",
+          "Encryption Malware",
+          "Decryption Malware",
+          "Antivirus Software"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ransomware is encryption malware. It encrypts files or locks the system and demands a ransom to restore access.",
+        "optionExplanations": [
+          "These are useful programs for tasks like writing or browsing. Ransomware is harmful, not a normal application.",
+          "Ransomware encrypts your files or locks the system. It then demands a ransom payment to restore access.",
+          "Decryption unlocks encrypted data. Ransomware does the opposite — it encrypts data to block access.",
+          "Antivirus software protects against malware. Ransomware is itself malware, so it is not antivirus software."
+        ],
+        "topic": "security",
+        "time": "09:00"
+      },
+      {
+        "stem": "In which process is each program split into fixed-size components called pages?",
+        "options": [
+          "Multitasking",
+          "Paging",
+          "Scheduling",
+          "Time Sharing"
+        ],
+        "answerIndex": 1,
+        "explanation": "Paging splits a process into fixed-size pages; physical memory is split into equal frames, so pages can be stored in non-contiguous locations.",
+        "optionExplanations": [
+          "Running more than one task or application at the same time. It does not split a program into pages.",
+          "A memory-management process that splits a program into fixed-size pages, stored in equal-sized frames of physical memory.",
+          "Deciding the order in which processes get CPU (Central Processing Unit) time. It is about execution order, not memory pages.",
+          "Many users share one computer system, each getting a small time slice. It is not about fixed-size pages."
+        ],
+        "topic": "os",
+        "time": "10:00"
+      },
+      {
+        "stem": "Napier's Bones, an early manually operated calculating device, was mainly used to perform ____________.",
+        "options": [
+          "Addition and subtraction",
+          "Only addition",
+          "Only subtraction",
+          "Multiplication and division"
+        ],
+        "answerIndex": 3,
+        "explanation": "Napier's Bones (1617) used rods with multiplication tables to find products and quotients — multiplication reduced to addition, division to subtraction.",
+        "optionExplanations": [
+          "These are only the final steps with Napier's Bones. The device itself was designed for bigger calculations.",
+          "Addition is used to total the partial products, but it is not the main purpose of the device.",
+          "Subtraction helps in the division process, but the device was not made only for subtraction.",
+          "Napier's Bones (1617) used rods carrying multiplication tables to calculate products and quotients easily."
+        ],
+        "topic": "history",
+        "time": "11:00"
+      },
+      {
+        "stem": "What is the primary purpose of Microsoft Access?",
+        "options": [
+          "Word Processing",
+          "Spreadsheet Creation",
+          "Database Management",
+          "Graphic Design"
+        ],
+        "answerIndex": 2,
+        "explanation": "Microsoft Access is a Database Management System (DBMS). It is used to create and manage databases using tables, queries, forms and reports.",
+        "optionExplanations": [
+          "Creating and editing documents. This is the work of Microsoft Word, not Access.",
+          "Working with rows, columns and calculations. This is the work of Microsoft Excel.",
+          "Microsoft Access is a Database Management System (DBMS) used to create and manage databases with tables, queries, forms and reports.",
+          "Creating and editing images and designs. Access is not a graphic design tool."
+        ],
+        "topic": "database",
+        "time": "12:00"
+      },
+      {
+        "stem": "Which of the following is a satellite-based radio navigation system that uses signals from satellites to determine a receiver's location?",
+        "options": [
+          "RFID (Radio Frequency Identification)",
+          "Bluetooth",
+          "Wi-Fi",
+          "GPS (Global Positioning System)"
+        ],
+        "answerIndex": 3,
+        "explanation": "GPS (Global Positioning System) uses satellite signals. A GPS receiver calculates its position and time from those signals.",
+        "optionExplanations": [
+          "It uses radio waves to identify and track tagged objects. It is not a satellite navigation system.",
+          "It connects nearby devices wirelessly over a short range. It does not find location using satellites.",
+          "It provides wireless local network and Internet access. It is not a satellite-based navigation system.",
+          "It is a satellite-based navigation system. A receiver uses satellite signals to calculate its position and time."
+        ],
+        "topic": "networking",
+        "time": "13:00"
+      },
+      {
+        "stem": "A Central Processing Unit (CPU) register that holds the instruction currently being carried out is referred to as ________________.",
+        "options": [
+          "Index register",
+          "Memory address register",
+          "Instruction register",
+          "Stack pointer"
+        ],
+        "answerIndex": 2,
+        "explanation": "The Instruction Register (IR) holds the instruction currently being decoded and executed. It does not hold its memory address.",
+        "optionExplanations": [
+          "Holds an offset value used to calculate the effective address of data in memory.",
+          "Holds the address of the memory location to be read from or written to.",
+          "Holds the instruction currently being decoded and executed by the Central Processing Unit (CPU).",
+          "Points to the top of the stack in memory, used for storing temporary data and return addresses."
+        ],
+        "topic": "hardware",
+        "time": "14:00"
+      },
+      {
+        "stem": "Which of the following is a type of error that a compiler can check?",
+        "options": [
+          "Syntax Error",
+          "Power Failure",
+          "Network Failure",
+          "None of the above"
+        ],
+        "answerIndex": 0,
+        "explanation": "A compiler checks syntax errors — mistakes in the grammar/rules of the programming language — before the program runs.",
+        "optionExplanations": [
+          "It is a mistake in the grammar or rules of a programming language, like a missing semicolon. The compiler detects it before the program runs.",
+          "This is a hardware/electricity problem. A compiler cannot check or prevent loss of power.",
+          "This is a connection problem between devices or systems. It is not checked by a compiler.",
+          "Wrong, because Syntax Error is checked by the compiler at compile time."
+        ],
+        "topic": "programming",
+        "time": "15:00"
+      },
+      {
+        "stem": "In Microsoft Excel (MS Excel), the symbol used to join (concatenate) the contents of two or more cells is ______.",
+        "options": [
+          "%",
+          "+",
+          "&",
+          "="
+        ],
+        "answerIndex": 2,
+        "explanation": "In MS Excel, & (ampersand) joins text from cells. Example: =A1&B1 combines the contents of A1 and B1 into one text value.",
+        "optionExplanations": [
+          "Used for percentage values and calculations, such as 50% meaning 0.5. It does not join cell contents.",
+          "Adds numbers together, such as =A1+B1. It performs addition, not text joining.",
+          "Joins (concatenates) text from two or more cells. Example: =A1&B1 combines A1 and B1 into one text value.",
+          "Starts a formula in a cell, such as =A1&B1. By itself, it does not join the contents."
+        ],
+        "topic": "ms-office",
+        "time": "16:00"
+      },
+      {
+        "stem": "Based on distance coverage, which order is correct from largest to smallest? (WAN = Wide Area Network, MAN = Metropolitan Area Network, LAN = Local Area Network)",
+        "options": [
+          "MAN > LAN > WAN",
+          "MAN > WAN > LAN",
+          "WAN > LAN > MAN",
+          "WAN > MAN > LAN"
+        ],
+        "answerIndex": 3,
+        "explanation": "WAN (Wide Area Network) covers countries, MAN (Metropolitan Area Network) a city, and LAN (Local Area Network) a building. So WAN > MAN > LAN.",
+        "optionExplanations": [
+          "Wrong — a LAN is smaller than a MAN, and a WAN is the largest, not the smallest.",
+          "Wrong — a WAN covers a much larger area than a MAN, so WAN must come first.",
+          "Wrong — a MAN covers a city, which is larger than a LAN's building or campus.",
+          "WAN (Wide Area Network) covers countries, MAN (Metropolitan Area Network) covers a city, and LAN (Local Area Network) covers a building. So this order is largest to smallest."
+        ],
+        "topic": "networking",
+        "time": "17:00"
+      },
+      {
+        "stem": "A passive stylus is a pen-like device that works using which technology?",
+        "options": [
+          "Laser",
+          "Pointer",
+          "UV Rays",
+          "Capacitive Touch"
+        ],
+        "answerIndex": 3,
+        "explanation": "A passive stylus has a conductive tip that mimics a finger on a capacitive touchscreen. It needs no battery or electronics.",
+        "optionExplanations": [
+          "A laser is a focused beam of light, used in pointers and scanners. A passive stylus does not emit any light beam.",
+          "A pointer is a general word for something used to point, like a mouse pointer on screen. It is not the technology a passive stylus works on.",
+          "UV (Ultraviolet) rays are a type of light beyond violet. They are not used by a passive stylus to register touch.",
+          "A passive stylus has a conductive tip that mimics a finger. The capacitive touchscreen senses the change in its electric field as a touch. No battery is needed."
+        ],
+        "topic": "hardware",
+        "time": "18:00"
+      },
+      {
+        "stem": "Which one of the following is the time required between the desired mode for a read or write operation till the data is made available or written at the desired location?",
+        "options": [
+          "Response time",
+          "Access time",
+          "Average time",
+          "Waiting time"
+        ],
+        "answerIndex": 1,
+        "explanation": "Access time is the delay between a read or write request and the data being delivered or stored at the desired location.",
+        "optionExplanations": [
+          "Response time is the total time a system takes to respond to a request, including processing and waiting. It is a broader measure.",
+          "Access time is the delay between a read or write request and the data being delivered, or stored at the desired location.",
+          "Average time is just a mean of several timings. It is not the specific term for this read/write delay.",
+          "Waiting time is how long a process waits, for example in a queue, before it gets the CPU (Central Processing Unit) or a resource."
+        ],
+        "topic": "memory",
+        "time": "19:00"
+      },
+      {
+        "stem": "Twisted pair wires are commonly used in ______.",
+        "options": [
+          "Telephone networks",
+          "Cable TV networks",
+          "Satellite networks",
+          "Both telephone and cable TV networks"
+        ],
+        "answerIndex": 0,
+        "explanation": "Twisted pair copper wires are the classic telephone-line medium, also used in Ethernet LANs. Cable TV mainly uses coaxial cable.",
+        "optionExplanations": [
+          "Twisted pair wires are two insulated copper wires twisted together. They are the classic medium for telephone lines and are also used in Ethernet LANs (Local Area Networks).",
+          "Cable TV mainly uses coaxial cable, which carries many TV channels over longer distances with better shielding.",
+          "Satellite networks send signals wirelessly through space using microwaves. They do not use twisted pair wires.",
+          "This is not correct as a pair. Twisted pair is for telephone lines; cable TV distribution is mainly coaxial cable."
+        ],
+        "topic": "networking",
+        "time": "20:00"
+      },
+      {
+        "stem": "What is a digital signature in an email used for?",
+        "options": [
+          "Encrypting the email content",
+          "Formatting the email text",
+          "Verifying the sender's identity and ensuring message integrity",
+          "Attaching files to the email"
+        ],
+        "answerIndex": 2,
+        "explanation": "A digital signature proves who sent the email and shows the message was not changed after signing. It does not by itself hide (encrypt) the content.",
+        "optionExplanations": [
+          "Encryption hides the content so only the intended receiver can read it. A signature alone does not hide the message.",
+          "Formatting changes how text looks — fonts, size, bold or colour. It has nothing to do with a digital signature.",
+          "A digital signature proves the email really came from the claimed sender and that its contents were not changed after signing.",
+          "Attachments are separate files sent with an email. A digital signature is a security check, not a way to attach files."
+        ],
+        "topic": "security",
+        "time": "21:00"
+      }
     ]
   }
 }
