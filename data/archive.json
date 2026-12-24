@@ -6920,6 +6920,274 @@
         "topic": "security",
         "time": "21:00"
       }
+    ],
+    "2026-12-24": [
+      {
+        "stem": "The process of transferring documents, graphics, and other objects from your computer to a server on the Internet is called _________.",
+        "options": [
+          "Downloading",
+          "Buffering",
+          "Streaming",
+          "Uploading"
+        ],
+        "answerIndex": 3,
+        "explanation": "Uploading sends data from your computer to a server on the Internet. Downloading is the opposite — receiving data from a server to your computer.",
+        "optionExplanations": [
+          "Downloading is the opposite direction — receiving data from a server to your computer, like saving a PDF from a website.",
+          "Buffering is loading data in advance so a video or audio can play smoothly. It is not sending files to a server.",
+          "Streaming means playing audio or video directly over the Internet without first saving the full file on your device.",
+          "Uploading means sending files or data from your computer to a server on the Internet, like posting a photo or submitting a form."
+        ],
+        "topic": "internet",
+        "time": "08:00"
+      },
+      {
+        "stem": "Among the following standard units of digital information storage, which one represents the largest quantity of data?",
+        "options": [
+          "Petabyte (10^15 bytes)",
+          "Exabyte (10^18 bytes)",
+          "Terabyte (10^12 bytes)",
+          "Zettabyte (10^21 bytes)"
+        ],
+        "answerIndex": 3,
+        "explanation": "Order: Terabyte (10^12), then Petabyte (10^15), then Exabyte (10^18), then Zettabyte (10^21 bytes). So Zettabyte is the largest here.",
+        "optionExplanations": [
+          "A Petabyte (PB) equals 10^15 bytes, or 1,000 Terabytes. It is smaller than an Exabyte and a Zettabyte.",
+          "An Exabyte (EB) equals 10^18 bytes, or 1,000 Petabytes. It comes just before a Zettabyte in the storage order.",
+          "A Terabyte (TB) equals 10^12 bytes, or 1,000 Gigabytes. It is the smallest unit among these four options.",
+          "A Zettabyte (ZB) equals 10^21 bytes, or 1,000 Exabytes. It is the largest unit among the given options."
+        ],
+        "topic": "memory",
+        "time": "09:00"
+      },
+      {
+        "stem": "What does the letter 'V' stand for in DVI, the display interface used to connect a computer to a monitor?",
+        "options": [
+          "Video",
+          "Versatile",
+          "Visual",
+          "Version"
+        ],
+        "answerIndex": 2,
+        "explanation": "DVI stands for Digital Visual Interface, so V = Visual. It connects a computer to a monitor or other display.",
+        "optionExplanations": [
+          "DVI carries video signals, but 'Video' is not part of its full form. The correct word is Visual.",
+          "Versatile means flexible or multi-purpose. It is not part of the DVI full form.",
+          "DVI stands for Digital Visual Interface, so the letter 'V' stands for Visual. It is used to connect a computer to a monitor or other display.",
+          "Version means a particular form or release of something. It is not part of the DVI full form."
+        ],
+        "topic": "abbreviations",
+        "time": "10:00"
+      },
+      {
+        "stem": "Which of the following is a search tool that uses another search engine's data to produce its own results from the Internet?",
+        "options": [
+          "Individual search engine",
+          "Directory",
+          "Meta search engine",
+          "Subject directory"
+        ],
+        "answerIndex": 2,
+        "explanation": "A meta search engine sends your query to other search engines and combines their results. It does not build its own index of web pages.",
+        "optionExplanations": [
+          "It searches its own index of web pages to give results.",
+          "It lists websites in categories, usually arranged by human editors.",
+          "It sends your query to other search engines and combines their results into one list.",
+          "It lists websites only on a specific subject or topic."
+        ],
+        "topic": "internet",
+        "time": "11:00"
+      },
+      {
+        "stem": "__________ serves as a single platform to connect all the parts of a computer and is considered the backbone of a computer.",
+        "options": [
+          "Keyboard",
+          "Motherboard",
+          "CPU (Central Processing Unit)",
+          "Scanner"
+        ],
+        "answerIndex": 1,
+        "explanation": "The motherboard is the main circuit board that connects the CPU (Central Processing Unit), memory and other parts, so it is called the backbone of a computer.",
+        "optionExplanations": [
+          "An input device used to type text and commands. It does not connect the computer's internal parts.",
+          "The main circuit board that connects the CPU (Central Processing Unit), memory, storage and other parts. That is why it is called the backbone of a computer.",
+          "The processor, or brain, of the computer. It sits on the motherboard and carries out instructions.",
+          "An input device that converts a paper document or photo into a digital image."
+        ],
+        "topic": "hardware",
+        "time": "12:00"
+      },
+      {
+        "stem": "Which company originally developed SSL (Secure Sockets Layer)?",
+        "options": [
+          "Microsoft",
+          "IBM (International Business Machines)",
+          "Netscape",
+          "Google"
+        ],
+        "answerIndex": 2,
+        "explanation": "SSL (Secure Sockets Layer) was developed by Netscape Communications in the 1990s to secure web communication. It later evolved into TLS (Transport Layer Security).",
+        "optionExplanations": [
+          "A major software company known for Windows and Microsoft Office. It did not originally develop SSL (Secure Sockets Layer).",
+          "A technology company known for computers, servers and enterprise software. It did not originally develop SSL (Secure Sockets Layer).",
+          "Netscape Communications developed SSL (Secure Sockets Layer) in the 1990s to secure web communication. SSL later evolved into TLS (Transport Layer Security).",
+          "A technology company known for search, Android and web services. It did not originally develop SSL (Secure Sockets Layer)."
+        ],
+        "topic": "security",
+        "time": "13:00"
+      },
+      {
+        "stem": "In Microsoft Word (MS Word), ______ is the extra space added to a page margin so that text is not hidden when the printed document is bound.",
+        "options": [
+          "Aligned margin",
+          "Text margin",
+          "Gutter",
+          "Slated margin"
+        ],
+        "answerIndex": 2,
+        "explanation": "A gutter margin adds extra space on the binding side of a page, so staples or binding do not hide the text.",
+        "optionExplanations": [
+          "Not a standard margin setting in Microsoft Word (MS Word).",
+          "The normal blank space around the text on a page; it is not added specially for binding.",
+          "Extra space added to the side, top or inside margin of a document you plan to bind, so the binding does not hide the text.",
+          "Not a standard margin setting in Microsoft Word (MS Word)."
+        ],
+        "topic": "ms-office",
+        "time": "14:00"
+      },
+      {
+        "stem": "What is the technical term for the devices connected in a network?",
+        "options": [
+          "Hubs",
+          "Nodes",
+          "Sections",
+          "Attachment units"
+        ],
+        "answerIndex": 1,
+        "explanation": "Every device connected to a network — computer, printer, phone or server — is called a node. Links connect these nodes.",
+        "optionExplanations": [
+          "A hub is one central device that sends incoming data to all connected devices. It is not the general name for every device.",
+          "Every device connected to a network, such as a computer, printer, phone or server, is called a node.",
+          "Sections are parts or divisions of something. This is not the technical term for network devices.",
+          "An attachment unit helps connect a device to a network. It does not mean all the connected devices."
+        ],
+        "topic": "networking",
+        "time": "15:00"
+      },
+      {
+        "stem": "Which of the following is NOT an example of utility software?",
+        "options": [
+          "Backup software",
+          "Antivirus software",
+          "Disk tools",
+          "Media players"
+        ],
+        "answerIndex": 3,
+        "explanation": "Utility software maintains and protects the computer. Media players play audio and video, so they are application software.",
+        "optionExplanations": [
+          "Backup software copies files so they can be restored if data is lost. It is utility software.",
+          "Antivirus software protects the computer from viruses and other malware. It is utility software.",
+          "Disk tools clean, check and organise storage on a disk. They are utility software.",
+          "Media players play audio and video for the user. They are application software, not utility software."
+        ],
+        "topic": "fundamentals",
+        "time": "16:00"
+      },
+      {
+        "stem": "A private communication, such as a phone call, instant message, videoconference, or fax transmission, can be intercepted in real-time without the intended recipient's knowledge. This is known as _______________.",
+        "options": [
+          "Replay",
+          "Eavesdropping",
+          "Patches",
+          "Payloads"
+        ],
+        "answerIndex": 1,
+        "explanation": "Eavesdropping is secretly intercepting a private communication without the parties knowing. Encryption helps protect against it.",
+        "optionExplanations": [
+          "Wrong. In a replay attack, captured valid data is sent again later to fool a system. It is not live listening.",
+          "Eavesdropping is secretly listening to or intercepting a private communication without the parties knowing. It is a passive attack, so encryption is the main protection.",
+          "Wrong. Patches are software updates that fix bugs and security holes. They protect a system, they do not intercept calls.",
+          "Wrong. A payload is the harmful part of malware, or the actual data carried in a packet. It is not an interception method."
+        ],
+        "topic": "security",
+        "time": "17:00"
+      },
+      {
+        "stem": "DHTML combines the letter 'D' with HTML (HyperText Markup Language) to make web pages interactive. What does 'D' stand for?",
+        "options": [
+          "Database",
+          "Data",
+          "Direct",
+          "Dynamic"
+        ],
+        "answerIndex": 3,
+        "explanation": "DHTML = Dynamic HyperText Markup Language. It combines HTML, CSS (Cascading Style Sheets) and JavaScript to make web pages interactive.",
+        "optionExplanations": [
+          "Wrong. A database is an organised collection of data. It is not part of the full form of DHTML.",
+          "Wrong. Data means raw facts and figures. The 'D' in DHTML does not stand for Data.",
+          "Wrong. Direct simply means straight or without anything in between. It is not used in DHTML.",
+          "DHTML means Dynamic HyperText Markup Language. It combines HTML (HyperText Markup Language), CSS (Cascading Style Sheets) and JavaScript so a web page can change and respond after loading."
+        ],
+        "topic": "internet",
+        "time": "18:00"
+      },
+      {
+        "stem": "Which of the following statements about ChatGPT is true? 1. ChatGPT is a type of artificial intelligence. 2. ChatGPT can understand and generate human-like text. 3. ChatGPT is developed by OpenAI. 4. ChatGPT can perform language translation. 5. ChatGPT can be used for programming assistance.",
+        "options": [
+          "Only statements 1 and 3 are true.",
+          "Only statements 2 and 4 are true.",
+          "Only statements 1, 2, and 3 are true.",
+          "All statements 1, 2, 3, 4, and 5 are true."
+        ],
+        "answerIndex": 3,
+        "explanation": "ChatGPT is an Artificial Intelligence (AI) chatbot by OpenAI. It generates human-like text, translates languages and helps with programming — all five are true.",
+        "optionExplanations": [
+          "Wrong. Statements 1 and 3 are true, but statements 2, 4 and 5 are also true, so this option is incomplete.",
+          "Wrong. ChatGPT does generate human-like text and translate languages, but the other statements are true as well.",
+          "Wrong. These three are true, but ChatGPT can also translate languages and assist with programming, so 4 and 5 count too.",
+          "ChatGPT is an Artificial Intelligence (AI) chatbot developed by OpenAI. It understands and generates human-like text, can translate languages, and can help with programming."
+        ],
+        "topic": "emerging",
+        "time": "19:00"
+      },
+      {
+        "stem": "An application of computer science used to provide data about biological systems is called?",
+        "options": [
+          "Biosphere",
+          "Biotechnology",
+          "Bioinformatics",
+          "Bioengineering"
+        ],
+        "answerIndex": 2,
+        "explanation": "Bioinformatics uses computer tools to collect, store and analyse biological data, such as DNA (Deoxyribonucleic Acid) and protein sequences.",
+        "optionExplanations": [
+          "The biosphere is the part of Earth where life exists — all ecosystems on land, in water and in the air. It is not a computer application.",
+          "Biotechnology uses living organisms or their parts to make products and services, such as medicines and improved crops.",
+          "Bioinformatics uses computer tools to collect, store and analyse biological data, such as DNA (Deoxyribonucleic Acid) and protein sequences.",
+          "Bioengineering applies engineering principles to biology and medicine, for example to design medical devices and prosthetics."
+        ],
+        "topic": "emerging",
+        "time": "20:00"
+      },
+      {
+        "stem": "________ is a professional vector graphics software used to draw and edit images.",
+        "options": [
+          "PageMaker",
+          "MS Paint (Microsoft Paint)",
+          "CorelDRAW",
+          "FrontPage (Microsoft FrontPage)"
+        ],
+        "answerIndex": 2,
+        "explanation": "CorelDRAW is professional vector graphics software for creating and editing scalable illustrations and designs.",
+        "optionExplanations": [
+          "PageMaker is desktop publishing software used for page layout of books, magazines and newsletters — not vector drawing.",
+          "MS Paint is a basic raster (pixel-based) drawing program in Windows, meant for simple drawings and image edits.",
+          "CorelDRAW is professional vector graphics software used to create and edit scalable illustrations, logos and designs.",
+          "FrontPage was a Microsoft tool for creating and editing web pages (HTML — HyperText Markup Language), not vector graphics."
+        ],
+        "topic": "fundamentals",
+        "time": "21:00"
+      }
     ]
   }
 }
