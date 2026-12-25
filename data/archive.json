@@ -7188,6 +7188,274 @@
         "topic": "fundamentals",
         "time": "21:00"
       }
+    ],
+    "2026-12-25": [
+      {
+        "stem": "In a website address, what does the '.org' domain extension stand for?",
+        "options": [
+          "Government",
+          "Commercial Site",
+          "Organization",
+          "Orientation"
+        ],
+        "answerIndex": 2,
+        "explanation": ".org is short for Organization. It is a generic top-level domain, commonly used by non-profit and community organisations.",
+        "optionExplanations": [
+          "This is .gov, used by government departments and agencies.",
+          "This is .com, originally meant for commercial and business websites.",
+          ".org is short for Organization, commonly used by non-profit and community organisations.",
+          "This is not a domain extension. It means direction or position, not a website category."
+        ],
+        "topic": "internet",
+        "time": "08:00"
+      },
+      {
+        "stem": "______________ is the use of the Internet to carry out violent activities that cause or threaten serious physical harm or the loss of life to advance political or ideological goals through intimidation or threat.",
+        "options": [
+          "Encryption",
+          "Cyber Terrorism",
+          "Decryption",
+          "Trojan Horse"
+        ],
+        "answerIndex": 1,
+        "explanation": "Cyber Terrorism is using the Internet for violent acts that threaten life or cause serious harm for political or ideological goals through intimidation.",
+        "optionExplanations": [
+          "Encryption converts readable data into a coded form so only authorised people can access it. It protects data, it does not cause harm.",
+          "Cyber Terrorism is using the Internet for violent acts that threaten life or serious harm, to achieve political or ideological goals through intimidation.",
+          "Decryption is the reverse of encryption — it converts coded data back into its original readable form.",
+          "A Trojan Horse is malware that pretends to be a genuine program but damages the computer or steals data once installed."
+        ],
+        "topic": "security",
+        "time": "09:00"
+      },
+      {
+        "stem": "What do we call the process of collecting, organizing, storing and otherwise maintaining a complete historical record of programs and other documents used or prepared during the different phases of the system?",
+        "options": [
+          "Segmentation",
+          "Documentation",
+          "Data Management",
+          "Data History"
+        ],
+        "answerIndex": 1,
+        "explanation": "Documentation is collecting, organizing, storing and maintaining a complete historical record of programs and documents from every phase of a system.",
+        "optionExplanations": [
+          "Dividing memory or a program into segments (parts) for easier management. It is not about keeping records.",
+          "Collecting, organizing, storing and maintaining a complete historical record of programs and documents from every phase of a system.",
+          "Handling data through collecting, storing, organizing and protecting it for use. It does not mean keeping a historical record of a system.",
+          "A record of past data or changes. It is not the standard term for maintaining complete system documents."
+        ],
+        "topic": "fundamentals",
+        "time": "10:00"
+      },
+      {
+        "stem": "Which of the following languages is the source of the word 'computer'?",
+        "options": [
+          "Latin",
+          "Greek",
+          "French",
+          "Sanskrit"
+        ],
+        "answerIndex": 0,
+        "explanation": "'Computer' comes from the Latin word 'computare', meaning to count or reckon together — com- (together) + putare (to reckon).",
+        "optionExplanations": [
+          "'Computer' comes from the Latin word 'computare', meaning to count or reckon together.",
+          "Many science and technology words come from Greek, but 'computer' is not one of them.",
+          "The word passed through French 'computer' on its way to English, but its original root is Latin.",
+          "An ancient Indian language. It is not the source of the word 'computer'."
+        ],
+        "topic": "history",
+        "time": "11:00"
+      },
+      {
+        "stem": "The process of checking the hardware and peripheral units of a computer during booting, before the Operating System (OS) loads, is known as ______.",
+        "options": [
+          "BIOS (Basic Input Output System)",
+          "POST (Power-On Self-Test)",
+          "BUS",
+          "Chkdsk (Check Disk)"
+        ],
+        "answerIndex": 1,
+        "explanation": "POST (Power-On Self-Test) is the firmware check of CPU, memory and other hardware done right after power-on, before the OS loads.",
+        "optionExplanations": [
+          "Firmware on the motherboard that starts the computer and runs the hardware checks, but it is not the name of the checking process.",
+          "The check of CPU, memory and other hardware done by the firmware right after power-on, before the Operating System loads.",
+          "A set of lines that carries data, addresses and control signals between computer parts. It is a pathway, not a checking process.",
+          "A Windows utility that checks a disk for file-system errors. It does not check all hardware during booting."
+        ],
+        "topic": "os",
+        "time": "12:00"
+      },
+      {
+        "stem": "The most widely used type of Database Management System (DBMS) is:",
+        "options": [
+          "Flat database",
+          "Network database",
+          "Relational database",
+          "Hierarchical database"
+        ],
+        "answerIndex": 2,
+        "explanation": "A relational database stores data in tables of rows and columns and is the most widely used type of DBMS.",
+        "optionExplanations": [
+          "Stores all data in a single table. Simple, but limited for large and related data.",
+          "Links records in a graph-like structure with many connections. It is older and harder to manage.",
+          "Stores data in tables of rows and columns. It is the most widely used type of Database Management System (DBMS).",
+          "Organises data like a tree, with parent and child records. It is less flexible than a relational database."
+        ],
+        "topic": "database",
+        "time": "13:00"
+      },
+      {
+        "stem": "An _________ is a small program generally written in the Java programming language that was designed to provide interactivity on web pages.",
+        "options": [
+          "Algorithm",
+          "Actuator",
+          "Adware",
+          "Applet"
+        ],
+        "answerIndex": 3,
+        "explanation": "A Java applet is a small Java program embedded in a web page to add interactive features.",
+        "optionExplanations": [
+          "A step-by-step set of rules or instructions to solve a problem. It is not a Java web-page program.",
+          "A device that converts a control signal into physical motion, used in machines and robotics.",
+          "Software that displays advertisements, often unwanted, on a device.",
+          "A small Java program embedded in a web page to provide interactive features."
+        ],
+        "topic": "programming",
+        "time": "14:00"
+      },
+      {
+        "stem": "From which of the following tabs in Microsoft PowerPoint (MS PowerPoint) can you add a table, chart, or picture?",
+        "options": [
+          "Home",
+          "Insert",
+          "Design",
+          "View"
+        ],
+        "answerIndex": 1,
+        "explanation": "The Insert tab is used to add tables, charts, pictures and other objects to a slide.",
+        "optionExplanations": [
+          "Used for basic editing like font, paragraph, bullets and slide layout.",
+          "Used to add a table, chart, picture and other objects to a slide.",
+          "Used to change the theme, background and overall slide design.",
+          "Used to change how slides are displayed, like Normal or Slide Sorter view."
+        ],
+        "topic": "ms-office",
+        "time": "15:00"
+      },
+      {
+        "stem": "Which protocol works at Layer 3 (Network Layer) of the Open Systems Interconnection (OSI) model for addressing and routing?",
+        "options": [
+          "Transmission Control Protocol (TCP)",
+          "Internet Protocol (IP)",
+          "HyperText Transfer Protocol (HTTP)",
+          "File Transfer Protocol (FTP)"
+        ],
+        "answerIndex": 1,
+        "explanation": "Layer 3 is the Network Layer. Internet Protocol (IP) gives logical addresses and routes packets between networks.",
+        "optionExplanations": [
+          "TCP works at Layer 4, the Transport Layer. It gives reliable, ordered, end-to-end delivery of data.",
+          "IP works at Layer 3, the Network Layer. It gives logical IP addresses and routes packets between different networks.",
+          "HTTP works at Layer 7, the Application Layer. It is used to transfer web pages between a browser and a server.",
+          "FTP also works at the Application Layer. It is used to upload and download files between computers."
+        ],
+        "topic": "networking",
+        "time": "16:00"
+      },
+      {
+        "stem": "___________ is a low-level code that defines how a microprocessor should function when it executes machine-language instructions.",
+        "options": [
+          "Microcode",
+          "Mini code",
+          "Small Code",
+          "Primary Code"
+        ],
+        "answerIndex": 0,
+        "explanation": "Microcode is low-level code inside the processor. It breaks machine-language instructions into small hardware-level steps.",
+        "optionExplanations": [
+          "Microcode is low-level code inside the processor. It breaks machine-language instructions into small hardware-level steps.",
+          "This is not a standard computer term. It does not describe the processor's internal low-level code.",
+          "This is also not a standard term. The correct name for this internal code is microcode.",
+          "Primary code is not the name of this layer. Microcode sits below machine code, inside the processor."
+        ],
+        "topic": "hardware",
+        "time": "17:00"
+      },
+      {
+        "stem": "Which keyboard keys switch a function between two states, such as on and off, each time they are pressed?",
+        "options": [
+          "Toggle Keys",
+          "Function Keys",
+          "Modifier Keys",
+          "Alphanumeric Keys"
+        ],
+        "answerIndex": 0,
+        "explanation": "Toggle keys switch between two states. Examples are Caps Lock, Num Lock and Scroll Lock; press once to turn on, again to turn off.",
+        "optionExplanations": [
+          "Toggle keys switch between two states, such as on and off. Caps Lock, Num Lock and Scroll Lock are examples.",
+          "Function keys are F1 to F12. They perform special tasks that depend on the program being used.",
+          "Modifier keys such as Shift, Ctrl and Alt change the action of another key while they are held down.",
+          "Alphanumeric keys type letters and numbers. They do not switch a keyboard function on or off."
+        ],
+        "topic": "hardware",
+        "time": "18:00"
+      },
+      {
+        "stem": "Two or more magnetic disk platters mounted on a single shaft together form a ______.",
+        "options": [
+          "Zip Disk",
+          "Disk Pack",
+          "Winchester Disk",
+          "None of These"
+        ],
+        "answerIndex": 1,
+        "explanation": "A disk pack is a set of two or more magnetic disk platters mounted on one shaft, used as a removable storage unit in early computer systems.",
+        "optionExplanations": [
+          "A Zip disk is a removable cartridge disk, commonly of 100 MB. It is a single cartridge, not a set of platters on one shaft.",
+          "A disk pack is a set of two or more magnetic disk platters mounted on a single shaft. It was used as a removable storage unit in early computer systems.",
+          "Winchester was the name for a sealed hard-disk drive design, first used in the IBM 3340. It is a drive type, not the name of the platter assembly.",
+          "This is wrong because Disk Pack is given in the options and it exactly matches the definition in the question."
+        ],
+        "topic": "memory",
+        "time": "19:00"
+      },
+      {
+        "stem": "What is the full form of SMPS in a computer?",
+        "options": [
+          "Secure Make Potential Supply",
+          "Standard Made Power Supply",
+          "Switched-Mode Power Supply",
+          "Simplex Mode Power Supply"
+        ],
+        "answerIndex": 2,
+        "explanation": "SMPS stands for Switched-Mode Power Supply. It converts AC (Alternating Current) from the mains into regulated DC (Direct Current) for computer components.",
+        "optionExplanations": [
+          "This is not a real term in computers. The first word of SMPS is \"Switched\", not \"Secure\".",
+          "This is also not a real term. SMPS is named after its switching regulator, not after any standard.",
+          "SMPS stands for Switched-Mode Power Supply. It converts AC (Alternating Current) from the mains into regulated DC (Direct Current) for the computer's internal components.",
+          "Simplex is a transmission mode where data flows in one direction only. It has nothing to do with the computer's power supply unit."
+        ],
+        "topic": "abbreviations",
+        "time": "20:00"
+      },
+      {
+        "stem": "RuPay, India's domestic card payment network, was launched by ______.",
+        "options": [
+          "Reserve Bank of India (RBI)",
+          "National Payments Corporation of India (NPCI)",
+          "Securities and Exchange Board of India (SEBI)",
+          "Insurance Regulatory and Development Authority of India (IRDAI)"
+        ],
+        "answerIndex": 1,
+        "explanation": "RuPay was launched in 2012 by the National Payments Corporation of India (NPCI), India's umbrella body for retail payment and settlement systems.",
+        "optionExplanations": [
+          "RBI is India's central bank and regulates payment systems. It promoted NPCI, but RuPay itself was launched by NPCI.",
+          "RuPay is India's domestic card payment network. It was launched by NPCI in 2012 for debit, credit and prepaid cards.",
+          "SEBI regulates securities markets like shares and mutual funds. It does not run card payment networks.",
+          "IRDAI regulates insurance companies in India. It has no role in launching the RuPay card network."
+        ],
+        "topic": "banking-tech",
+        "time": "21:00"
+      }
     ]
   }
 }
