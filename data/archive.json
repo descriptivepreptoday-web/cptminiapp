@@ -7456,6 +7456,274 @@
         "topic": "banking-tech",
         "time": "21:00"
       }
+    ],
+    "2026-12-26": [
+      {
+        "stem": "Which of the following is a computer program used to detect possible faults in a computer and find their reasons?",
+        "options": [
+          "Corrective Software",
+          "Diagnostic Software",
+          "Dialysis Software",
+          "Diagnosing Software"
+        ],
+        "answerIndex": 1,
+        "explanation": "Diagnostic software tests a computer to find faults and their causes. It checks hardware and software health and reports the problems found.",
+        "optionExplanations": [
+          "It suggests fixing a problem after it is found. It does not mainly test the computer to detect faults.",
+          "It tests hardware and software to detect faults, find their causes and report the computer's health.",
+          "Dialysis is a medical process for kidneys. It is not a computer fault-finding program.",
+          "This is a similar-sounding distractor. The standard exam term is Diagnostic Software."
+        ],
+        "topic": "fundamentals",
+        "time": "08:00"
+      },
+      {
+        "stem": "Transmission Control Protocol (TCP) port number 443 is used by ______.",
+        "options": [
+          "Telnet",
+          "HyperText Transfer Protocol (HTTP)",
+          "HyperText Transfer Protocol Secure (HTTPS)",
+          "Dynamic Host Configuration Protocol (DHCP)"
+        ],
+        "answerIndex": 2,
+        "explanation": "HTTPS (HyperText Transfer Protocol Secure) uses TCP port 443 for secure web traffic. Plain HTTP uses port 80.",
+        "optionExplanations": [
+          "Used for remote login to another computer; it uses port 23.",
+          "Used for plain, unsecured web traffic; it uses port 80.",
+          "Used for secure, encrypted web traffic; it uses port 443.",
+          "Automatically gives IP (Internet Protocol) addresses to devices; it uses ports 67 and 68."
+        ],
+        "topic": "networking",
+        "time": "09:00"
+      },
+      {
+        "stem": "In email communication, what do the terms CC and BCC stand for?",
+        "options": [
+          "Current Copy and Blind Copy",
+          "Carbon Copy and Blind Carbon Copy",
+          "Central Communication and Backup Communication",
+          "Clear Copy and Backup Carbon Copy"
+        ],
+        "answerIndex": 1,
+        "explanation": "CC = Carbon Copy: all recipients can see the address. BCC = Blind Carbon Copy: the address stays hidden from other recipients.",
+        "optionExplanations": [
+          "\"Current Copy\" is not an email term, and \"Blind Copy\" alone misses the word \"Carbon\".",
+          "CC (Carbon Copy) recipients are visible to everyone; BCC (Blind Carbon Copy) recipients stay hidden from other recipients.",
+          "These are made-up expansions — CC and BCC come from the old carbon-paper copying method.",
+          "Neither expansion is correct; the standard terms are Carbon Copy and Blind Carbon Copy."
+        ],
+        "topic": "internet",
+        "time": "10:00"
+      },
+      {
+        "stem": "The process of dividing a disk into tracks and sectors is called ______________.",
+        "options": [
+          "Tracking",
+          "Crashing",
+          "Formatting",
+          "Caching"
+        ],
+        "answerIndex": 2,
+        "explanation": "Formatting prepares a disk for use. Low-level formatting divides its surface into tracks and sectors so data can be stored and located.",
+        "optionExplanations": [
+          "A track is one of the circular divisions on a disk; \"tracking\" is not the name of this process.",
+          "A crash is a failure of a disk or system, not a method of preparing it for storing data.",
+          "Formatting prepares a disk for use; low-level formatting divides its surface into tracks and sectors.",
+          "Caching keeps frequently used data in fast memory for quick access; it does not divide a disk."
+        ],
+        "topic": "memory",
+        "time": "11:00"
+      },
+      {
+        "stem": "What does whitelisting mean in parental lock settings?",
+        "options": [
+          "Blocking specific websites",
+          "Allowing only approved websites or content",
+          "Monitoring all online activities",
+          "Disabling internet access"
+        ],
+        "answerIndex": 1,
+        "explanation": "Whitelisting allows only approved websites or content. Everything not on the approved list is blocked by default.",
+        "optionExplanations": [
+          "Blocking named sites is blacklisting; all other sites can still open.",
+          "Whitelisting permits only approved websites or content; everything else is blocked by default.",
+          "Monitoring only observes activity; it does not limit access to an approved list.",
+          "Whitelisting still allows internet use, but only for approved websites or content."
+        ],
+        "topic": "security",
+        "time": "12:00"
+      },
+      {
+        "stem": "Which of the following is not hardware?",
+        "options": [
+          "Hard Disk",
+          "Monitor",
+          "Printer",
+          "Python"
+        ],
+        "answerIndex": 3,
+        "explanation": "Python is a programming language (software). Hard Disk, Monitor and Printer are physical hardware parts of a computer.",
+        "optionExplanations": [
+          "A hard disk is physical storage hardware that keeps files and programs.",
+          "A monitor is output hardware that displays text, images and videos.",
+          "A printer is output hardware that produces a printed copy on paper.",
+          "Python is a programming language, so it is software, not a physical part."
+        ],
+        "topic": "hardware",
+        "time": "13:00"
+      },
+      {
+        "stem": "Which list shows only valid Windows File Explorer views?",
+        "options": [
+          "Grid, Details, Large Icons, Small Icons",
+          "List, Details, Large Icons, Timeline",
+          "Content, Details, Large Icons, Calendar",
+          "List, Details, Large Icons, Small Icons"
+        ],
+        "answerIndex": 3,
+        "explanation": "File Explorer views include Extra large, Large, Medium and Small icons, List, Details, Tiles and Content. Grid, Timeline and Calendar are not views.",
+        "optionExplanations": [
+          "Details, Large Icons and Small Icons are real views, but Grid is not a File Explorer view.",
+          "List, Details and Large Icons are real views, but Timeline is not a File Explorer view.",
+          "Content, Details and Large Icons are real views, but Calendar is not a File Explorer view.",
+          "All four are real File Explorer views. The full set also has Extra large icons, Medium icons, Tiles and Content."
+        ],
+        "topic": "os",
+        "time": "14:00"
+      },
+      {
+        "stem": "Computer programs are written in a high-level programming language. The human-readable version of a program is called ______.",
+        "options": [
+          "Cache",
+          "Instruction set",
+          "Source code",
+          "Word size"
+        ],
+        "answerIndex": 2,
+        "explanation": "Source code is the human-readable program written by a programmer in a high-level language. A compiler or interpreter then converts it for the computer.",
+        "optionExplanations": [
+          "Cache is a small, fast memory that stores frequently used data so the processor can access it quickly.",
+          "An instruction set is the set of basic commands a processor can understand and execute.",
+          "Source code is the human-readable program written by a programmer in a high-level language, before a compiler or interpreter converts it.",
+          "Word size is the number of bits a processor handles at one time, such as 32-bit or 64-bit."
+        ],
+        "topic": "programming",
+        "time": "15:00"
+      },
+      {
+        "stem": "Which of the following technologies is used in optical disks to store data?",
+        "options": [
+          "Magnetic Field",
+          "Laser",
+          "Electrical Charge",
+          "Capacitive Touch"
+        ],
+        "answerIndex": 1,
+        "explanation": "Optical disks such as CD, DVD and Blu-ray use laser light to read and write data as tiny pits and lands on the disk surface.",
+        "optionExplanations": [
+          "Magnetic fields store data in hard disk drives (HDDs) and magnetic tapes, not in optical disks.",
+          "Optical disks like CD, DVD and Blu-ray use a laser beam to read and write data as tiny pits and lands.",
+          "Electrical charge stores data in flash memory, such as pen drives and solid-state drives (SSDs).",
+          "Capacitive touch is used in touchscreens to detect finger touches; it does not store data."
+        ],
+        "topic": "memory",
+        "time": "16:00"
+      },
+      {
+        "stem": "In which year did the first computer virus appear?",
+        "options": [
+          "1965",
+          "1971",
+          "1983",
+          "1986"
+        ],
+        "answerIndex": 1,
+        "explanation": "The first computer virus, Creeper, appeared in 1971. It spread on ARPANET and displayed: I'M THE CREEPER: CATCH ME IF YOU CAN.",
+        "optionExplanations": [
+          "No computer virus is recorded in 1965; Creeper came later, in 1971.",
+          "Creeper, regarded as the first computer virus, appeared in 1971 on ARPANET.",
+          "In 1983, Fred Cohen demonstrated a virus program and the term 'computer virus' became known.",
+          "Brain, the first virus for IBM Personal Computers (PCs), appeared in 1986."
+        ],
+        "topic": "history",
+        "time": "17:00"
+      },
+      {
+        "stem": "Which of the following is not an input device?",
+        "options": [
+          "Mouse",
+          "Microphone",
+          "Plotter",
+          "Keyboard"
+        ],
+        "answerIndex": 2,
+        "explanation": "A plotter is an output device that draws large graphics and plans on paper. Mouse, microphone and keyboard send data into the computer.",
+        "optionExplanations": [
+          "A mouse is an input device. It sends pointer movement and click commands into the computer.",
+          "A microphone is an input device. It sends sound into the computer.",
+          "A plotter is an output device. It draws large graphics, maps and engineering plans on paper.",
+          "A keyboard is an input device. It sends typed text and commands into the computer."
+        ],
+        "topic": "hardware",
+        "time": "18:00"
+      },
+      {
+        "stem": "Which of the following is required to create a HyperText Markup Language (HTML) document?",
+        "options": [
+          "Telnet",
+          "Browser",
+          "Internet",
+          "Text Editor"
+        ],
+        "answerIndex": 3,
+        "explanation": "An HTML document is plain text written in a text editor such as Notepad and saved with the .html extension. A browser only displays it; internet is not needed.",
+        "optionExplanations": [
+          "Telnet is a network protocol used to connect to a remote computer. It is not needed to create an HTML document.",
+          "A browser displays and tests the HTML page. The document itself is created in a text editor.",
+          "Internet is not needed to create or view a local HTML document. It works offline on your computer.",
+          "A HyperText Markup Language (HTML) document is plain text. It is written in a text editor such as Notepad and saved with the .html extension."
+        ],
+        "topic": "programming",
+        "time": "19:00"
+      },
+      {
+        "stem": "ENIAC (Electronic Numerical Integrator and Computer) belongs to which computer generation?",
+        "options": [
+          "Second Generation",
+          "First Generation",
+          "Third Generation",
+          "Fourth Generation"
+        ],
+        "answerIndex": 1,
+        "explanation": "ENIAC was a first-generation computer. It used thousands of vacuum tubes for its circuitry.",
+        "optionExplanations": [
+          "Second-generation computers used transistors instead of vacuum tubes, making them smaller and more reliable.",
+          "ENIAC (Electronic Numerical Integrator and Computer), completed in 1946, used thousands of vacuum tubes — the hallmark of first-generation computers.",
+          "Third-generation computers were built on integrated circuits (ICs), which packed many components onto a single chip.",
+          "Fourth-generation computers use microprocessors, with the entire central processing unit (CPU) on one chip."
+        ],
+        "topic": "history",
+        "time": "20:00"
+      },
+      {
+        "stem": "In quantum computing, ______ are used in place of traditional bits to represent and process information.",
+        "options": [
+          "Classical Bits",
+          "Registers",
+          "Qubits (Quantum Bits)",
+          "Cache"
+        ],
+        "answerIndex": 2,
+        "explanation": "A qubit (quantum bit) is the basic unit of information in quantum computing, just as a classical bit is in traditional computing.",
+        "optionExplanations": [
+          "A classical bit is the basic unit in traditional computers. It can be either 0 or 1, not both at once.",
+          "Registers are small, fast storage locations inside the Central Processing Unit (CPU). They hold data and instructions being processed.",
+          "A qubit is the basic unit of information in quantum computing. Unlike a classical bit, it can exist in a superposition of 0 and 1.",
+          "Cache is fast memory that stores frequently used data close to the CPU. It is not the basic unit of quantum information."
+        ],
+        "topic": "emerging",
+        "time": "21:00"
+      }
     ]
   }
 }
